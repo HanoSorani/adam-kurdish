@@ -7,7 +7,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== location.origin && !font) return;
-  if (url.origin === location.origin && url.pathname.includes("/eva/")) return;
+  if (url.origin === location.origin && (url.pathname.includes("/eva/") || url.pathname.includes("/quran/"))) return;
   if (url.pathname.endsWith("version.json")) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req, {cache:"no-cache"}).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("./index.html", cp)); return r; }).catch(() => caches.match("./index.html")));
