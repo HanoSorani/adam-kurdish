@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Eva Dolls">
+<style>[hidden]{display:none!important}</style>
+</head><body>
+<title>Eva's Doll House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Vazirmatn:wght@600;800&display=swap">
+<meta name="theme-color" content="#ff5fa2">
+<style>
+/* Eva's Doll House: pastel doll-studio look, single light theme by choice (a kids' toy app). Mobile shell, max 560px. */
+:root{
+  --bg1:#ffe6f3; --bg2:#f3dcff; --ink:#4a1d4f; --ink-2:#7a3f80; --pink:#ff5fa2; --pink-2:#ff8fc8; --pink-3:#ffd0e6;
+  --lav:#a98bff; --lav-2:#d9ccff; --mint:#3fcfa8; --mint-2:#b6f2df; --gold:#ffc23c; --gold-2:#ff9f1c; --sky:#7cc8ff; --red:#ff5a6e;
+  --panel:#ffffff; --soft:#fff5fb;
+  --f-display:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --f-body:"Nunito","Trebuchet MS",system-ui,sans-serif;
+  --f-ku:"Vazirmatn","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --line:3px solid var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg1);color:var(--ink);font-family:var(--f-body);font-weight:800;font-size:16px;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(circle at 12% 18%,#fff 0 3px,transparent 4px),radial-gradient(circle at 78% 42%,#fff 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#fff 0 3px,transparent 4px),linear-gradient(180deg,var(--bg1),var(--bg2));
+  background-size:180px 180px,140px 140px,220px 220px,100% 100%;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pink);z-index:15}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+[lang="ckb"]{font-family:var(--f-ku);direction:rtl;unicode-bidi:isolate}
+.t{font-family:var(--f-display);font-weight:700;letter-spacing:.01em}
+
+/* Shell */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--pink);padding-block:8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));box-shadow:0 3px 0 var(--ink)}
+.topbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.gear{width:40px;height:40px;border-radius:12px;background:#fff;border:2px solid var(--ink);font-size:19px;position:relative;overflow:hidden;flex:none}
+.gear i{position:absolute;left:0;bottom:0;height:0;width:100%;background:rgba(169,139,255,.6)}
+.gear.on i{height:100%;transition:height 1.4s linear}
+.gear span{position:relative}
+.brand{font-family:var(--f-display);font-weight:700;font-size:19px;color:#fff;white-space:nowrap;text-shadow:0 2px 0 var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.res{display:flex;gap:6px;justify-content:flex-end}
+.pill{display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 10px 3px 6px;font-family:var(--f-display);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#screen{max-width:560px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:14px calc(104px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:3px solid var(--ink);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;border-radius:16px;font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--ink-2);position:relative}
+.tab span{font-size:26px;line-height:1}
+.tab.on{background:var(--pink-3);color:var(--ink);box-shadow:inset 0 -3px 0 var(--pink)}
+.badge{position:absolute;top:2px;right:22%;min-width:18px;height:18px;border-radius:9px;background:var(--red);border:2px solid #fff;font-size:11px;line-height:14px;color:#fff;font-family:var(--f-body);font-weight:900}
+.hide-tabs .tabs{display:none}
+.hide-tabs #screen{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+
+/* Building blocks */
+.panel{background:var(--panel);border:var(--line);border-radius:22px;box-shadow:0 5px 0 var(--ink);padding:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 18px;border-radius:18px;border:var(--line);font-family:var(--f-display);font-weight:700;font-size:20px;color:#fff;text-shadow:0 2px 0 rgba(74,29,79,.55);box-shadow:0 5px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{filter:grayscale(1) opacity(.6);pointer-events:none}
+.b-pink{background:linear-gradient(180deg,#ff9ccc,var(--pink) 60%,#e8438b)}
+.b-lav{background:linear-gradient(180deg,#c9b6ff,var(--lav) 60%,#8a6af0)}
+.b-mint{background:linear-gradient(180deg,#86ecd0,var(--mint) 60%,#25a985)}
+.b-gold{background:linear-gradient(180deg,#ffe08a,var(--gold) 60%,var(--gold-2));color:var(--ink);text-shadow:0 1px 0 #fff8}
+.b-sky{background:linear-gradient(180deg,#b5e1ff,var(--sky) 60%,#4aa4ea)}
+.b-red{background:linear-gradient(180deg,#ff97a4,var(--red) 60%,#e03a52)}
+.b-white{background:#fff;color:var(--ink);text-shadow:none}
+.sm{min-height:40px;font-size:15px;padding:0 12px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+.row{display:flex;gap:10px}
+.row>.btn{flex:1}
+h1,h2,h3,p{margin:0}
+.title{font-family:var(--f-display);font-weight:700;font-size:28px;text-align:center}
+.sub{color:var(--ink-2);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--gold);color:var(--ink);font-weight:900;border:var(--line);border-radius:16px;padding:10px 16px;box-shadow:0 5px 0 var(--ink);max-width:calc(100% - 32px);text-align:center;animation:drop .25s}
+@keyframes drop{from{transform:translate(-50%,20px);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.ku{font-family:var(--f-ku);font-weight:800}
+.say{font-family:var(--f-display);font-weight:700}
+.back{align-self:flex-start}
+.prog{height:14px;border-radius:99px;background:var(--pink-3);border:2px solid var(--ink);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav))}
+
+/* Home */
+.stage{position:relative;border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:linear-gradient(180deg,#fff2fa 0,#ffe0f0 62%,#f7c6e2 62%,#f2b3d6);display:flex;align-items:flex-end;justify-content:center;gap:0;padding:12px 8px 6px;min-height:300px}
+.stage::before{content:"";position:absolute;left:8%;top:10%;width:84%;height:46%;border-radius:20px 20px 0 0;background:repeating-linear-gradient(90deg,#ffd6ec 0 18px,#ffe6f4 18px 36px);opacity:.7}
+.stage .doll{position:relative;width:52%;max-width:230px}
+.stage .baby{position:relative;width:34%;max-width:150px;margin-left:-4%}
+.stage .hi{position:absolute;left:12px;top:12px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:6px 10px;font-family:var(--f-display);font-weight:600;font-size:16px;z-index:2;max-width:60%}
+.stage .hi .ku{font-size:15px;display:block;text-align:left}
+.nextup{display:flex;flex-direction:column;gap:10px;text-align:center}
+.nextup .lbl{font-size:13px;letter-spacing:.12em;color:var(--pink)}
+.nextup .lv{font-family:var(--f-display);font-weight:700;font-size:23px}
+.play{min-height:72px;font-size:32px;border-radius:24px}
+.mini{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mini .ic{font-size:34px}
+.mini .tx{min-width:0}
+.mini .tx b{display:block;font-family:var(--f-display);font-weight:700;font-size:18px}
+.mini .tx small{color:var(--ink-2)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:22px;border:var(--line);box-shadow:0 5px 0 var(--ink);font-family:var(--f-display);font-weight:700;font-size:18px}
+.qbtn span{font-size:40px;line-height:1.1}
+.qbtn small{font-family:var(--f-body);font-size:12px;color:var(--ink-2)}
+
+/* Rooms */
+.room-card{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border-radius:22px;border:var(--line);box-shadow:0 5px 0 var(--ink);padding:10px 12px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.room-card .ri{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.6);border:2px solid var(--ink);display:grid;place-items:center;font-size:38px}
+.room-card .rn{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.05}
+.room-card .rk{font-size:13px;opacity:.85}
+.room-card .rs{font-family:var(--f-display);font-weight:700;font-size:16px;white-space:nowrap}
+.room-card.locked{filter:grayscale(.8) opacity(.7)}
+.path{display:flex;flex-direction:column;gap:10px}
+.lvl{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:var(--line);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:8px 12px 8px 8px}
+.lvl:nth-child(odd){margin-right:22px} .lvl:nth-child(even){margin-left:22px}
+.lvl .li{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--pink-3);border:2px solid var(--ink)}
+.lvl .ln{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.1}
+.lvl .lw{font-size:12px;color:var(--ink-2)}
+.lvl .ls{font-size:15px;white-space:nowrap;letter-spacing:-2px}
+.off{opacity:.25;filter:grayscale(1)}
+.lvl.cur{border-color:var(--pink);box-shadow:0 4px 0 var(--ink),0 0 0 4px rgba(255,95,162,.35);animation:glow 1.6s ease-in-out infinite}
+.lvl.locked{opacity:.5}
+.lvl.show .li{background:var(--gold)}
+@keyframes glow{50%{box-shadow:0 4px 0 var(--ink),0 0 0 9px rgba(255,95,162,.12)}}
+
+/* Sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(74,29,79,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;background:#fff;border:var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:up .2s;max-height:85vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:var(--soft);border:2px solid var(--ink);border-radius:14px;padding:5px 9px;display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.chip .ku{font-size:14px}
+
+/* Game */
+.ghead{display:flex;align-items:center;gap:8px}
+.x{width:42px;height:42px;border-radius:14px;background:#fff;border:2px solid var(--ink);font-size:18px;flex:none}
+.gtag{flex:1;text-align:center;font-family:var(--f-display);font-weight:700;font-size:17px}
+.hearts{font-size:20px;letter-spacing:-2px;white-space:nowrap}
+.card{background:#fff;border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.picbig{font-size:84px;line-height:1.1}
+.big-say{font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1.05;word-break:break-word;color:var(--pink)}
+.big-ku{font-family:var(--f-ku);font-weight:800;font-size:36px;line-height:1.3}
+.en{font-size:18px;color:var(--ink-2)}
+.speak{width:72px;height:72px;border-radius:50%;border:var(--line);background:linear-gradient(180deg,#c9b6ff,var(--lav));box-shadow:0 4px 0 var(--ink);font-size:32px}
+.speak.mini{width:48px;height:48px;font-size:22px}
+.speak.playing{animation:pulse .5s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.prompt{background:#fff;border:var(--line);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:12px;display:flex;align-items:center;gap:12px;justify-content:center;text-align:center;flex-wrap:wrap}
+.prompt .say{font-size:30px;color:var(--pink)}
+.prompt .ku{font-size:26px}
+.prompt .q{width:100%;font-size:15px;color:var(--ink-2)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;border:var(--line);border-radius:20px;box-shadow:0 4px 0 var(--ink);min-height:104px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.opt .o-pic{font-size:44px;line-height:1.1}
+.opt .o-en{font-size:15px;color:var(--ink-2)}
+.opt .o-say{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--pink);word-break:break-word}
+.opt .o-ku{font-family:var(--f-ku);font-size:20px}
+.opt.big .o-pic{font-size:60px}
+.opt.ok{background:var(--mint-2);border-color:#16866a;animation:pop .3s}
+.opt.bad{background:#ffd5db;animation:shake .35s}
+.opt.dim{opacity:.4}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{min-height:26px;text-align:center;font-family:var(--f-display);font-weight:600;font-size:18px}
+.scene{position:relative;background:linear-gradient(180deg,#fff6fb,#ffe3f1);border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);display:flex;justify-content:center;align-items:flex-end;padding:8px;overflow:hidden}
+.scene svg{display:block}
+.scene.tall svg{width:min(62vw,260px);height:auto}
+.scene.face svg{width:min(86vw,330px);height:auto}
+.scene.baby svg{width:min(70vw,280px);height:auto}
+.scene.bath{background:linear-gradient(180deg,#e6f6ff 0,#cdeeff 60%,#a9defc 60%,#8dd0f7)}
+.hit{fill:transparent;cursor:pointer}
+.hit.flash{fill:rgba(63,207,168,.35)}
+.hit.wrong{fill:rgba(255,90,110,.35)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}
+.sw{width:76px;height:76px;border-radius:50%;border:var(--line);box-shadow:0 4px 0 var(--ink)}
+.sw.ok{outline:5px solid var(--mint);outline-offset:3px;animation:pop .3s}
+.sw.bad{animation:shake .35s;opacity:.5}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plate{background:#fff;border:var(--line);border-radius:50%;aspect-ratio:1;box-shadow:0 4px 0 var(--ink);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 2px;padding:16%;font-size:24px;line-height:1.15}
+.plate.ok{background:var(--mint-2)} .plate.bad{background:#ffd5db;animation:shake .35s}
+.bubble{position:relative;background:#fff;border:var(--line);border-radius:20px;padding:10px 14px;box-shadow:0 4px 0 var(--ink);text-align:center}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink)}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tray .opt{min-height:84px}
+.tray .opt .o-pic{font-size:42px}
+
+/* Memory */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcard{aspect-ratio:3/4;border-radius:18px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:repeating-linear-gradient(45deg,var(--pink-2) 0 10px,var(--pink) 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;padding:4px;text-align:center;overflow:hidden}
+.mcard.up{background:#fff}
+.mcard.done{background:var(--mint-2)}
+.mcard .ms{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--pink);word-break:break-word;line-height:1.05}
+.mcard .mk{font-family:var(--f-ku);font-size:15px}
+.mcard .me{font-size:11px;color:var(--ink-2);font-family:var(--f-body)}
+
+/* Result / gift */
+.result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:8px}
+.result .stars{font-size:48px;letter-spacing:2px}
+.gain{font-family:var(--f-display);font-weight:700;font-size:24px}
+.box{font-size:120px;line-height:1;animation:wob 1s ease-in-out infinite}
+.box.tap1{animation:wob .4s infinite} .box.tap2{animation:wob .2s infinite}
+@keyframes wob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+/* Studio */
+.studio{display:grid;grid-template-columns:1fr;gap:12px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:7px 12px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-family:var(--f-display);font-weight:600;font-size:15px;white-space:nowrap}
+.cat.on{background:var(--pink);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;background:#fff;border:var(--line);border-radius:18px;box-shadow:0 3px 0 var(--ink);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;justify-content:center;text-align:center}
+.tile .te{font-size:34px;line-height:1.1}
+.tile .ts{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--pink);line-height:1.05;word-break:break-word}
+.tile .tk{font-family:var(--f-ku);font-size:14px}
+.tile .tsw{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink)}
+.tile.on{background:var(--pink-3);border-color:var(--pink)}
+.tile.lock{background:#f4eef6}
+.tile .price{position:absolute;top:-8px;right:-6px;background:var(--gold);border:2px solid var(--ink);border-radius:10px;font-size:12px;padding:1px 6px;font-family:var(--f-display)}
+.targets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+
+/* Parent HQ */
+.parent{display:flex;flex-direction:column;gap:12px}
+.parent p,.parent li{color:var(--ink-2);font-weight:700;line-height:1.4}
+.parent ol{margin:6px 0 0;padding-left:22px}
+details{background:#fff;border:var(--line);border-radius:18px;padding:10px 12px}
+summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:pointer}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--pink-2)}
+.wk{font-family:var(--f-ku);font-size:20px}
+.ws{font-size:13px;color:var(--ink-2)}
+.wa{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:10px;border-radius:6px;padding:1px 5px;margin-left:5px;color:#fff;vertical-align:middle}
+.tag.ok{background:var(--mint)} .tag.no{background:#b8a3bd}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.micbig{width:100%;min-height:80px;font-size:24px}
+.recording{background:linear-gradient(180deg,#ff97a4,var(--red))!important;animation:pulse 1s infinite}
+.readlist{margin:0;padding-left:22px}
+.readlist li{padding:3px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header class="topbar"><div class="topbar-in">
+  <button class="gear" id="gear" aria-label="Parent HQ: press and hold"><i></i><span>⚙️</span></button>
+  <div class="brand">Eva's Doll House</div>
+  <div class="res" id="res"></div>
+</div></header>
+<main id="screen" aria-live="polite"></main>
+<nav class="tabs" id="tabs"><div class="tabs-in">
+  <button class="tab" data-tab="home"><span>🏠</span>Home</button>
+  <button class="tab" data-tab="rooms"><span>📚</span>Lessons</button>
+  <button class="tab" data-tab="studio"><span>👗</span>Studio</button>
+  <button class="tab" data-tab="nursery"><span>🍼</span>Baby</button>
+</div></nav>
+<div id="sheet"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<input type="file" id="voice-file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm" hidden>
+
+<script>
+"use strict";
+/* ===== Words (from eva_vocab.json) ===== */
+const RAW = [{"i":"w001","t":"hello","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"hello","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"hello","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"hello","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"hello","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"hello","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"hello","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"hello","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"hello","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"🚶‍♀️"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"e001","t":"colors","k":"زێڕ","s":"zayr","e":"gold","m":"🥇"},{"i":"e002","t":"colors","k":"زیو","s":"zeew","e":"silver","m":"🥈"},{"i":"w053","t":"face","k":"سەر","s":"ser","e":"head","m":"👤"},{"i":"w054","t":"face","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"face","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"face","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"face","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"face","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w062","t":"face","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"e003","t":"face","k":"دەموچاو","s":"de-mu-chaaw","e":"face","m":"😊"},{"i":"e004","t":"face","k":"لێو","s":"layw","e":"lips","m":"💋"},{"i":"e005","t":"face","k":"ڕوومەت","s":"roo-met","e":"cheek","m":"😳"},{"i":"e006","t":"face","k":"برۆ","s":"bi-roh","e":"eyebrow","m":"🤨"},{"i":"e007","t":"face","k":"برژانگ","s":"bir-zhaang","e":"eyelashes","m":"😌"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"e008","t":"body","k":"نینۆک","s":"nee-nok","e":"nail","m":"💅"},{"i":"e009","t":"body","k":"پەنجە","s":"pen-jeh","e":"finger","m":"☝️"},{"i":"e010","t":"body","k":"مل","s":"mil","e":"neck","m":"🦒"},{"i":"e011","t":"body","k":"شان","s":"shaan","e":"shoulder","m":"🤷"},{"i":"e012","t":"clothes","k":"جل","s":"jil","e":"clothes","m":"👚"},{"i":"e013","t":"clothes","k":"کراس","s":"ki-raas","e":"dress","m":"👗"},{"i":"e014","t":"clothes","k":"تەنوورە","s":"te-noo-reh","e":"skirt","m":"💃"},{"i":"e015","t":"clothes","k":"پانتۆڵ","s":"paan-tol","e":"trousers","m":"👖"},{"i":"e016","t":"clothes","k":"چاکەت","s":"chaa-ket","e":"jacket","m":"🧥"},{"i":"e017","t":"clothes","k":"پێڵاو","s":"pay-laaw","e":"shoes","m":"👠"},{"i":"e018","t":"clothes","k":"گۆرەوی","s":"go-re-wee","e":"socks","m":"🧦"},{"i":"e019","t":"clothes","k":"کڵاو","s":"ki-laaw","e":"hat","m":"👒"},{"i":"e020","t":"clothes","k":"جانتا","s":"jaan-taa","e":"bag","m":"👜"},{"i":"e021","t":"jewels","k":"تاج","s":"taaj","e":"crown","m":"👑"},{"i":"e022","t":"jewels","k":"ملوانکە","s":"mil-waan-keh","e":"necklace","m":"📿"},{"i":"e023","t":"jewels","k":"گوارە","s":"gwaa-reh","e":"earring","m":"💎"},{"i":"e024","t":"jewels","k":"ئەنگوستیلە","s":"en-gus-tee-leh","e":"ring","m":"💍"},{"i":"e025","t":"jewels","k":"بازن","s":"baa-zin","e":"bracelet","m":"⭕"},{"i":"e026","t":"jewels","k":"گوڵ","s":"gul","e":"flower","m":"🌸"},{"i":"e027","t":"jewels","k":"شازادە","s":"shaa-zaa-deh","e":"princess","m":"👸"},{"i":"e028","t":"jewels","k":"جوان","s":"ji-waan","e":"pretty / beautiful","m":"✨"},{"i":"e029","t":"beauty","k":"مکیاج","s":"mik-yaaj","e":"makeup","m":"🎨"},{"i":"e030","t":"beauty","k":"سوراو","s":"soo-raaw","e":"lipstick","m":"💄"},{"i":"e031","t":"beauty","k":"ئاوێنە","s":"aa-way-neh","e":"mirror","m":"🪞"},{"i":"e032","t":"beauty","k":"شانە","s":"shaa-neh","e":"comb","m":"💇‍♀️"},{"i":"e033","t":"beauty","k":"عەتر","s":"e-tir","e":"perfume","m":"🌺"},{"i":"e034","t":"beauty","k":"بۆیەی نینۆک","s":"bo-yey nee-nok","e":"nail polish","m":"💅"},{"i":"e035","t":"beauty","k":"سابوون","s":"saa-boon","e":"soap","m":"🧼"},{"i":"e036","t":"beauty","k":"شامپۆ","s":"shaam-poh","e":"shampoo","m":"🧴"},{"i":"w024","t":"baby","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"baby","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"e037","t":"baby","k":"کۆرپە","s":"kor-peh","e":"baby","m":"👶"},{"i":"e038","t":"baby","k":"بووکەڵە","s":"boo-ke-leh","e":"doll","m":"🪆"},{"i":"e039","t":"baby","k":"بێشکە","s":"baysh-keh","e":"cradle","m":"🛏️"},{"i":"e040","t":"baby","k":"شووشەی شیر","s":"shoo-shey sheer","e":"baby bottle","m":"🍼"},{"i":"e041","t":"baby","k":"پەمپەرز","s":"pem-perz","e":"diaper","m":"🩲"},{"i":"e042","t":"baby","k":"بەتانی","s":"be-taa-nee","e":"blanket","m":"🧣"},{"i":"e043","t":"baby","k":"خاولی","s":"khaaw-lee","e":"towel","m":"🧖‍♀️"},{"i":"e044","t":"baby","k":"کەوچک","s":"kew-chik","e":"spoon","m":"🥄"},{"i":"e045","t":"baby","k":"حەمام","s":"he-maam","e":"bath","m":"🛁"},{"i":"e046","t":"baby","k":"لایلایە","s":"laay-laa-yeh","e":"lullaby","m":"🎶"},{"i":"e047","t":"baby","k":"ماچ","s":"maach","e":"kiss","m":"😘"},{"i":"e048","t":"baby","k":"باوەش","s":"baa-wesh","e":"hug","m":"🤗"},{"i":"w098","t":"care","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"care","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w101","t":"care","k":"ماندوو","s":"maan-doo","e":"tired","m":"🥱"},{"i":"w102","t":"care","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"care","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w105","t":"care","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w107","t":"care","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"e049","t":"care","k":"خەو","s":"khew","e":"sleep","m":"💤"},{"i":"e050","t":"care","k":"گریان","s":"gir-yaan","e":"crying","m":"😭"},{"i":"e051","t":"care","k":"پێکەنین","s":"pay-ke-neen","e":"laughing","m":"😆"},{"i":"e052","t":"care","k":"گەرم","s":"germ","e":"warm / hot","m":"🔥"},{"i":"e053","t":"care","k":"سارد","s":"saard","e":"cold","m":"🥶"},{"i":"e054","t":"care","k":"پاک","s":"paak","e":"clean","m":"🫧"},{"i":"e055","t":"care","k":"پیس","s":"pees","e":"dirty","m":"💩"},{"i":"e056","t":"care","k":"بچووک","s":"bi-chook","e":"small","m":"🐣"},{"i":"e057","t":"care","k":"گەورە","s":"gew-reh","e":"big","m":"🐘"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p017","t":"chat","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"e058","t":"chat","k":"ناوم ئیڤایە.","s":"naa-wim Ee-vaa-yeh.","e":"My name is Eva.","m":"🙋‍♀️"},{"i":"e059","t":"chat","k":"تەمەنم هەشت ساڵە.","s":"te-me-nim hesht saa-leh.","e":"I am eight years old.","m":"8️⃣"},{"i":"e060","t":"chat","k":"زۆر جوانە!","s":"zor ji-waa-neh!","e":"So pretty!","m":"😍"},{"i":"e061","t":"chat","k":"کۆرپەکە برسییەتی.","s":"kor-pe-keh bir-see-ye-tee.","e":"The baby is hungry.","m":"🍼"},{"i":"e062","t":"chat","k":"کۆرپەکە دەگری.","s":"kor-pe-keh de-gi-ree.","e":"The baby is crying.","m":"😭"},{"i":"e063","t":"chat","k":"بخەوە.","s":"bi-khe-weh.","e":"Go to sleep.","m":"🌙"}];
+const THEMES = {"hello":"Hello Garden","family":"Family Home","colors":"Rainbow Room","face":"Pretty Face","body":"Body Dance","clothes":"Dress Closet","jewels":"Jewel Box","beauty":"Beauty Salon","baby":"Baby Nursery","care":"Baby Feelings","numbers":"Cupcake Count","chat":"Tea Party Talk"};
+const BAKED = {};
+const IDB = {
+  db:null, name:"eva-dolls",
+  open() { return new Promise((res, rej) => { if (this.db) return res(this.db); if (!window.indexedDB) return rej(new Error("no idb")); const r = indexedDB.open(this.name, 1); r.onupgradeneeded = () => r.result.createObjectStore("voices"); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); }); },
+  async all() { const db = await this.open(); return readAll(db); },
+  async put(k, v) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction("voices", "readwrite"); tx.objectStore("voices").put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async del(k) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction("voices", "readwrite"); tx.objectStore("voices").delete(k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+};
+function readAll(db) { return new Promise((res, rej) => { const out = {}; const rq = db.transaction("voices").objectStore("voices").openCursor(); rq.onsuccess = () => { const c = rq.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); }; rq.onerror = () => rej(rq.error); }); }
+/* Adam's game lives on the same website: reuse any words the family already recorded there (read only). */
+function adamVoices() {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open("shayr-brawl");
+      r.onupgradeneeded = () => { try { r.transaction.abort(); } catch (e) {} };
+      r.onsuccess = () => { const db = r.result; if (!db.objectStoreNames.contains("voices")) { db.close(); return res({}); } readAll(db).then(v => { db.close(); res(v); }).catch(() => res({})); };
+      r.onerror = () => res({});
+    } catch (e) { res({}); }
+  });
+}
+const MIC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:cap(r.s.replace(/-/g, "")), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬" }));
+const WBY = {}; W.forEach(w => WBY[w.id] = w);
+
+const ROOMS = [
+  {id:"hello", icon:"🌷", c1:"#ffe3ef", c2:"#ff9fcb", game:"talk"},
+  {id:"family", icon:"🏡", c1:"#fff0d6", c2:"#ffbe7a", game:"talk"},
+  {id:"colors", icon:"🌈", c1:"#fff7c2", c2:"#ffb3d9", game:"paint"},
+  {id:"face", icon:"💄", c1:"#ffe0ea", c2:"#ff7fb0", game:"face"},
+  {id:"body", icon:"💃", c1:"#e3f5ff", c2:"#9fd4ff", game:"bath"},
+  {id:"clothes", icon:"👗", c1:"#f1e6ff", c2:"#c4a8ff", game:"dress"},
+  {id:"jewels", icon:"💎", c1:"#e2fbf4", c2:"#8be6cc", game:"dress"},
+  {id:"beauty", icon:"🪞", c1:"#ffe6f6", c2:"#f59de0", game:"dress"},
+  {id:"baby", icon:"🍼", c1:"#e8f7ff", c2:"#a9dcff", game:"feed"},
+  {id:"care", icon:"🧸", c1:"#fff1e0", c2:"#ffc79a", game:"mood"},
+  {id:"numbers", icon:"🧁", c1:"#fff0f6", c2:"#ffadd2", game:"count"},
+  {id:"chat", icon:"☕", c1:"#efe9ff", c2:"#b9a6ff", game:"talk"}
+];
+const MODES = {
+  learn:{i:"📖", n:"Learn", d:"Meet the new words. Listen, then say each one out loud."},
+  quiz:{i:"❓", n:"Quiz", d:"Pick the right answer. Get them all right for 3 stars."},
+  memory:{i:"🃏", n:"Memory Match", d:"Find the pairs: a picture and its Kurdish word."},
+  show:{i:"🌟", n:"Show Time", d:"The big show! 10 questions and 3 hearts. Win a gift box."},
+  talk:{i:"🗣️", n:"Say It Party", d:"Look at the picture and say it in Kurdish, then check yourself."},
+  paint:{i:"🎨", n:"Paint the Dress", d:"Listen to the color and paint the doll."},
+  face:{i:"💄", n:"Makeup Studio", d:"Tap the part of the face you hear. Each one gets makeup!"},
+  bath:{i:"🛁", n:"Bath Time", d:"Wash the baby! Tap the body part you hear."},
+  dress:{i:"👗", n:"Dress Up", d:"Find the thing you hear and the doll puts it on."},
+  feed:{i:"🍼", n:"Baby Wants…", d:"The baby asks for something in Kurdish. Give it to her!"},
+  mood:{i:"🧸", n:"How Does Baby Feel?", d:"Look at the baby and pick the right Kurdish word."},
+  count:{i:"🧁", n:"Cupcake Count", d:"Listen to the number and find the plate with that many cupcakes."}
+};
+function packsOf(ws) { const k = Math.max(1, Math.ceil(ws.length / 6)), out = []; let i = 0; for (let p = 0; p < k; p++) { const n = Math.round((ws.length - i) / (k - p)); out.push(ws.slice(i, i + n)); i += n; } return out; }
+ROOMS.forEach((r, ri) => {
+  r.name = THEMES[r.id] || r.id; r.words = W.filter(w => w.t === r.id); r.levels = [];
+  packsOf(r.words).forEach((p, pi, all) => { const tag = all.length > 1 ? " " + (pi + 1) : ""; r.levels.push({mode:"learn", words:p, n:"Learn" + tag}); r.levels.push({mode:"quiz", words:p, n:"Quiz" + tag}); });
+  r.levels.push({mode:r.game, words:r.words, n:MODES[r.game].n});
+  r.levels.push({mode:"memory", words:r.words, n:"Memory Match"});
+  r.levels.push({mode:"show", words:r.words, n:"Show Time"});
+  r.levels.forEach((l, li) => { l.key = r.id + ":" + li; l.room = r; l.ri = ri; l.li = li; });
+});
+const ALL_LEVELS = ROOMS.reduce((n, r) => n + r.levels.length, 0);
+
+/* ===== Look: colors, styles, shop ===== */
+const COLORS = {w066:"#ff4d6d", w067:"#4d8dff", w068:"#45c46a", w069:"#ffd23f", w070:"#2d2733", w071:"#ffffff", w072:"#ff9a3c", w073:"#9b5de5", w074:"#ff8fc8", w075:"#9c6b45", e001:"#e3b21e", e002:"#c5ccd6"};
+const PAID_COLORS = {e001:100, e002:100};
+const SKINS = ["#ffe1cc", "#f6c7a3", "#d9a066", "#a0694a"];
+const HAIRS = [
+  {id:"long", e:"👱‍♀️", n:"Long", p:0}, {id:"bob", e:"💁‍♀️", n:"Short", p:0}, {id:"pony", e:"🎀", n:"Ponytail", p:60},
+  {id:"buns", e:"🍡", n:"Two buns", p:70}, {id:"curly", e:"➰", n:"Curly", p:80}, {id:"braids", e:"🪢", n:"Braids", p:90}
+];
+const STYLES = [
+  {id:"kiras", w:"e013", e:"👗", p:0}, {id:"skirt", w:"e014", e:"💃", p:60}, {id:"pants", w:"e015", e:"👖", p:80}, {id:"gown", w:"e027", e:"👸", p:200}
+];
+const ACCS = [
+  {id:"crown", w:"e021", e:"👑", p:150}, {id:"hat", w:"e019", e:"👒", p:70}, {id:"flower", w:"e026", e:"🌸", p:30},
+  {id:"necklace", w:"e022", e:"📿", p:60}, {id:"earring", w:"e023", e:"💎", p:50}, {id:"bracelet", w:"e025", e:"⭕", p:40},
+  {id:"ring", w:"e024", e:"💍", p:40}, {id:"bag", w:"e020", e:"👜", p:60}, {id:"jacket", w:"e016", e:"🧥", p:70},
+  {id:"socks", w:"e018", e:"🧦", p:30}, {id:"lashes", w:"e007", e:"😌", p:40}, {id:"perfume", w:"e033", e:"🌺", p:50}
+];
+const TARGETS = [
+  {id:"dressC", w:"e013", n:"Dress"}, {id:"shoesC", w:"e017", n:"Shoes"}, {id:"hairC", w:"w062", n:"Hair"}, {id:"lipC", w:"e004", n:"Lips"},
+  {id:"nailC", w:"e008", n:"Nails", need:"nails"}, {id:"eyeC", w:"w054", n:"Eyes", need:"shadow"}, {id:"babyC", w:"e037", n:"Baby"}
+];
+const EXTRA = [{id:"nails", w:"e034", e:"💅", p:50, n:"Nail polish"}, {id:"shadow", w:"e029", e:"🎨", p:40, n:"Eye makeup"}, {id:"babyhat", w:"e019", e:"🧢", p:40, n:"Baby hat"}];
+/* Everything that can be won in a gift box or bought */
+const SHOP = [].concat(
+  STYLES.filter(s => s.p).map(s => ({key:"st_" + s.id, p:s.p, e:s.e, w:s.w})),
+  HAIRS.filter(h => h.p).map(h => ({key:"hs_" + h.id, p:h.p, e:h.e, w:"w062", n:h.n})),
+  ACCS.map(a => ({key:"ac_" + a.id, p:a.p, e:a.e, w:a.w})),
+  EXTRA.map(x => ({key:"ex_" + x.id, p:x.p, e:x.e, w:x.w, n:x.n})),
+  Object.keys(PAID_COLORS).map(c => ({key:"co_" + c, p:PAID_COLORS[c], e:"🎨", w:c, sw:COLORS[c]}))
+);
+const SBY = {}; SHOP.forEach(s => SBY[s.key] = s);
+const baseLook = () => ({skin:0, hair:"long", hairC:"w075", style:"kiras", dressC:"w074", shoesC:"w073", lipC:"w066", nailC:"", eyeC:"", blush:true, acc:{}, babyC:"w069", babyHat:false, fx:""});
+
+/* ===== State ===== */
+const KEY = "eva.dolls.v1";
+const today = (d = new Date()) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return today(d); };
+const blank = () => ({sp:20, best:{}, seen:{}, said:{}, won:{}, owned:{}, look:baseLook(), streak:0, lastDay:"", giftDay:"", plays:0, cares:0, unlockAll:false, day:null, boxes:0, babyName:"Lana"});
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) { const j = JSON.parse(raw); S = Object.assign(blank(), j); S.look = Object.assign(baseLook(), j.look || {}); S.look.acc = Object.assign({}, (j.look || {}).acc); } } catch (e) {}
+let voices = {}, adamV = {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function dayState() { const d = today(); if (!S.day || S.day.date !== d) S.day = {date:d, care:0}; return S.day; }
+function markPlayed() { const t = today(); if (S.lastDay !== t) { S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = t; } S.plays++; }
+const owns = key => !!S.owned[key] || (SBY[key] ? false : true);
+
+/* ===== Helpers ===== */
+const $ = s => document.querySelector(s);
+const screen = $("#screen");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const stars = n => [0, 1, 2].map(i => `<span class="${i < n ? "" : "off"}">⭐</span>`).join("");
+const kuSpan = (ku, cls = "ku") => `<span class="${cls}" lang="ckb">${ku}</span>`;
+const wsay = id => WBY[id] ? WBY[id].say : "";
+const wku = id => WBY[id] ? WBY[id].ku : "";
+const label = id => WBY[id] ? `<span class="ts">${WBY[id].say}</span>${kuSpan(WBY[id].ku, "tk")}` : "";
+const totalStars = () => Object.values(S.best).reduce((a, b) => a + b, 0);
+function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function show(html, game = false) { closeSheet(); screen.innerHTML = html; document.body.classList.toggle("hide-tabs", game); window.scrollTo(0, 0); renderTop(); }
+function renderTop() {
+  $("#res").innerHTML = `<span class="pill">⭐ ${totalStars()}</span><span class="pill">✨ ${S.sp}</span>`;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === TAB));
+  const gb = document.querySelector('.tab[data-tab="home"]'); const n = (S.giftDay !== today() ? 1 : 0) + (S.boxes || 0);
+  let b = gb.querySelector(".badge"); if (n) { if (!b) { b = document.createElement("span"); b.className = "badge"; gb.appendChild(b); } b.textContent = n; } else if (b) b.remove();
+}
+function closeSheet() { $("#sheet").innerHTML = ""; }
+function sheet(html) { $("#sheet").innerHTML = `<div class="sheet-bg" data-act="close"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; }
+function roomUnlocked(ri) { if (S.unlockAll || ri === 0) return true; const p = ROOMS[ri - 1]; return (S.best[p.levels[p.levels.length - 1].key] || 0) >= 1; }
+function levelUnlocked(r, li) { const ri = ROOMS.indexOf(r); if (!roomUnlocked(ri)) return false; return S.unlockAll || li === 0 || (S.best[r.levels[li - 1].key] || 0) >= 1; }
+function roomStars(r) { return r.levels.reduce((n, l) => n + (S.best[l.key] || 0), 0); }
+function nextLevel() {
+  for (let ri = 0; ri < ROOMS.length; ri++) { if (!roomUnlocked(ri)) break; const r = ROOMS[ri]; for (let li = 0; li < r.levels.length; li++) if (!S.best[r.levels[li].key] && levelUnlocked(r, li)) return r.levels[li]; }
+  let worst = null; ROOMS.forEach(r => r.levels.forEach(l => { if ((S.best[l.key] || 0) < 3 && (!worst || (S.best[l.key] || 0) < (S.best[worst.key] || 0))) worst = l; }));
+  return worst || ROOMS[0].levels[0];
+}
+
+/* ===== Sound ===== */
+let AC = null;
+function tone(f, d, type = "sine", v = .06, when = 0, slide = 0) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+const sfx = {
+  tap: () => tone(700, .06, "triangle", .05),
+  good: () => { tone(784, .12, "triangle", .07); tone(1175, .18, "triangle", .07, .09); },
+  bad: () => tone(220, .28, "triangle", .06, 0, 150),
+  win: () => [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, .22, "triangle", .06, i * .09)),
+  coin: () => { tone(1320, .08, "sine", .06); tone(1760, .12, "sine", .06, .07); },
+  splash: () => { tone(500, .15, "sine", .05, 0, 1400); tone(900, .1, "sine", .04, .08, 300); },
+  sparkle: () => [1568, 1976, 2349, 2637].forEach((f, i) => tone(f, .1, "sine", .035, i * .05))
+};
+const cv = $("#fx"), cx = cv.getContext("2d"); let parts = [], raf = 0;
+function confetti(n = 110) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dpr = devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  const cols = ["#ff5fa2", "#a98bff", "#ffc23c", "#3fcfa8", "#ffffff", "#7cc8ff"];
+  for (let i = 0; i < n; i++) parts.push({x:cv.width / 2, y:cv.height * .3, vx:(Math.random() - .5) * 16 * dpr, vy:(-Math.random() * 15 - 4) * dpr, s:(6 + Math.random() * 7) * dpr, c:pick(cols), r:Math.random() * 6, life:110 + Math.random() * 60, g:.42 * dpr, heart:Math.random() < .3});
+  if (!raf) loop();
+}
+function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => { p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += .15; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+    if (p.heart) { const s = p.s / 2; cx.beginPath(); cx.moveTo(0, s * .6); cx.bezierCurveTo(-s * 1.4, -s * .4, -s * .5, -s * 1.4, 0, -s * .5); cx.bezierCurveTo(s * .5, -s * 1.4, s * 1.4, -s * .4, 0, s * .6); cx.fill(); } else cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    cx.restore(); });
+  raf = parts.length ? requestAnimationFrame(loop) : 0;
+}
+
+/* ===== Speaking: family recordings first ===== */
+let curAudio = null;
+const voiceOf = id => voices[id] || BAKED[id] || adamV[id] || "";
+function stopAudio() { if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+function speak(w, btn) {
+  if (typeof w === "string") w = WBY[w];
+  if (!w) return;
+  stopAudio();
+  if (btn) { btn.classList.add("playing"); setTimeout(() => btn.classList.remove("playing"), 1500); }
+  const v = voiceOf(w.id);
+  if (v) { curAudio = new Audio(v); curAudio.play().catch(() => robot(w)); return; }
+  robot(w);
+}
+function robot(w) {
+  const s = window.speechSynthesis; if (!s) return;
+  try { s.cancel(); const kv = s.getVoices().find(v => /^ckb/i.test(v.lang)); const u = new SpeechSynthesisUtterance(kv ? w.ku : w.tts); if (kv) { u.voice = kv; u.lang = kv.lang; } else u.lang = "en-US"; u.rate = .75; u.pitch = 1.15; s.speak(u); } catch (e) {}
+}
+
+
+/* ===== Art: the doll and the baby (original SVG drawings) ===== */
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const t = f < 0 ? 0 : 255, p = Math.abs(f); r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b); return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); }
+const col = id => COLORS[id] || id || "#ff8fc8";
+function hairBack(st, c) {
+  const d = shade(c, -.18);
+  switch (st) {
+    case "bob": return `<path d="M54,74 Q52,26 100,26 Q148,26 146,74 L150,126 Q130,136 112,128 L88,128 Q70,136 50,126 Z" fill="${c}" stroke="${d}" stroke-width="2"/>`;
+    case "pony": return `<path d="M136,60 Q176,64 170,120 Q166,160 150,178 Q160,130 140,96 Z" fill="${c}" stroke="${d}" stroke-width="2"/><circle cx="142" cy="62" r="9" fill="${col("w066")}" stroke="#4a1d4f" stroke-width="1.5"/>`;
+    case "buns": return `<circle cx="62" cy="40" r="20" fill="${c}" stroke="${d}" stroke-width="2"/><circle cx="138" cy="40" r="20" fill="${c}" stroke="${d}" stroke-width="2"/>`;
+    case "curly": { let s = ""; [[56,70],[52,96],[54,122],[60,146],[66,168],[144,70],[148,96],[146,122],[140,146],[134,168],[70,40],[100,30],[130,40]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="17" fill="${c}" stroke="${d}" stroke-width="2"/>`); return s; }
+    case "braids": { let s = ""; for (let i = 0; i < 6; i++) { s += `<ellipse cx="${64 - i}" cy="${112 + i * 16}" rx="10" ry="10" fill="${c}" stroke="${d}" stroke-width="2"/><ellipse cx="${136 + i}" cy="${112 + i * 16}" rx="10" ry="10" fill="${c}" stroke="${d}" stroke-width="2"/>`; } return s + `<circle cx="59" cy="210" r="6" fill="${col("w074")}"/><circle cx="141" cy="210" r="6" fill="${col("w074")}"/>`; }
+    default: return `<path d="M56,74 Q54,26 100,26 Q146,26 144,74 L152,196 Q130,210 112,200 L88,200 Q70,210 48,196 Z" fill="${c}" stroke="${d}" stroke-width="2"/>`;
+  }
+}
+function hairFront(st, c) {
+  const d = shade(c, -.18), hi = shade(c, .35);
+  if (st === "pony" || st === "buns" || st === "braids") return `<path d="M58,74 Q58,30 100,30 Q142,30 142,74 Q130,48 100,46 Q72,48 58,74 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M78,40 Q96,34 112,38" stroke="${hi}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M58,78 Q56,28 100,28 Q144,28 142,78 Q136,58 120,52 Q112,66 86,62 Q72,62 64,70 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M76,40 Q94,32 114,36" stroke="${hi}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+}
+function outfit(L) {
+  const c = col(L.dressC), d = shade(c === "#ffffff" ? "#e8dfe9" : c, -.2), lt = shade(c, .55), sk = SKINS[L.skin] || SKINS[0];
+  const sleeves = r => `<circle cx="74" cy="146" r="${r}" fill="${c}" stroke="${d}" stroke-width="2"/><circle cx="126" cy="146" r="${r}" fill="${c}" stroke="${d}" stroke-width="2"/>`;
+  const bodice = (fill, st) => `<path d="M76,140 Q100,132 124,140 L120,182 L80,182 Z" fill="${fill}" stroke="${st}" stroke-width="2"/>`;
+  switch (L.style) {
+    case "gown": return sleeves(13) + `<path d="M82,178 L118,178 Q170,250 172,312 Q100,330 28,312 Q30,250 82,178 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M48,272 Q74,286 100,272 Q126,286 152,272" stroke="${lt}" stroke-width="4" fill="none"/><path d="M38,300 Q69,314 100,300 Q131,314 162,300" stroke="${lt}" stroke-width="4" fill="none"/>` + bodice(c, d) + `<rect x="80" y="174" width="40" height="9" rx="4" fill="${lt}" stroke="${d}" stroke-width="1.5"/><circle cx="100" cy="178" r="5" fill="${col("e001")}"/>`;
+    case "skirt": return sleeves(9).replace(new RegExp(c, "g"), "#fff6fb") + bodice("#fff6fb", "#e7c9dc") + `<path d="M82,180 L118,180 L140,236 Q100,246 60,236 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M72,214 L128,214" stroke="${lt}" stroke-width="3"/><circle cx="100" cy="156" r="6" fill="${c}"/>`;
+    case "pants": return `<rect x="82" y="182" width="17" height="120" rx="7" fill="${c}" stroke="${d}" stroke-width="2"/><rect x="101" y="182" width="17" height="120" rx="7" fill="${c}" stroke="${d}" stroke-width="2"/>` + sleeves(9).replace(new RegExp(c, "g"), lt) + bodice(lt, d) + `<rect x="80" y="178" width="40" height="10" rx="4" fill="${d}"/><path d="M90,152 Q100,160 110,152" stroke="${c}" stroke-width="3" fill="none"/>`;
+    default: return sleeves(10) + `<path d="M80,178 L120,178 L148,254 Q100,266 52,254 Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M60,240 Q100,252 140,240" stroke="${lt}" stroke-width="4" fill="none"/>` + bodice(c, d) + `<rect x="80" y="174" width="40" height="8" rx="4" fill="${lt}"/><path d="M92,178 l8,-6 l8,6 l-8,6 z" fill="${lt}" stroke="${d}" stroke-width="1"/>`;
+  }
+}
+function dollSVG(L, o = {}) {
+  const sk = SKINS[L.skin] || SKINS[0], sd = shade(sk, -.2), hc = col(L.hairC), A = L.acc || {};
+  const lip = col(L.lipC || "w074"), eye = L.eyeC ? col(L.eyeC) : "", nail = L.nailC ? col(L.nailC) : "", shoes = col(L.shoesC);
+  const view = o.face ? "38 18 124 118" : "0 0 200 340";
+  let s = `<svg viewBox="${view}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eva's doll">`;
+  s += hairBack(L.hair, hc);
+  s += `<rect x="85" y="236" width="12" height="74" rx="6" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><rect x="103" y="236" width="12" height="74" rx="6" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  if (A.socks) s += `<rect x="84" y="288" width="14" height="20" rx="5" fill="#fff" stroke="#e3c3d6"/><rect x="102" y="288" width="14" height="20" rx="5" fill="#fff" stroke="#e3c3d6"/><path d="M85,294h12M103,294h12" stroke="${col("w074")}" stroke-width="2"/>`;
+  s += `<path d="M78,306 Q90,300 98,306 L98,316 L78,316 Z" fill="${shoes}" stroke="${shade(shoes, -.3)}" stroke-width="2"/><path d="M102,306 Q110,300 122,306 L122,316 L102,316 Z" fill="${shoes}" stroke="${shade(shoes, -.3)}" stroke-width="2"/>`;
+  s += `<path d="M74,144 L60,214" stroke="${sd}" stroke-width="13" stroke-linecap="round"/><path d="M74,144 L60,214" stroke="${sk}" stroke-width="10" stroke-linecap="round"/><path d="M126,144 L140,214" stroke="${sd}" stroke-width="13" stroke-linecap="round"/><path d="M126,144 L140,214" stroke="${sk}" stroke-width="10" stroke-linecap="round"/>`;
+  s += `<circle cx="60" cy="219" r="8" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><circle cx="140" cy="219" r="8" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  if (nail) s += [[54,224],[58,227],[63,227],[66,224],[134,224],[138,227],[143,227],[146,224]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${nail}" stroke="#4a1d4f" stroke-width=".6"/>`).join("");
+  s += `<rect x="93" y="110" width="14" height="30" rx="5" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  s += outfit(L);
+  if (A.jacket) { const jc = col(L.dressC === "w073" ? "w067" : "w073"); s += `<path d="M76,140 L94,140 L92,200 L72,196 Z" fill="${jc}" stroke="${shade(jc, -.3)}" stroke-width="2"/><path d="M124,140 L106,140 L108,200 L128,196 Z" fill="${jc}" stroke="${shade(jc, -.3)}" stroke-width="2"/><circle cx="74" cy="147" r="10" fill="${jc}"/><circle cx="126" cy="147" r="10" fill="${jc}"/>`; }
+  if (A.necklace) s += `<path d="M88,136 Q100,150 112,136" stroke="${col("e001")}" stroke-width="2" fill="none"/>` + [88, 94, 100, 106, 112].map((x, i) => `<circle cx="${x}" cy="${[136, 142, 145, 142, 136][i]}" r="2.8" fill="#fff" stroke="${col("w074")}" stroke-width="1"/>`).join("") + `<circle cx="100" cy="149" r="4" fill="${col("w074")}" stroke="#4a1d4f" stroke-width="1"/>`;
+  if (A.bracelet) s += `<ellipse cx="61" cy="210" rx="8" ry="3.5" fill="none" stroke="${col("e001")}" stroke-width="3"/>`;
+  if (A.ring) s += `<circle cx="146" cy="222" r="3" fill="none" stroke="${col("e001")}" stroke-width="2"/><circle cx="146" cy="219" r="2" fill="#7fe3ff"/>`;
+  if (A.bag) s += `<path d="M134,222 Q144,206 154,222" stroke="#4a1d4f" stroke-width="2" fill="none"/><rect x="130" y="222" width="28" height="24" rx="7" fill="${col("w073")}" stroke="#4a1d4f" stroke-width="2"/><circle cx="144" cy="232" r="3" fill="${col("e001")}"/>`;
+  s += `<circle cx="58" cy="86" r="8" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><circle cx="142" cy="86" r="8" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  if (A.earring) s += `<circle cx="58" cy="97" r="3.4" fill="#7fe3ff" stroke="#4a1d4f" stroke-width="1"/><circle cx="142" cy="97" r="3.4" fill="#7fe3ff" stroke="#4a1d4f" stroke-width="1"/>`;
+  s += `<ellipse cx="100" cy="80" rx="41" ry="45" fill="${sk}" stroke="${sd}" stroke-width="2"/>`;
+  if (eye) s += `<ellipse cx="86" cy="77" rx="10" ry="6" fill="${eye}" opacity=".55"/><ellipse cx="114" cy="77" rx="10" ry="6" fill="${eye}" opacity=".55"/>`;
+  [86, 114].forEach(x => { s += `<ellipse cx="${x}" cy="83" rx="7.5" ry="8.5" fill="#fff" stroke="#4a1d4f" stroke-width="1.2"/><circle cx="${x}" cy="85" r="5.4" fill="#6b3f2a"/><circle cx="${x}" cy="85" r="2.6" fill="#1d1020"/><circle cx="${x + 2}" cy="82.5" r="1.7" fill="#fff"/>`; });
+  s += A.lashes ? `<path d="M78,79 l-5,-4 M81,76 l-3,-5 M85,75 l-1,-5 M122,79 l5,-4 M119,76 l3,-5 M115,75 l1,-5" stroke="#1d1020" stroke-width="1.8" stroke-linecap="round"/><path d="M78.5,79 Q86,72 93.5,79 M106.5,79 Q114,72 121.5,79" stroke="#1d1020" stroke-width="2.4" fill="none"/>` : `<path d="M79,79 Q86,74 93,79 M107,79 Q114,74 121,79" stroke="#4a1d4f" stroke-width="1.6" fill="none"/>`;
+  s += `<path d="M78,68 Q86,${L.brow ? 61 : 63} 94,67 M106,67 Q114,${L.brow ? 61 : 63} 122,68" stroke="${shade(hc, -.25)}" stroke-width="${L.brow ? 3.6 : 2.6}" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M98,95 Q100,98 102,95" stroke="${sd}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  s += `<circle cx="76" cy="99" r="7" fill="${col("w074")}" opacity="${L.blush ? .5 : .18}"/><circle cx="124" cy="99" r="7" fill="${col("w074")}" opacity="${L.blush ? .5 : .18}"/>`;
+  s += `<path d="M90,106 Q95,102 100,105 Q105,102 110,106 Q100,116 90,106 Z" fill="${lip}" stroke="${shade(lip === "#ffffff" ? "#e0c0c8" : lip, -.3)}" stroke-width="1.2"/>`;
+  s += hairFront(L.hair, hc);
+  if (A.flower) s += `<g transform="translate(66 50)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${Math.cos(a * Math.PI / 180) * 6}" cy="${Math.sin(a * Math.PI / 180) * 6}" r="5" fill="${col("w074")}" stroke="#4a1d4f" stroke-width="1"/>`).join("")}<circle r="4" fill="${col("w069")}"/></g>`;
+  if (A.hat) s += `<ellipse cx="100" cy="38" rx="58" ry="12" fill="${col("w069")}" stroke="#4a1d4f" stroke-width="2"/><path d="M70,38 Q70,8 100,8 Q130,8 130,38 Z" fill="${col("w069")}" stroke="#4a1d4f" stroke-width="2"/><path d="M71,32 Q100,40 129,32" stroke="${col("w074")}" stroke-width="5" fill="none"/>`;
+  else if (A.crown) s += `<path d="M76,36 L80,12 L90,26 L100,6 L110,26 L120,12 L124,36 Z" fill="${col("e001")}" stroke="#4a1d4f" stroke-width="2"/><circle cx="100" cy="24" r="4" fill="${col("w074")}"/><circle cx="85" cy="28" r="3" fill="#7fe3ff"/><circle cx="115" cy="28" r="3" fill="#7fe3ff"/>`;
+  if (A.perfume || L.fx === "sparkle") s += sparkles(o.face ? [[60,40],[140,50],[150,110],[52,118]] : [[30,60],[170,90],[24,200],[176,240],[100,8]]);
+  if (L.fx === "hearts") s += `<text x="150" y="40" font-size="22">💖</text><text x="28" y="60" font-size="18">💕</text>`;
+  if (L.fx === "bubbles") s += [[40,60],[160,70],[150,180],[46,190],[100,14]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${7 + i % 3 * 3}" fill="rgba(150,220,255,.45)" stroke="#7cc8ff" stroke-width="1.5"/>`).join("");
+  if (o.hits) s += o.hits;
+  return s + `</svg>`;
+}
+function sparkles(pts) { return pts.map(([x, y], i) => `<path d="M${x},${y - 7} L${x + 2},${y - 2} L${x + 7},${y} L${x + 2},${y + 2} L${x},${y + 7} L${x - 2},${y + 2} L${x - 7},${y} L${x - 2},${y - 2} Z" fill="${["#ffc23c", "#ff8fc8", "#a98bff", "#7fe3ff"][i % 4]}"/>`).join(""); }
+
+/* Baby. mood: happy | sad | cry | sleep | tired | hungry | thirsty | sick | loved | laugh | warm | cold | clean | dirty */
+function babySVG(B = {}, hits = "") {
+  const sk = SKINS[S.look.skin] || SKINS[0], sd = shade(sk, -.2), on = col(B.c || S.look.babyC), od = shade(on === "#ffffff" ? "#e4dce6" : on, -.25), m = B.mood || "happy";
+  let s = `<svg viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Baby">`;
+  s += `<ellipse cx="82" cy="226" rx="17" ry="15" fill="${on}" stroke="${od}" stroke-width="2"/><ellipse cx="138" cy="226" rx="17" ry="15" fill="${on}" stroke="${od}" stroke-width="2"/>`;
+  s += `<circle cx="76" cy="238" r="11" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><circle cx="144" cy="238" r="11" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  s += `<ellipse cx="110" cy="182" rx="54" ry="50" fill="${on}" stroke="${od}" stroke-width="2"/><circle cx="110" cy="180" r="12" fill="${shade(on, .5)}"/>`;
+  s += `<ellipse cx="58" cy="170" rx="14" ry="24" fill="${on}" stroke="${od}" stroke-width="2" transform="rotate(20 58 170)"/><ellipse cx="162" cy="170" rx="14" ry="24" fill="${on}" stroke="${od}" stroke-width="2" transform="rotate(-20 162 170)"/>`;
+  s += `<circle cx="48" cy="192" r="12" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><circle cx="172" cy="192" r="12" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  s += `<circle cx="50" cy="94" r="12" fill="${sk}" stroke="${sd}" stroke-width="1.5"/><circle cx="170" cy="94" r="12" fill="${sk}" stroke="${sd}" stroke-width="1.5"/>`;
+  s += `<circle cx="110" cy="88" r="60" fill="${m === "cold" ? shade(sk, -.05) : sk}" stroke="${sd}" stroke-width="2"/>`;
+  s += `<path d="M104,30 Q100,14 114,16 Q124,20 116,28" stroke="${col(S.look.hairC)}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const closed = m === "sleep" || m === "tired" || m === "cry" || m === "laugh" || m === "loved";
+  if (m === "laugh" || m === "loved") s += `<path d="M80,90 Q88,80 96,90 M124,90 Q132,80 140,90" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else if (closed) s += `<path d="M80,88 Q88,96 96,88 M124,88 Q132,96 140,88" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else s += [88, 132].map(x => `<circle cx="${x}" cy="88" r="7" fill="#3a2233"/><circle cx="${x + 2.5}" cy="85.5" r="2.4" fill="#fff"/>`).join("");
+  if (m === "sad" || m === "cry") s += `<path d="M80,76 L94,80 M140,76 L126,80" stroke="#3a2233" stroke-width="2.5" stroke-linecap="round"/>`;
+  s += `<circle cx="78" cy="110" r="10" fill="${m === "warm" || m === "sick" ? "#ff6b6b" : col("w074")}" opacity="${m === "warm" || m === "sick" ? .6 : .45}"/><circle cx="142" cy="110" r="10" fill="${m === "warm" || m === "sick" ? "#ff6b6b" : col("w074")}" opacity="${m === "warm" || m === "sick" ? .6 : .45}"/>`;
+  s += `<path d="M106,102 Q110,106 114,102" stroke="${sd}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const mouth = {happy:`<path d="M96,118 Q110,132 124,118" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    laugh:`<path d="M94,116 Q110,142 126,116 Z" fill="#c0365a" stroke="#3a2233" stroke-width="2.5"/>`, loved:`<path d="M96,118 Q110,132 124,118" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    sad:`<path d="M98,128 Q110,118 122,128" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, cry:`<path d="M96,130 Q110,112 124,130 Z" fill="#c0365a" stroke="#3a2233" stroke-width="2.5"/>`,
+    sleep:`<circle cx="110" cy="124" r="4" fill="#c0365a"/>`, tired:`<ellipse cx="110" cy="124" rx="7" ry="9" fill="#c0365a" stroke="#3a2233" stroke-width="2"/>`, hungry:`<ellipse cx="110" cy="124" rx="8" ry="7" fill="#c0365a" stroke="#3a2233" stroke-width="2"/>`,
+    thirsty:`<path d="M98,124 Q110,118 122,124" stroke="#3a2233" stroke-width="3" fill="none"/><path d="M110,124 q4,6 0,9 q-4,-3 0,-9" fill="#ff8fa8"/>`, sick:`<path d="M98,126 Q104,120 110,126 Q116,132 122,126" stroke="#3a2233" stroke-width="3" fill="none"/>`,
+    warm:`<path d="M98,122 Q110,130 122,122" stroke="#3a2233" stroke-width="3" fill="none"/>`, cold:`<path d="M96,124 l6,-4 l6,4 l6,-4 l6,4 l6,-4" stroke="#3a2233" stroke-width="2.5" fill="none"/>`,
+    clean:`<path d="M96,118 Q110,132 124,118" stroke="#3a2233" stroke-width="3.5" fill="none" stroke-linecap="round"/>`, dirty:`<path d="M98,124 L122,124" stroke="#3a2233" stroke-width="3.5" stroke-linecap="round"/>`};
+  s += mouth[m] || mouth.happy;
+  if (m === "cry") s += `<path d="M84,96 q-6,14 0,18 q6,-4 0,-18 M136,96 q-6,14 0,18 q6,-4 0,-18" fill="#6cc4ff"/>`;
+  if (m === "sleep" || m === "tired") s += `<text x="160" y="36" font-size="24" font-family="Fredoka,sans-serif" font-weight="700" fill="#a98bff">${m === "sleep" ? "Z z z" : "~"}</text>`;
+  if (m === "warm") s += `<text x="168" y="40" font-size="26">☀️</text><path d="M160,70 q-5,8 0,11 q5,-3 0,-11" fill="#6cc4ff"/>`;
+  if (m === "cold") s += `<text x="16" y="40" font-size="24">❄️</text><text x="174" y="64" font-size="20">❄️</text><path d="M40,150 l-8,4 M38,162 l-9,1 M180,150 l8,4 M182,162 l9,1" stroke="#6cc4ff" stroke-width="3" stroke-linecap="round"/>`;
+  if (m === "sick") s += `<text x="160" y="40" font-size="26">🌡️</text>`;
+  if (m === "loved") s += `<text x="16" y="44" font-size="24">💗</text><text x="172" y="50" font-size="20">💕</text>`;
+  if (m === "hungry") s += `<g><circle cx="178" cy="30" r="22" fill="#fff" stroke="#4a1d4f" stroke-width="2"/><circle cx="160" cy="56" r="5" fill="#fff" stroke="#4a1d4f" stroke-width="2"/><text x="166" y="40" font-size="24">🍼</text></g>`;
+  if (m === "thirsty") s += `<g><circle cx="178" cy="30" r="22" fill="#fff" stroke="#4a1d4f" stroke-width="2"/><circle cx="160" cy="56" r="5" fill="#fff" stroke="#4a1d4f" stroke-width="2"/><text x="166" y="40" font-size="24">💧</text></g>`;
+  if (m === "dirty") s += `<ellipse cx="128" cy="62" rx="9" ry="6" fill="#8a5a32" opacity=".7"/><ellipse cx="92" cy="190" rx="12" ry="8" fill="#8a5a32" opacity=".7"/><ellipse cx="136" cy="206" rx="8" ry="6" fill="#8a5a32" opacity=".7"/><text x="170" y="40" font-size="22">🪰</text>`;
+  if (m === "clean" || B.bubbles) s += sparkles([[30,40],[190,60],[24,150],[196,170]]) + `<circle cx="40" cy="70" r="9" fill="rgba(150,220,255,.5)" stroke="#7cc8ff"/><circle cx="182" cy="120" r="7" fill="rgba(150,220,255,.5)" stroke="#7cc8ff"/>`;
+  if (B.hat) s += `<path d="M60,58 Q62,16 110,14 Q158,16 160,58 Q110,44 60,58 Z" fill="${col("w067")}" stroke="#4a1d4f" stroke-width="2"/><circle cx="110" cy="12" r="9" fill="#fff" stroke="#4a1d4f" stroke-width="2"/>`;
+  if (B.extra) s += B.extra;
+  return s + hits + `</svg>`;
+}
+
+
+/* ===== Tabs ===== */
+let TAB = "home", G = null, holdTimer = null, resetArmed = false, buyArmed = "";
+function go(tab) { stopAudio(); micStop(); G = null; REC = null; GR = null; TAB = tab; ({home:renderHome, rooms:renderRooms, studio:renderStudio, nursery:renderNursery})[tab](); }
+
+/* ----- Home ----- */
+function renderHome() {
+  const L = nextLevel(), gift = S.giftDay !== today(), st = S.lastDay === today() || S.lastDay === yesterday() ? S.streak : 0;
+  show(`<section class="stage">
+    <div class="hi">${wsay("w001")}, Eva! ${kuSpan(wku("w001") + " ئیڤا")}</div>
+    <div class="doll">${dollSVG(S.look)}</div><div class="baby">${babySVG({mood:"happy", hat:S.look.babyHat})}</div></section>
+  <section class="panel nextup"><span class="lbl">NEXT LESSON</span>
+    <span class="lv">${L.room.icon} ${L.room.name} · ${MODES[L.mode].i} ${L.n}</span>
+    <button class="btn b-pink play" data-act="level" data-r="${L.ri}" data-l="${L.li}">▶ PLAY</button></section>
+  ${gift ? `<button class="panel mini" data-act="gift" style="text-align:left;border-color:var(--pink)"><span class="ic">🎁</span><span class="tx"><b>Daily gift</b><small>Tap to get 25 ✨ today</small></span><span class="btn b-gold sm">OPEN</span></button>` : ""}
+  ${S.boxes ? `<button class="panel mini" data-act="openbox" style="text-align:left;border-color:var(--gold)"><span class="ic">🎀</span><span class="tx"><b>${S.boxes} gift box${S.boxes > 1 ? "es" : ""} to open!</b><small>Something new for your doll</small></span><span class="btn b-pink sm">OPEN</span></button>` : ""}
+  <div class="quick"><button class="qbtn b-white" data-tab="studio"><span>👗</span>Studio<small>Dress up your doll</small></button><button class="qbtn b-white" data-tab="nursery"><span>👶</span>Baby ${S.babyName}<small>Look after the baby</small></button></div>
+  <section class="panel mini"><span class="ic">🔥</span><span class="tx"><b>${st} day streak</b><small>Play every day to keep it going</small></span><span class="say" style="font-size:22px">⭐ ${totalStars()}/${ALL_LEVELS * 3}</span></section>`);
+}
+
+/* ----- Lessons ----- */
+function renderRooms(ri = null) {
+  if (ri === null) {
+    show(`<h1 class="title">Lessons</h1><p class="sub">Win the Show Time to open the next room</p>
+    ${ROOMS.map((r, i) => { const ok = roomUnlocked(i); return `<button class="room-card ${ok ? "" : "locked"}" style="--c1:${r.c1};--c2:${r.c2}" data-act="room" data-r="${i}"><span class="ri">${ok ? r.icon : "🔒"}</span><span><span class="rn">${r.name}</span><br><span class="rk">${r.words.length} words · ${r.levels.length} levels</span></span><span class="rs">⭐ ${roomStars(r)}/${r.levels.length * 3}</span></button>`; }).join("")}`);
+    return;
+  }
+  const r = ROOMS[ri], cur = nextLevel();
+  show(`<button class="btn b-white sm back" data-act="rooms">◀ All rooms</button>
+  <h1 class="title">${r.icon} ${r.name}</h1>
+  <div class="path">${r.levels.map((l, li) => { const ok = levelUnlocked(r, li); return `<button class="lvl ${ok ? "" : "locked"} ${l === cur ? "cur" : ""} ${l.mode === "show" ? "show" : ""}" data-act="level" data-r="${ri}" data-l="${li}"><span class="li">${ok ? MODES[l.mode].i : "🔒"}</span><span><span class="ln">${l.n}</span><br><span class="lw">${l.words.slice(0, 4).map(w => w.say).join(" · ")}${l.words.length > 4 ? " …" : ""}</span></span><span class="ls">${stars(S.best[l.key] || 0)}</span></button>`; }).join("")}</div>`);
+}
+function openLevel(ri, li) {
+  const r = ROOMS[ri], l = r.levels[li];
+  if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${ROOMS[ri - 1].name} first!`); return; }
+  if (!levelUnlocked(r, li)) { sfx.bad(); toast("Finish the level before this one first."); return; }
+  sfx.tap();
+  sheet(`<h2 class="title">${MODES[l.mode].i} ${l.n}</h2><p class="sub">${MODES[l.mode].d}</p>
+    <div class="chips">${l.words.slice(0, 12).map(w => `<span class="chip">${w.pic} <b>${w.say}</b> ${kuSpan(w.ku)}</span>`).join("")}${l.words.length > 12 ? `<span class="chip">+${l.words.length - 12} more</span>` : ""}</div>
+    <p class="sub" style="font-size:24px">${stars(S.best[l.key] || 0)}</p>
+    <button class="btn b-pink play" data-act="start" data-r="${ri}" data-l="${li}">START</button>`);
+}
+function startLevel(ri, li) {
+  const l = ROOMS[ri].levels[li]; closeSheet(); stopAudio();
+  G = {l, mode:l.mode, i:0, miss:0, done:false, look:JSON.parse(JSON.stringify(S.look))};
+  G.look.fx = "";
+  ({learn:startLearn, quiz:startQuiz, show:startQuiz, memory:startMemory, talk:startTalk, paint:startPaint, face:startFace, bath:startBath, dress:startDress, feed:startFeed, mood:startMood, count:startCount})[l.mode]();
+}
+const ghead = (extra = "") => `<div class="ghead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="gtag">${MODES[G.mode].i} ${G.l.n}</span>${extra}</div><div class="prog"><i style="width:${Math.round(G.i / G.n * 100)}%"></i></div>`;
+const poolOf = (l, n = 4) => l.words.length >= n ? l.words : l.room.words.length >= n ? l.room.words : W;
+function others(w, pool, n, key = "id") { const seen = new Set([w[key]]); const out = []; shuffle(pool).forEach(x => { if (out.length < n && !seen.has(x[key]) && x.id !== w.id) { seen.add(x[key]); out.push(x); } }); return out; }
+
+/* ----- Learn ----- */
+function startLearn() { G.n = G.l.words.length; renderLearn(); }
+function renderLearn() {
+  const w = G.l.words[G.i];
+  show(ghead() + `<article class="card"><div class="picbig">${w.pic}</div><div class="big-say">${w.say}</div><div class="big-ku" lang="ckb">${w.ku}</div><div class="en">${w.en}</div>
+    <button class="speak" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></article>
+  <button class="btn ${S.said[w.id] ? "b-mint" : "b-gold"}" data-act="said" data-w="${w.id}">${S.said[w.id] ? "✓ You said it!" : "🗣️ I SAID IT OUT LOUD (+1 ✨)"}</button>
+  <div class="row"><button class="btn b-white" data-act="lprev" ${G.i ? "" : "disabled"}>◀</button><button class="btn b-pink" data-act="lnext">${G.i < G.n - 1 ? "NEXT ▶" : "DONE ✓"}</button></div>`, true);
+  S.seen[w.id] = 1; save(); setTimeout(() => speak(w), 250);
+}
+
+/* ----- Quiz & Show Time ----- */
+function startQuiz() {
+  const ws = G.l.words, show = G.mode === "show";
+  let list = show ? shuffle(ws).slice(0, 10) : shuffle(ws.concat(shuffle(ws).slice(0, Math.max(0, 8 - ws.length))));
+  if (show && list.length < 10) list = list.concat(shuffle(ws).slice(0, 10 - list.length));
+  const types = ["hear", "read", "find"];
+  G.q = list.map((w, i) => ({w, type:types[i % 3]})); G.n = G.q.length; G.hearts = 3; G.retry = new Set(); renderQ();
+}
+function renderQ() {
+  const Q = G.q[G.i], w = Q.w; G.busy = false;
+  if (!Q.opts) Q.opts = shuffle([w].concat(others(w, poolOf(G.l), 3, Q.type === "find" ? "say" : "pic")));
+  let prompt, opts;
+  if (Q.type === "hear") { prompt = `<button class="speak" data-act="speakw" data-w="${w.id}" aria-label="Hear it again">🔊</button><span class="q">Which one did you hear?</span>`; opts = Q.opts.map((o, j) => `<button class="opt" data-act="ans" data-j="${j}"><span class="o-pic">${o.pic}</span><span class="o-en">${o.en}</span></button>`).join(""); }
+  else if (Q.type === "read") { prompt = `<span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button><span class="q">What does it mean?</span>`; opts = Q.opts.map((o, j) => `<button class="opt" data-act="ans" data-j="${j}"><span class="o-pic">${o.pic}</span><span class="o-en">${o.en}</span></button>`).join(""); }
+  else { prompt = `<span style="font-size:56px">${w.pic}</span><span class="say" style="color:var(--ink)">${w.en}</span><span class="q">How do you say it in Kurdish?</span>`; opts = Q.opts.map((o, j) => `<button class="opt" data-act="ans" data-j="${j}"><span class="o-say">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join(""); }
+  const hearts = G.mode === "show" ? `<span class="hearts">${[0, 1, 2].map(i => i < G.hearts ? "💖" : "🤍").join("")}</span>` : "";
+  show(ghead(hearts) + (G.mode === "show" ? `<div class="scene" style="min-height:0;padding:4px"><div style="width:120px">${dollSVG(G.look)}</div></div>` : "") + `<section class="prompt">${prompt}</section><div class="opts">${opts}</div><div class="feedback" id="fb"></div>`, true);
+  if (Q.type !== "find") setTimeout(() => speak(w), 250);
+}
+function answerQ(j) {
+  if (G.busy) return; G.busy = true;
+  const Q = G.q[G.i], o = Q.opts[j], ok = o.id === Q.w.id, btns = document.querySelectorAll(".opt");
+  btns.forEach((b, k) => { if (Q.opts[k].id === Q.w.id) b.classList.add("ok"); else if (k === j) b.classList.add("bad"); else b.classList.add("dim"); });
+  if (ok) { sfx.good(); S.won[Q.w.id] = 1; $("#fb").textContent = pick(["Yes! 💖", "Super! ✨", "Pretty perfect! 🌸", wsay("p017") + " 🎉"]); if (Q.type === "find") speak(Q.w); if (G.mode === "show") { G.look.fx = "sparkle"; } }
+  else { sfx.bad(); G.miss++; $("#fb").innerHTML = `It's <b>${Q.w.say}</b> ${kuSpan(Q.w.ku)}`; speak(Q.w);
+    if (G.mode === "show") { G.hearts--; if (G.hearts <= 0) { setTimeout(() => endGame(0), 1500); return; } }
+    else if (!G.retry.has(Q.w.id)) { G.retry.add(Q.w.id); G.q.push({w:Q.w, type:Q.type === "find" ? "read" : "find"}); G.n = G.q.length; } }
+  setTimeout(() => { G.i++; if (G.i >= G.q.length) endGame(G.mode === "show" ? G.hearts : starsFor(G.miss)); else renderQ(); }, ok ? 1000 : 1700);
+}
+const starsFor = miss => miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+
+/* ----- Memory match ----- */
+function startMemory() {
+  const ws = shuffle(G.l.words).slice(0, 6); G.n = ws.length; G.flip = []; G.matched = new Set();
+  G.cards = shuffle(ws.flatMap(w => [{w, k:"pic"}, {w, k:"word"}])); renderMemory();
+}
+function renderMemory() {
+  show(ghead() + `<p class="sub">Match each picture with its Kurdish word</p><div class="mgrid">${G.cards.map((c, i) => { const up = G.flip.includes(i) || G.matched.has(c.w.id);
+    return `<button class="mcard ${up ? "up" : ""} ${G.matched.has(c.w.id) ? "done" : ""}" data-act="flip" data-i="${i}" aria-label="Card">${up ? (c.k === "pic" ? `${c.w.pic}<span class="me">${c.w.en}</span>` : `<span class="ms">${c.w.say}</span><span class="mk" lang="ckb">${c.w.ku}</span>`) : "🎀"}</button>`; }).join("")}</div>`, true);
+}
+function flipCard(i) {
+  if (G.busy || G.flip.includes(i) || G.matched.has(G.cards[i].w.id)) return;
+  G.flip.push(i); sfx.tap(); if (G.cards[i].k === "word") speak(G.cards[i].w);
+  renderMemory();
+  if (G.flip.length === 2) {
+    const [a, b] = G.flip.map(k => G.cards[k]); G.busy = true;
+    if (a.w.id === b.w.id) { setTimeout(() => { sfx.good(); speak(a.w); S.won[a.w.id] = 1; G.matched.add(a.w.id); G.flip = []; G.busy = false; G.i = G.matched.size; renderMemory(); if (G.matched.size === G.n) setTimeout(() => endGame(G.miss <= 3 ? 3 : G.miss <= 7 ? 2 : 1), 700); }, 500); }
+    else { G.miss++; setTimeout(() => { G.flip = []; G.busy = false; renderMemory(); }, 1100); }
+  }
+}
+
+/* ----- Say It Party ----- */
+function startTalk() { G.list = shuffle(G.l.words).slice(0, 10); G.n = G.list.length; renderTalk(false); }
+function renderTalk(open) {
+  const w = G.list[G.i];
+  show(ghead() + `<article class="card"><div class="picbig">${w.pic}</div><div class="en" style="font-size:24px;color:var(--ink)">${w.en}</div>
+    ${open ? `<div class="big-say">${w.say}</div><div class="big-ku" lang="ckb">${w.ku}</div><button class="speak" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button>` : `<p class="sub">Say it in Kurdish, out loud! Then check.</p>`}</article>
+  ${open ? `<div class="row"><button class="btn b-white" data-act="talk" data-ok="0">🔁 Not yet</button><button class="btn b-mint" data-act="talk" data-ok="1">✅ I said it right</button></div>` : `<button class="btn b-pink play" data-act="reveal">👀 CHECK ME</button>`}`, true);
+  if (open) speak(w);
+}
+
+/* ----- Paint the dress (colors) ----- */
+function startPaint() { const pool = G.l.words.filter(w => COLORS[w.id]); G.list = shuffle(pool).concat(shuffle(pool)).slice(0, 8); G.n = G.list.length; renderPaint(); }
+function renderPaint() {
+  const w = G.list[G.i], tgt = [TARGETS[0], TARGETS[1], TARGETS[2]][G.i % 3], pool = G.l.words.filter(x => COLORS[x.id]);
+  if (!G.opts || G.optsFor !== G.i) { G.opts = shuffle([w].concat(others(w, pool, 5))); G.optsFor = G.i; } G.busy = false; G.tgt = tgt;
+  show(ghead() + `<div class="scene tall">${dollSVG(G.look)}</div>
+  <section class="prompt"><span class="q">Make the ${tgt.n.toLowerCase()} (${wsay(tgt.w)} ${kuSpan(wku(tgt.w))})…</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section>
+  <div class="swatches">${G.opts.map((o, j) => `<button class="sw" style="background:${COLORS[o.id]}" data-act="paint" data-j="${j}" aria-label="Color ${j + 1}"></button>`).join("")}</div>`, true);
+  setTimeout(() => speak(w), 250);
+}
+function answerPaint(j, el) {
+  if (G.busy) return; const w = G.list[G.i], o = G.opts[j];
+  if (o.id === w.id) { G.busy = true; el.classList.add("ok"); sfx.good(); S.won[w.id] = 1; G.look[G.tgt.id] = w.id; G.look.fx = "sparkle"; speak(w); setTimeout(() => { G.i++; G.look.fx = ""; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderPaint(); }, 1100); const sc = $(".scene"); if (sc) sc.innerHTML = dollSVG(G.look); }
+  else { el.classList.add("bad"); sfx.bad(); G.miss++; toast(`That's ${o.say}. Listen again!`); setTimeout(() => speak(w), 600); }
+}
+
+/* ----- Tap-the-part games (makeup on the face, bath for the baby) ----- */
+const FACE_PARTS = [
+  {ids:["e003"], shape:`<ellipse cx="100" cy="82" rx="40" ry="44"/>`},
+  {ids:["w062", "w053"], shape:`<path d="M54,74 Q52,22 100,22 Q148,22 146,74 L146,60 Q130,40 100,40 Q70,40 54,60 Z"/><circle cx="100" cy="34" r="16"/>`},
+  {ids:["e006"], shape:`<ellipse cx="86" cy="66" rx="10" ry="6"/><ellipse cx="114" cy="66" rx="10" ry="6"/>`},
+  {ids:["w054", "e007"], shape:`<circle cx="86" cy="82" r="10"/><circle cx="114" cy="82" r="10"/>`},
+  {ids:["w055"], shape:`<circle cx="58" cy="88" r="10"/><circle cx="142" cy="88" r="10"/>`},
+  {ids:["w056"], shape:`<circle cx="100" cy="95" r="7"/>`},
+  {ids:["e005"], shape:`<circle cx="74" cy="101" r="9"/><circle cx="126" cy="101" r="9"/>`},
+  {ids:["w057", "e004", "w058"], shape:`<ellipse cx="100" cy="108" rx="13" ry="8"/>`}
+];
+const BABY_PARTS = [
+  {ids:["e011"], shape:`<circle cx="70" cy="148" r="13"/><circle cx="150" cy="148" r="13"/>`},
+  {ids:["e010"], shape:`<ellipse cx="110" cy="146" rx="16" ry="7"/>`},
+  {ids:["w063"], shape:`<circle cx="110" cy="166" r="13"/>`},
+  {ids:["w065"], shape:`<ellipse cx="110" cy="200" rx="26" ry="16"/>`},
+  {ids:["w059", "e008", "e009"], shape:`<circle cx="48" cy="192" r="15"/><circle cx="172" cy="192" r="15"/>`},
+  {ids:["w061"], shape:`<ellipse cx="82" cy="222" rx="15" ry="10"/><ellipse cx="138" cy="222" rx="15" ry="10"/>`},
+  {ids:["w060"], shape:`<circle cx="76" cy="240" r="12"/><circle cx="144" cy="240" r="12"/>`},
+  {ids:["w053"], shape:`<circle cx="110" cy="50" r="26"/>`}
+];
+const hitsFor = parts => parts.map((p, k) => `<g class="hit" data-act="part" data-k="${k}">${p.shape}</g>`).join("");
+function startFace() { G.parts = FACE_PARTS; const pool = G.l.words.filter(w => FACE_PARTS.some(p => p.ids.includes(w.id))); G.list = shuffle(pool).slice(0, 8); G.n = G.list.length; renderPart(); }
+function startBath() { G.parts = BABY_PARTS; const pool = G.l.words.filter(w => BABY_PARTS.some(p => p.ids.includes(w.id))); G.list = shuffle(pool).concat(shuffle(pool)).slice(0, 8); G.n = G.list.length; G.baby = {mood:"dirty"}; renderPart(); }
+function partScene() { return G.mode === "face" ? `<div class="scene face">${dollSVG(G.look, {face:true, hits:hitsFor(G.parts)})}</div>` : `<div class="scene baby bath">${babySVG(G.baby, hitsFor(G.parts))}</div>`; }
+function renderPart() {
+  const w = G.list[G.i]; G.busy = false;
+  show(ghead() + partScene() + `<section class="prompt"><span class="q">${G.mode === "face" ? "Tap the…" : "Wash the baby's…"}</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section><div class="feedback" id="fb"></div>`, true);
+  setTimeout(() => speak(w), 250);
+}
+function answerPart(k, el) {
+  if (G.busy) return; const w = G.list[G.i], p = G.parts[k];
+  if (p.ids.includes(w.id)) {
+    G.busy = true; sfx[G.mode === "face" ? "sparkle" : "splash"](); S.won[w.id] = 1; speak(w);
+    if (G.mode === "face") faceFx(w.id); else { G.baby.bubbles = true; G.baby.mood = G.i >= G.n - 2 ? "clean" : "laugh"; }
+    const sc = $(".scene"); if (sc) sc.innerHTML = G.mode === "face" ? dollSVG(G.look, {face:true, hits:hitsFor(G.parts)}) : babySVG(G.baby, hitsFor(G.parts));
+    $("#fb").textContent = G.mode === "face" ? "So pretty! ✨" : "Splash! 🫧";
+    setTimeout(() => { G.i++; G.look.fx = ""; if (G.mode === "bath") G.baby = {mood:G.i >= G.n ? "clean" : "dirty", bubbles:false}; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderPart(); }, 1200);
+  } else {
+    G.miss++; sfx.bad(); el.classList.add("wrong"); setTimeout(() => el.classList.remove("wrong"), 600);
+    const nm = p.ids.find(id => WBY[id]); $("#fb").innerHTML = nm ? `That's the <b>${wsay(nm)}</b> ${kuSpan(wku(nm))}. Try again!` : "Try again!";
+    setTimeout(() => speak(w), 700);
+  }
+}
+function faceFx(id) {
+  const L = G.look, c = pick(["w066", "w074", "w073", "w067", "w072"]);
+  ({w054:() => L.eyeC = c, e007:() => L.acc.lashes = true, e006:() => L.brow = true, w055:() => L.acc.earring = true, w056:() => L.fx = "sparkle", w057:() => L.lipC = c, e004:() => L.lipC = c, w058:() => L.fx = "sparkle",
+    e005:() => L.blush = true, w062:() => L.acc.flower = true, w053:() => L.acc.crown = true, e003:() => L.fx = "hearts"}[id] || (() => L.fx = "sparkle"))();
+}
+
+/* ----- Dress Up (clothes, jewels, beauty) ----- */
+const DRESS_FX = {
+  e012:L => L.style = pick(["kiras", "skirt", "pants"]), e013:L => L.style = "kiras", e014:L => L.style = "skirt", e015:L => L.style = "pants", e016:L => L.acc.jacket = true,
+  e017:L => L.shoesC = pick(["w066", "w067", "w073", "w069"]), e018:L => L.acc.socks = true, e019:L => { L.acc.hat = true; L.acc.crown = false; }, e020:L => L.acc.bag = true,
+  e021:L => { L.acc.crown = true; L.acc.hat = false; }, e022:L => L.acc.necklace = true, e023:L => L.acc.earring = true, e024:L => L.acc.ring = true, e025:L => L.acc.bracelet = true,
+  e026:L => L.acc.flower = true, e027:L => { L.style = "gown"; L.acc.crown = true; L.acc.hat = false; }, e028:L => L.fx = "sparkle",
+  e029:L => { L.lipC = "w066"; L.blush = true; L.eyeC = "w073"; }, e030:L => L.lipC = pick(["w066", "w074", "w073"]), e031:L => L.fx = "hearts", e032:L => L.hair = pick(["pony", "buns", "braids", "curly"]),
+  e033:L => L.fx = "sparkle", e034:L => L.nailC = pick(["w066", "w074", "w073"]), e035:L => L.fx = "bubbles", e036:L => L.fx = "bubbles"
+};
+function startDress() { const pool = G.l.words.filter(w => DRESS_FX[w.id]); G.pool = pool; G.list = shuffle(pool).slice(0, 8); G.n = G.list.length; G.look.acc = {}; renderPick(); }
+function startFeed() { const pool = G.l.words.filter(w => w.id !== "e037"); G.pool = pool; G.list = shuffle(pool).slice(0, 8); G.n = G.list.length; G.baby = {mood:"sad"}; renderPick(); }
+function renderPick() {
+  const w = G.list[G.i]; G.busy = false;
+  if (G.optsFor !== G.i) { G.opts = shuffle([w].concat(others(w, G.pool, 3, "pic"))); G.optsFor = G.i; }
+  const scene = G.mode === "dress" ? `<div class="scene tall">${dollSVG(G.look)}</div>` : `<div class="scene baby">${babySVG(G.baby)}</div>`;
+  const ask = G.mode === "dress" ? `<span class="q">Find the…</span>` : `<span class="q">Baby ${S.babyName} wants…</span>`;
+  show(ghead() + scene + `<section class="prompt">${ask}<span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section>
+  <div class="tray">${G.opts.map((o, j) => `<button class="opt big" data-act="pickit" data-j="${j}" aria-label="Choice ${j + 1}"><span class="o-pic">${o.pic}</span></button>`).join("")}</div><div class="feedback" id="fb"></div>`, true);
+  setTimeout(() => speak(w), 250);
+}
+function answerPick(j, el) {
+  if (G.busy) return; const w = G.list[G.i], o = G.opts[j];
+  if (o.id === w.id) {
+    G.busy = true; el.classList.add("ok"); sfx.good(); S.won[w.id] = 1; speak(w);
+    if (G.mode === "dress") { G.look.fx = ""; DRESS_FX[w.id](G.look); } else G.baby = {mood:pick(["laugh", "happy", "loved"])};
+    const sc = $(".scene"); if (sc) sc.innerHTML = G.mode === "dress" ? dollSVG(G.look) : babySVG(G.baby);
+    $("#fb").textContent = G.mode === "dress" ? pick(["Gorgeous! ✨", "So pretty! 💖", "Love it! 🌸"]) : pick(["The baby is happy! 💗", "Yay! 👶", "Thank you! 🍼"]);
+    setTimeout(() => { G.i++; if (G.mode === "feed") G.baby = {mood:pick(["sad", "cry", "hungry"])}; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderPick(); }, 1200);
+  } else { el.classList.add("bad"); sfx.bad(); G.miss++; $("#fb").innerHTML = `That's <b>${o.say}</b> ${kuSpan(o.ku)}`; setTimeout(() => speak(w), 700); }
+}
+
+/* ----- How does baby feel? ----- */
+const MOODS = {w098:"happy", w099:"sad", w101:"tired", w102:"hungry", w103:"thirsty", w105:"sick", w107:"loved", e049:"sleep", e050:"cry", e051:"laugh", e052:"warm", e053:"cold", e054:"clean", e055:"dirty"};
+function startMood() { const pool = G.l.words.filter(w => MOODS[w.id]); G.pool = pool; G.list = shuffle(pool).slice(0, 8); G.n = G.list.length; renderMood(); }
+function renderMood() {
+  const w = G.list[G.i]; G.busy = false;
+  if (G.optsFor !== G.i) { G.opts = shuffle([w].concat(others(w, G.pool.filter(x => MOODS[x.id] !== MOODS[w.id]), 3))); G.optsFor = G.i; }
+  show(ghead() + `<div class="scene baby">${babySVG({mood:MOODS[w.id]})}</div><section class="prompt"><span class="q">How does the baby feel?</span></section>
+  <div class="opts">${G.opts.map((o, j) => `<button class="opt" data-act="moodans" data-j="${j}"><span class="o-say">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join("")}</div><div class="feedback" id="fb"></div>`, true);
+}
+function answerMood(j) {
+  if (G.busy) return; G.busy = true; const w = G.list[G.i], o = G.opts[j], ok = o.id === w.id;
+  document.querySelectorAll(".opt").forEach((b, k) => b.classList.add(G.opts[k].id === w.id ? "ok" : k === j ? "bad" : "dim"));
+  speak(w);
+  if (ok) { sfx.good(); S.won[w.id] = 1; $("#fb").textContent = `Yes! ${w.en} 💖`; } else { sfx.bad(); G.miss++; $("#fb").innerHTML = `The baby is <b>${w.say}</b> (${w.en})`; }
+  setTimeout(() => { G.i++; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderMood(); }, ok ? 1200 : 2000);
+}
+
+/* ----- Cupcake count ----- */
+const NUMS = ["w076", "w077", "w078", "w079", "w080", "w081", "w082", "w083", "w084", "w085"];
+function startCount() { G.list = shuffle(G.l.words.filter(w => NUMS.includes(w.id))).slice(0, 8); G.n = G.list.length; renderCount(); }
+function renderCount() {
+  const w = G.list[G.i], n = NUMS.indexOf(w.id) + 1; G.busy = false;
+  if (G.optsFor !== G.i) { const s = new Set([n]); while (s.size < 4) s.add(1 + Math.floor(Math.random() * 10)); G.opts = shuffle([...s]); G.optsFor = G.i; G.treat = pick(["🧁", "🍓", "🍬", "🎀", "🌸", "🍭"]); }
+  show(ghead() + `<section class="prompt"><span class="q">Find the plate with…</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section>
+  <div class="plates">${G.opts.map((k, j) => `<button class="plate" data-act="plate" data-j="${j}" aria-label="Plate ${j + 1}">${Array(k).fill(G.treat).join("")}</button>`).join("")}</div><div class="feedback" id="fb"></div>`, true);
+  setTimeout(() => speak(w), 250);
+}
+function answerCount(j, el) {
+  if (G.busy) return; const w = G.list[G.i], n = NUMS.indexOf(w.id) + 1;
+  if (G.opts[j] === n) { G.busy = true; el.classList.add("ok"); sfx.good(); S.won[w.id] = 1; speak(w); $("#fb").textContent = "Yummy! 😋"; setTimeout(() => { G.i++; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderCount(); }, 1100); }
+  else { el.classList.add("bad"); sfx.bad(); G.miss++; const k = G.opts[j]; $("#fb").innerHTML = `That plate has <b>${wsay(NUMS[k - 1])}</b> ${kuSpan(wku(NUMS[k - 1]))}`; setTimeout(() => speak(w), 800); }
+}
+
+/* ----- End of a level ----- */
+function endGame(st) {
+  const l = G.l, prev = S.best[l.key] || 0; stopAudio(); markPlayed();
+  let gain = 0, box = false;
+  if (st > 0) { gain = st * 5 + (prev ? 0 : 10); if (st > prev) S.best[l.key] = st; if (l.mode === "show" && !prev) { gain += 30; S.boxes = (S.boxes || 0) + 1; box = true; } S.sp += gain; }
+  save();
+  const nl = st > 0 ? nextLevel() : null, look = G.look; look.fx = st > 0 ? "sparkle" : "";
+  if (st > 0) { sfx.win(); confetti(); } else sfx.bad();
+  const roomDone = l.mode === "show" && st > 0 && !prev && ROOMS[l.ri + 1];
+  G = null;
+  show(`<section class="result">
+    <h1 class="title">${st > 0 ? pick(["Amazing, Eva!", "You did it!", "Superstar!", wsay("p017") + "!"]) : "Almost! Try again 💪"}</h1>
+    <div style="width:150px">${dollSVG(look)}</div>
+    ${st > 0 ? `<div class="stars">${stars(st)}</div><div class="gain">+${gain} ✨</div>` : `<p class="sub">You can do it. Every try makes you better!</p>`}
+    ${roomDone ? `<p class="sub"><b>${ROOMS[l.ri + 1].icon} ${ROOMS[l.ri + 1].name}</b> is open now!</p>` : ""}
+    ${box ? `<button class="btn b-gold play" data-act="openbox" style="width:100%">🎁 OPEN YOUR GIFT</button>` : ""}
+    <div class="row" style="width:100%">${st > 0 ? "" : `<button class="btn b-pink" data-act="start" data-r="${l.ri}" data-l="${l.li}">↻ AGAIN</button>`}<button class="btn b-white" data-act="room" data-r="${l.ri}">Room</button>${nl ? `<button class="btn b-pink" data-act="level" data-r="${nl.ri}" data-l="${nl.li}">NEXT ▶</button>` : ""}</div>
+  </section>`);
+}
+
+/* ----- Gift boxes ----- */
+function openBox() {
+  if (!S.boxes) return go("home");
+  show(`<section class="result"><h1 class="title">A gift for you!</h1><p class="sub">Tap the box 3 times</p><button class="box" id="box" data-act="boxtap" aria-label="Open the gift">🎁</button><div id="prize" style="width:100%"></div></section>`);
+  G = {tap:0};
+}
+function boxTap() {
+  if (!G || G.tap >= 3) return; G.tap++; const b = $("#box"); sfx.tap(); b.className = "box tap" + G.tap;
+  if (G.tap < 3) return;
+  S.boxes--; const free = SHOP.filter(s => !S.owned[s.key]); let html;
+  if (free.length) { const it = pick(free); S.owned[it.key] = 1; html = `<div class="card"><div class="picbig">${it.sw ? `<span class="tsw" style="display:inline-block;width:80px;height:80px;border-radius:50%;border:3px solid #4a1d4f;background:${it.sw}"></span>` : it.e}</div><div class="big-say">${wsay(it.w)}</div>${kuSpan(wku(it.w), "big-ku")}<div class="en">${it.n || WBY[it.w].en}</div></div><button class="btn b-pink" style="width:100%;margin-top:12px" data-tab="studio">👗 TRY IT ON</button>`; setTimeout(() => speak(it.w), 300); }
+  else { S.sp += 40; html = `<div class="card"><div class="picbig">✨</div><div class="big-say">+40 sparkles</div><div class="en">You already have everything!</div></div>`; }
+  save(); sfx.win(); confetti(); b.textContent = "💝"; $("#prize").innerHTML = html + (S.boxes ? `<button class="btn b-gold" style="width:100%;margin-top:10px" data-act="openbox">🎁 OPEN THE NEXT ONE (${S.boxes})</button>` : `<button class="btn b-white" style="width:100%;margin-top:10px" data-tab="home">Home</button>`); renderTop();
+}
+
+
+/* ===== Studio: dress up with everything she owns. Every item says its Kurdish word. ===== */
+let CAT = "clothes", TGT = "dressC";
+const CATS = [{id:"clothes", n:"👗 Clothes"}, {id:"colors", n:"🎨 Colors"}, {id:"hair", n:"💇‍♀️ Hair"}, {id:"jewels", n:"💎 Jewels & more"}, {id:"makeup", n:"💄 Makeup"}, {id:"skin", n:"🙂 Skin"}];
+function priceTag(key) { return S.owned[key] ? "" : `<span class="price">✨${SBY[key].p}</span>`; }
+function renderStudio() {
+  const L = S.look; let tiles = "", extra = "";
+  if (CAT === "clothes") tiles = STYLES.map(s => { const key = "st_" + s.id, got = !s.p || S.owned[key]; return `<button class="tile ${L.style === s.id ? "on" : ""} ${got ? "" : "lock"}" data-act="style" data-v="${s.id}"><span class="te">${got ? s.e : "🔒"}</span>${label(s.w)}${s.p ? priceTag(key) : ""}</button>`; }).join("");
+  else if (CAT === "colors") {
+    extra = `<div class="targets">${TARGETS.map(t => { const ok = !t.need || S.owned["ex_" + t.need]; return `<button class="cat ${TGT === t.id ? "on" : ""}" data-act="tgt" data-v="${t.id}" ${ok ? "" : "disabled style=\"opacity:.45\""}>${ok ? "" : "🔒 "}${t.n} · ${wsay(t.w)}</button>`; }).join("")}</div>`;
+    tiles = Object.keys(COLORS).map(c => { const key = "co_" + c, got = !PAID_COLORS[c] || S.owned[key]; return `<button class="tile ${L[TGT] === c ? "on" : ""} ${got ? "" : "lock"}" data-act="color" data-v="${c}"><span class="tsw" style="background:${COLORS[c]}"></span>${label(c)}${PAID_COLORS[c] ? priceTag(key) : ""}</button>`; }).join("");
+  }
+  else if (CAT === "hair") tiles = HAIRS.map(h => { const key = "hs_" + h.id, got = !h.p || S.owned[key]; return `<button class="tile ${L.hair === h.id ? "on" : ""} ${got ? "" : "lock"}" data-act="hair" data-v="${h.id}"><span class="te">${got ? h.e : "🔒"}</span>${label("w062")}<small>${h.n}</small>${h.p ? priceTag(key) : ""}</button>`; }).join("");
+  else if (CAT === "jewels") tiles = ACCS.filter(a => a.id !== "lashes").map(a => { const key = "ac_" + a.id, got = S.owned[key]; return `<button class="tile ${L.acc[a.id] ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="${a.id}"><span class="te">${got ? a.e : "🔒"}</span>${label(a.w)}${priceTag(key)}</button>`; }).join("");
+  else if (CAT === "makeup") tiles = [
+      `<button class="tile ${L.blush ? "on" : ""}" data-act="blush"><span class="te">😳</span>${label("e005")}</button>`,
+      `<button class="tile" data-act="gocolor" data-v="lipC"><span class="te">💄</span>${label("e030")}</button>`,
+      (() => { const key = "ac_lashes", got = S.owned[key]; return `<button class="tile ${L.acc.lashes ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="lashes"><span class="te">${got ? "😌" : "🔒"}</span>${label("e007")}${priceTag(key)}</button>`; })(),
+      ...EXTRA.filter(x => x.id !== "babyhat").map(x => { const key = "ex_" + x.id, got = S.owned[key]; return `<button class="tile ${got ? "" : "lock"}" data-act="extra" data-v="${x.id}"><span class="te">${got ? x.e : "🔒"}</span>${label(x.w)}${priceTag(key)}</button>`; }),
+      `<button class="tile" data-act="nomakeup"><span class="te">🫧</span>${label("e035")}<small>Wash off</small></button>`].join("");
+  else tiles = SKINS.map((c, i) => `<button class="tile ${L.skin === i ? "on" : ""}" data-act="skin" data-v="${i}"><span class="tsw" style="background:${c}"></span>${label("e003")}</button>`).join("");
+  show(`<h1 class="title">Doll Studio</h1>
+  <div class="scene tall" style="min-height:0">${dollSVG(L)}</div>
+  <div class="cats">${CATS.map(c => `<button class="cat ${CAT === c.id ? "on" : ""}" data-act="cat" data-v="${c.id}">${c.n}</button>`).join("")}</div>
+  ${extra}<div class="tiles">${tiles}</div>
+  <p class="sub" style="font-size:13px">Tap anything to hear its Kurdish name. Win ✨ in Lessons to buy more.</p>`);
+}
+function tryBuy(key, then) {
+  if (S.owned[key]) return then();
+  const it = SBY[key];
+  if (S.sp < it.p) { sfx.bad(); speak(it.w); toast(`You need ✨${it.p}. Play Lessons to win more sparkles!`); return; }
+  if (buyArmed !== key) { buyArmed = key; sfx.tap(); speak(it.w); toast(`Tap again to buy ${wsay(it.w)} for ✨${it.p}`); return; }
+  buyArmed = ""; S.sp -= it.p; S.owned[key] = 1; save(); sfx.coin(); confetti(50); toast(`It's yours! ${wsay(it.w)} ✨`); then();
+}
+function studioAct(act, v) {
+  const L = S.look;
+  if (act === "cat") { CAT = v; sfx.tap(); }
+  else if (act === "tgt") { TGT = v; sfx.tap(); speak(TARGETS.find(t => t.id === v).w); }
+  else if (act === "gocolor") { CAT = "colors"; TGT = v; speak("e030"); }
+  else if (act === "style") { const s = STYLES.find(x => x.id === v); const f = () => { L.style = v; speak(s.w); }; if (s.p) return tryBuy("st_" + v, () => { f(); save(); renderStudio(); }); f(); }
+  else if (act === "color") { const f = () => { L[TGT] = v; speak(v); }; if (PAID_COLORS[v]) return tryBuy("co_" + v, () => { f(); save(); renderStudio(); }); f(); }
+  else if (act === "hair") { const h = HAIRS.find(x => x.id === v); const f = () => { L.hair = v; speak("w062"); }; if (h.p) return tryBuy("hs_" + v, () => { f(); save(); renderStudio(); }); f(); }
+  else if (act === "acc") { const a = ACCS.find(x => x.id === v); return tryBuy("ac_" + v, () => { L.acc[v] = !L.acc[v]; if (v === "crown" && L.acc.crown) L.acc.hat = false; if (v === "hat" && L.acc.hat) L.acc.crown = false; speak(a.w); save(); renderStudio(); }); }
+  else if (act === "extra") { const x = EXTRA.find(e => e.id === v); return tryBuy("ex_" + v, () => { speak(x.w); CAT = "colors"; TGT = v === "nails" ? "nailC" : "eyeC"; save(); renderStudio(); }); }
+  else if (act === "blush") { L.blush = !L.blush; speak("e005"); }
+  else if (act === "nomakeup") { L.blush = false; L.eyeC = ""; L.nailC = ""; L.lipC = "w074"; speak("e035"); sfx.splash(); }
+  else if (act === "skin") { L.skin = +v; speak("e003"); }
+  save(); renderStudio();
+}
+
+/* ===== Nursery: free play with the baby ===== */
+const NEEDS = [
+  {w:"w102", mood:"hungry", fix:["e040", "w025", "e044"]}, {w:"w103", mood:"thirsty", fix:["w024", "e040"]},
+  {w:"w101", mood:"tired", fix:["e039", "e046", "e042"]}, {w:"e053", mood:"cold", fix:["e042", "babyhat"]},
+  {w:"e055", mood:"dirty", fix:["e045", "e035", "e041", "e043"]}, {w:"e050", mood:"cry", fix:["e048", "e047", "e038"]},
+  {w:"w099", mood:"sad", fix:["e048", "e047", "e038", "e046"]}
+];
+const TOYS = ["e040", "w025", "w024", "e044", "e039", "e046", "e042", "e045", "e035", "e041", "e043", "e048", "e047", "e038"];
+let NEED = null, BABYMOOD = "happy";
+function renderNursery() {
+  if (!NEED) NEED = pick(NEEDS);
+  const n = NEED, d = dayState();
+  show(`<h1 class="title">Baby ${S.babyName}'s Room</h1>
+  <div class="bubble">${n.done ? `<span class="say" style="font-size:24px">${wsay("w098")} ${kuSpan(wku("w098"))}</span> 💗` : `<span class="q" style="font-size:14px;color:var(--ink-2)">The baby is…</span><br><span class="say" style="font-size:30px;color:var(--pink)">${wsay(n.w)}</span> ${kuSpan(wku(n.w))} <button class="speak mini" data-act="speakw" data-w="${n.w}" aria-label="Hear it">🔊</button>`}</div>
+  <div class="scene baby" id="babyscene">${babySVG({mood:n.done ? BABYMOOD : n.mood, hat:S.look.babyHat})}</div>
+  <p class="sub">${n.done ? "All better! Here comes the next thing…" : "What does the baby need? Tap it!"}</p>
+  <div class="tiles">${TOYS.map(id => `<button class="tile" data-act="care" data-w="${id}"><span class="te">${WBY[id].pic}</span>${label(id)}</button>`).join("")}
+    <button class="tile ${S.look.babyHat ? "on" : ""} ${S.owned.ex_babyhat ? "" : "lock"}" data-act="babyhat"><span class="te">${S.owned.ex_babyhat ? "🧢" : "🔒"}</span>${label("e019")}${priceTag("ex_babyhat")}</button></div>
+  <div class="panel"><p class="sub" style="margin-bottom:8px">Baby clothes color</p><div class="tiles">${Object.keys(COLORS).filter(c => !PAID_COLORS[c] || S.owned["co_" + c]).map(c => `<button class="tile ${S.look.babyC === c ? "on" : ""}" data-act="babyc" data-v="${c}"><span class="tsw" style="background:${COLORS[c]}"></span>${label(c)}</button>`).join("")}</div>
+  <p class="sub" style="margin:10px 0 6px">Baby's name</p><div class="chips">${["Lana", "Hana", "Dilan", "Shilan", "Rozh", "Nazdar"].map(nm => `<button class="cat ${S.babyName === nm ? "on" : ""}" data-act="babyname" data-v="${nm}">${nm}</button>`).join("")}</div></div>
+  <p class="sub" style="font-size:13px">Each happy baby gives +2 ✨ (${Math.min(d.care, 20)}/20 today)</p>`);
+  if (!n.done) setTimeout(() => speak(n.w), 300);
+}
+function careAct(id) {
+  speak(id);
+  if (!NEED || NEED.done) return;
+  if (NEED.fix.includes(id)) {
+    NEED.done = true; sfx.good(); S.won[NEED.w] = 1; S.cares++; const d = dayState();
+    BABYMOOD = pick(["laugh", "loved", "happy"]);
+    if (d.care < 20) { d.care++; S.sp += 2; }
+    save(); confetti(40); renderNursery();
+    setTimeout(() => { if (TAB !== "nursery" || G) return; const old = NEED; let nx; do nx = pick(NEEDS); while (nx === old); NEED = Object.assign({}, nx); renderNursery(); }, 3200);
+  } else { sfx.tap(); toast(`${wsay(id)}? Hmm, the baby is ${wsay(NEED.w)}. Try something else!`); }
+}
+
+/* ===== Parent HQ ===== */
+let REC = null, GR = null, recTarget = null;
+function renderParent() {
+  TAB = "parent"; const count = W.filter(w => voices[w.id]).length, fromAdam = W.filter(w => !voices[w.id] && adamV[w.id]).length;
+  show(`<button class="btn b-white sm back" data-tab="home">◀ Back to the game</button>
+  <div class="parent">
+    <h1 class="title">Parent HQ</h1>
+    <section class="panel"><h2 class="t" style="font-size:20px">Your voice is the best teacher</h2>
+      <p>No phone has a proper Sorani voice yet, so the game uses a robot voice reading the English-style spelling. Every word you record replaces the robot.</p>
+      <div class="prog" style="margin-top:6px"><i style="width:${count / W.length * 100}%"></i></div><p><b>${count} of ${W.length}</b> words recorded for Eva.${fromAdam ? ` ${fromAdam} more play from Adam's recordings on this device.` : ""} Recordings are saved on this device.</p></section>
+    ${MIC_OK ? `<section class="panel" style="border-color:var(--pink)"><h2 class="t" style="font-size:20px">🎙️ Record with the microphone</h2>
+      <p>The fastest way. Pick a room, tap Record, say the word and tap Stop. It jumps to the next word by itself.</p>
+      <div class="chips" style="margin-top:8px">${ROOMS.map((r, i) => { const c = r.words.filter(w => voices[w.id]).length; return `<button class="btn ${c === r.words.length ? "b-lav" : "b-pink"} sm" data-act="guided" data-r="${i}">${r.icon} ${r.name} ${c}/${r.words.length}</button>`; }).join("")}</div></section>` : ""}
+    <section class="panel"><h2 class="t" style="font-size:20px">⚡ Quick record: a whole room at once</h2>
+      <p>Read all the words of one room in a single voice memo, with a 2-second pause between words. Upload it once and the game cuts it into words.</p>
+      <div class="chips" style="margin-top:8px">${ROOMS.map((r, i) => `<button class="btn b-mint sm" data-act="recroom" data-r="${i}">${r.icon} ${r.name}</button>`).join("")}</div></section>
+    <section class="panel"><h2 class="t" style="font-size:20px">📲 Move recordings to another device</h2>
+      <p>Export makes one file with all your recordings. Send it to the other phone or tablet (AirDrop, WhatsApp, email), open Eva's game there and tap Import. A voices file from Adam's game works here too.</p>
+      <div class="row" style="margin-top:8px"><button class="btn b-sky sm" data-act="vexport">⬆️ Export</button><button class="btn b-sky sm" data-act="vimport">⬇️ Import</button></div></section>
+    ${ROOMS.map(r => { const c = r.words.filter(w => voices[w.id]).length;
+      return `<details><summary>${r.icon} ${r.name} · ${c}/${r.words.length}</summary>${r.words.map(w => `<div class="wrow"><div><div class="wk" lang="ckb">${w.ku}</div><div class="ws"><b>${w.say}</b> · ${w.en}<span class="tag ${voices[w.id] || BAKED[w.id] || adamV[w.id] ? "ok" : "no"}">${voices[w.id] ? "YOU" : BAKED[w.id] ? "BUILT IN" : adamV[w.id] ? "ADAM'S" : "ROBOT"}</span></div></div>
+        <div class="wa"><button class="btn b-sky sm" data-act="pplay" data-w="${w.id}" aria-label="Play">▶</button>${MIC_OK ? `<button class="btn b-red sm" data-act="mic" data-w="${w.id}" aria-label="Record">🎙️</button>` : ""}<button class="btn ${voices[w.id] ? "b-lav" : "b-mint"} sm" data-act="prec" data-w="${w.id}">${voices[w.id] ? "Replace" : "File"}</button>${voices[w.id] ? `<button class="btn b-red sm" data-act="pdel" data-w="${w.id}" aria-label="Remove">🗑</button>` : ""}</div></div>`).join("")}</details>`; }).join("")}
+    <section class="panel"><h2 class="t" style="font-size:20px">Eva's progress</h2>
+      <p>⭐ ${totalStars()} stars · ✨ ${S.sp} sparkles · ${Object.keys(S.best).filter(k => S.best[k] >= 1).length}/${ALL_LEVELS} levels · ${Object.keys(S.won).length}/${W.length} words answered right · ${Object.keys(S.said).length} words said out loud · ${S.cares} baby cares · ${S.plays} games · 🔥 ${S.streak} day streak</p>
+      <div class="switch"><p>Open every room and level (to pick a topic yourself)</p><button class="btn ${S.unlockAll ? "b-mint" : "b-white"} sm" data-act="unlockall">${S.unlockAll ? "ON" : "OFF"}</button></div>
+      <div class="switch"><p>Give Eva 200 sparkles (a treat)</p><button class="btn b-gold sm" data-act="treat">+200 ✨</button></div>
+      <button class="btn b-red sm" data-act="reset">${resetArmed ? "Tap again to erase everything" : "Reset progress"}</button></section>
+  </div>`);
+}
+async function storeVoice(id, url) { voices[id] = url; try { await IDB.put(id, url); } catch (e) { try { localStorage.setItem("eva.voice." + id, url); } catch (e2) { throw e2; } } }
+async function removeVoice(id) { delete voices[id]; try { await IDB.del(id); } catch (e) {} try { localStorage.removeItem("eva.voice." + id); } catch (e) {} }
+const blobUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(b); });
+let MIC = null;
+async function micStart(btn, id) {
+  if (MIC) return micStop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const rec = new MediaRecorder(stream); const chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    MIC = {rec, stream, id, btn, t:setTimeout(() => micStop(), 6000)};
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, {type:rec.mimeType || "audio/webm"}); const m = MIC; MIC = null; clearTimeout(m.t);
+      if (blob.size < 800) { toast("That was too short. Try again."); refreshAfterMic(); return; }
+      let url = await blobUrl(blob); url = url.replace(/^data:[^;,]*/, "data:" + (blob.type.split(";")[0] || "audio/webm"));
+      try { await storeVoice(m.id, url); sfx.good(); new Audio(url).play().catch(() => {}); } catch (e) { toast("Could not save it. Try again."); }
+      refreshAfterMic(true);
+    };
+    rec.start(); btn.classList.add("recording"); btn.textContent = "■ STOP"; sfx.tap();
+  } catch (e) { toast("The microphone is blocked. Allow it in your settings, or use File."); }
+}
+function micStop() { if (MIC && MIC.rec.state !== "inactive") MIC.rec.stop(); }
+function refreshAfterMic(saved) { if (GR) { if (saved) setTimeout(() => { if (!GR) return; GR.k = Math.min(GR.list.length - 1, GR.k + 1); renderGuided(); }, 900); else renderGuided(); } else if (TAB === "parent") renderParent(); }
+function startGuided(ri) { const r = ROOMS[ri]; GR = {ri, list:r.words, k:Math.max(0, r.words.findIndex(w => !voices[w.id]))}; renderGuided(); }
+function renderGuided() {
+  const r = ROOMS[GR.ri], w = GR.list[GR.k], done = GR.list.filter(x => voices[x.id]).length;
+  show(`<button class="btn b-white sm back" data-act="grback">◀ Parent HQ</button>
+  <div class="parent"><h1 class="title">${r.icon} ${r.name}</h1>
+    <div class="prog"><i style="width:${done / GR.list.length * 100}%"></i></div><p style="text-align:center">${done} of ${GR.list.length} recorded · word ${GR.k + 1}</p>
+    <article class="card"><div class="picbig">${w.pic}</div><div class="big-ku" lang="ckb" style="font-size:44px">${w.ku}</div><div class="big-say" style="font-size:30px">${w.say}</div><div class="en">= ${w.en}</div>
+      <span class="tag ${voices[w.id] ? "ok" : "no"}">${voices[w.id] ? "RECORDED" : "NOT YET"}</span>
+      <button class="btn b-red micbig" data-act="mic" data-w="${w.id}">🎙️ TAP TO RECORD</button>
+      <p class="sub" style="font-size:14px">Tap, say the word clearly, tap Stop. It moves to the next word by itself.</p>
+      ${voices[w.id] ? `<button class="btn b-sky sm" data-act="pplay" data-w="${w.id}">▶ Listen</button>` : ""}</article>
+    <div class="row"><button class="btn b-white" data-act="grprev" ${GR.k ? "" : "disabled"}>◀</button><button class="btn b-pink" data-act="grnext">${GR.k < GR.list.length - 1 ? "SKIP ▶" : "DONE ✓"}</button></div></div>`);
+}
+async function exportVoices() {
+  const data = JSON.stringify({app:"eva-doll-house", kind:"voices", v:1, at:new Date().toISOString(), voices});
+  const blob = new Blob([data], {type:"application/json"}), name = "eva-kurdish-voices.json";
+  try { const file = new File([blob], name, {type:"application/json"}); if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:"Kurdish voices"}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast("Saved " + name);
+}
+const importInput = document.createElement("input"); importInput.type = "file"; importInput.accept = ".json,application/json"; importInput.hidden = true; document.body.appendChild(importInput);
+importInput.addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const j = JSON.parse(await f.text()); const vs = j && j.voices; if (!vs || typeof vs !== "object") throw 0;
+    let n = 0; for (const [id, url] of Object.entries(vs)) { if (WBY[id] && typeof url === "string" && /^data:(audio|video)\/[\w.+-]+;base64,/.test(url)) { await storeVoice(id, url); n++; } }
+    toast(`Imported ${n} recordings!`); sfx.win(); renderParent();
+  } catch (err) { toast("That file is not a voices export from these games."); }
+});
+$("#voice-file").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !recTarget) return;
+  if (f.size > 180000) { toast("That recording is too long. Keep it under 10 seconds."); return; }
+  const r = new FileReader();
+  r.onload = async () => { let url = String(r.result); if (!/^data:(audio|video)\//.test(url)) url = url.replace(/^data:[^;,]*/, "data:audio/mp4"); const id = recTarget;
+    try { await storeVoice(id, url); toast("Saved! Eva will hear your voice for this word."); } catch (err) { delete voices[id]; toast("Could not save it. Try again."); }
+    if (TAB === "parent") renderParent(); new Audio(url).play().catch(() => {}); };
+  r.onerror = () => toast("Could not read that file. Try another recording."); r.readAsDataURL(f);
+});
+/* Quick record: one memo per room, split on silence */
+function renderRecRoom(ri) {
+  const r = ROOMS[ri]; REC = {ri, words:r.words, segs:null, gap:.45, data:null, sr:0, use:[]};
+  show(`<button class="btn b-white sm back" data-act="recback">◀ Parent HQ</button>
+  <div class="parent"><h1 class="title">${r.icon} Record ${r.name}</h1>
+    <section class="panel"><h2 class="t" style="font-size:19px">1. Record one voice memo</h2><p>Open your voice recorder and read these ${r.words.length} words in this order. <b>Wait about 2 seconds between words.</b></p></section>
+    <section class="panel"><ol class="readlist">${r.words.map(w => `<li><span class="wk" lang="ckb">${w.ku}</span> <small>${w.say} · ${w.en}</small></li>`).join("")}</ol></section>
+    <section class="panel"><h2 class="t" style="font-size:19px">2. Upload it</h2><p>The game cuts it into words for you. Listen to a few before saving.</p>
+      <button class="btn b-mint" style="width:100%;margin-top:8px" data-act="recpick">🎙️ Choose the recording</button><div id="recout"></div></section></div>`);
+}
+const longInput = document.createElement("input"); longInput.type = "file"; longInput.accept = "audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm"; longInput.hidden = true; document.body.appendChild(longInput);
+longInput.addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !REC) return;
+  const out = $("#recout"); out.innerHTML = `<p>Reading the recording…</p>`;
+  try { const AC2 = window.AudioContext || window.webkitAudioContext; const ac = new AC2(); const ab = await ac.decodeAudioData(await f.arrayBuffer());
+    const ch = ab.getChannelData(0); let data = ch;
+    if (ab.numberOfChannels > 1) { const c2 = ab.getChannelData(1); data = new Float32Array(ch.length); for (let i = 0; i < ch.length; i++) data[i] = (ch[i] + c2[i]) / 2; }
+    REC.data = data; REC.sr = ab.sampleRate; ac.close && ac.close(); splitRec();
+  } catch (err) { out.innerHTML = `<p>Could not read that file. Try saving it as M4A, MP3 or WAV and upload again.</p>`; }
+});
+function segmentAudio(data, sr, gap) {
+  const fl = Math.floor(sr * .02), n = Math.floor(data.length / fl), rms = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let k = i * fl; k < (i + 1) * fl; k++) s += data[k] * data[k]; rms[i] = Math.sqrt(s / fl); }
+  const sorted = Array.from(rms).sort((a, b) => a - b), floor = sorted[Math.floor(n * .1)] || 0, peak = sorted[Math.floor(n * .98)] || 0;
+  const thr = Math.max(floor * 2.5, floor + (peak - floor) * .12, .004);
+  const segs = []; let on = false, st = 0, lastV = 0;
+  for (let i = 0; i < n; i++) { if (rms[i] > thr) { if (!on) { on = true; st = i; } lastV = i; } else if (on && (i - lastV) * .02 > gap) { segs.push([st, lastV]); on = false; } }
+  if (on) segs.push([st, lastV]);
+  return segs.filter(([a, b]) => (b - a + 1) * .02 >= .18).map(([a, b]) => [Math.max(0, (a - 6) * fl), Math.min(data.length, (b + 9) * fl)]);
+}
+function wavBlob(data, sr, a, b) {
+  const out = 16000, len = Math.floor((b - a) * out / sr); let peak = 0;
+  for (let i = a; i < b; i++) peak = Math.max(peak, Math.abs(data[i]));
+  const gain = Math.min(4, .9 / (peak || 1)), pcm = new Int16Array(len);
+  for (let i = 0; i < len; i++) { const s = data[a + Math.floor(i * sr / out)] * gain; pcm[i] = Math.max(-1, Math.min(1, s)) * 32767; }
+  const buf = new ArrayBuffer(44), v = new DataView(buf), ws = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  ws(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, out, true); v.setUint32(28, out * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, "data"); v.setUint32(40, len * 2, true);
+  return new Blob([buf, pcm], {type:"audio/wav"});
+}
+function splitRec(keep) {
+  REC.segs = segmentAudio(REC.data, REC.sr, REC.gap);
+  const n = REC.segs.length, m = REC.words.length; REC.use = keep || REC.words.map((_, i) => i < n);
+  $("#recout").innerHTML = `<p style="margin-top:10px">${n === m ? `✅ Found <b>${n} words</b>, a perfect match. Listen to a few, then save.` : `⚠️ Found <b>${n} clips</b> for <b>${m} words</b>. Try the buttons below until it says ${m}, or record again with longer pauses.`}</p>
+    ${n !== m ? `<div class="row" style="margin:8px 0"><button class="btn b-sky sm" data-act="recgap" data-d="-1">Split more</button><button class="btn b-sky sm" data-act="recgap" data-d="1">Split less</button></div>` : ""}
+    ${REC.words.map((w, i) => `<div class="wrow"><div><div class="wk" lang="ckb">${w.ku}</div><div class="ws">${i + 1}. ${w.say} · ${w.en}</div></div><div class="wa">${i < n ? `<button class="btn b-sky sm" data-act="recplay" data-i="${i}">▶</button><button class="btn ${REC.use[i] ? "b-mint" : "b-white"} sm" data-act="recuse" data-i="${i}">${REC.use[i] ? "✓ Keep" : "Skip"}</button>` : `<span class="tag no">NO CLIP</span>`}</div></div>`).join("")}
+    <button class="btn b-pink" style="width:100%;margin-top:10px" data-act="recsave">SAVE ${REC.use.filter((u, i) => u && REC.segs[i]).length} WORDS</button>`;
+}
+async function saveRec() {
+  const todo = REC.words.map((w, i) => ({w, i})).filter(x => REC.use[x.i] && REC.segs[x.i]); let ok = 0;
+  for (const {w, i} of todo) { const b = document.querySelector('[data-act="recsave"]'); if (b) b.textContent = `Saving ${ok + 1} of ${todo.length}…`;
+    try { const [a, c] = REC.segs[i]; const url = await blobUrl(wavBlob(REC.data, REC.sr, a, c)); if (url.length > 250000) continue; await storeVoice(w.id, url); ok++; } catch (e) {} }
+  toast(`Saved ${ok} words in your voice!`); sfx.win(); REC = null; renderParent();
+}
+function recAction(act, b) {
+  if (act === "recpick") longInput.click();
+  else if (act === "recback") { REC = null; renderParent(); }
+  else if (act === "recgap") { const gaps = [.25, .35, .45, .6, .8, 1.1]; let i = gaps.indexOf(REC.gap); i = Math.max(0, Math.min(gaps.length - 1, i + (+b.dataset.d))); REC.gap = gaps[i]; splitRec(); }
+  else if (act === "recplay") { const [a, c] = REC.segs[+b.dataset.i]; stopAudio(); curAudio = new Audio(URL.createObjectURL(wavBlob(REC.data, REC.sr, a, c))); curAudio.play().catch(() => {}); }
+  else if (act === "recuse") { const i = +b.dataset.i; REC.use[i] = !REC.use[i]; splitRec(REC.use); }
+  else if (act === "recsave") saveRec();
+}
+
+/* ===== Events ===== */
+const gear = $("#gear");
+gear.addEventListener("pointerdown", () => { gear.classList.add("on"); holdTimer = setTimeout(() => { gear.classList.remove("on"); resetArmed = false; stopAudio(); G = null; renderParent(); }, 1400); });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => gear.addEventListener(ev, () => { gear.classList.remove("on"); clearTimeout(holdTimer); }));
+gear.addEventListener("click", () => { if (TAB !== "parent") toast("Grown-ups: press and hold ⚙️ to open Parent HQ."); });
+document.addEventListener("contextmenu", e => { if (e.target.closest("#gear")) e.preventDefault(); });
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]");
+  if (t && !e.target.closest("[data-act]")) { sfx.tap(); go(t.dataset.tab); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, ri = +b.dataset.r, li = +b.dataset.l, j = +b.dataset.j;
+  if (act !== "acc" && act !== "style" && act !== "color" && act !== "hair" && act !== "extra" && act !== "babyhat") buyArmed = "";
+  switch (act) {
+    case "close": if (e.target === b) closeSheet(); break;
+    case "rooms": sfx.tap(); renderRooms(); break;
+    case "room": sfx.tap(); if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${ROOMS[ri - 1].name} to open this room.`); break; } TAB = "rooms"; renderRooms(ri); break;
+    case "level": openLevel(ri, li); break;
+    case "start": sfx.tap(); startLevel(ri, li); break;
+    case "quit": stopAudio(); if (G && G.l) { const r = G.l.ri; G = null; TAB = "rooms"; renderRooms(r); } else go("home"); break;
+    case "speakw": speak(b.dataset.w, b); break;
+    case "said": { const id = b.dataset.w; if (!S.said[id]) { S.said[id] = 1; S.sp += 1; save(); sfx.coin(); b.className = "btn b-mint"; b.textContent = "✓ You said it! +1 ✨"; renderTop(); } else speak(id); break; }
+    case "lprev": sfx.tap(); G.i--; renderLearn(); break;
+    case "lnext": sfx.tap(); G.i++; if (G.i >= G.n) endGame(3); else renderLearn(); break;
+    case "ans": answerQ(j); break;
+    case "flip": flipCard(+b.dataset.i); break;
+    case "reveal": sfx.tap(); renderTalk(true); break;
+    case "talk": { const w = G.list[G.i]; if (b.dataset.ok === "1") { sfx.good(); S.said[w.id] = 1; S.won[w.id] = 1; } else { G.miss++; sfx.tap(); } G.i++; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderTalk(false); break; }
+    case "paint": answerPaint(j, b); break;
+    case "part": answerPart(+b.dataset.k, b); break;
+    case "pickit": answerPick(j, b); break;
+    case "moodans": answerMood(j); break;
+    case "plate": answerCount(j, b); break;
+    case "gift": if (S.giftDay !== today()) { S.giftDay = today(); S.sp += 25; markPlayed(); save(); sfx.coin(); confetti(60); toast("+25 ✨ Come back tomorrow for more!"); renderHome(); } break;
+    case "openbox": openBox(); break;
+    case "boxtap": boxTap(); break;
+    case "cat": case "tgt": case "gocolor": case "style": case "color": case "hair": case "acc": case "extra": case "blush": case "nomakeup": case "skin": studioAct(act, b.dataset.v); break;
+    case "care": careAct(b.dataset.w); break;
+    case "babyc": S.look.babyC = b.dataset.v; speak(b.dataset.v); save(); renderNursery(); break;
+    case "babyhat": tryBuy("ex_babyhat", () => { S.look.babyHat = !S.look.babyHat; speak("e019"); save(); renderNursery(); }); break;
+    case "babyname": S.babyName = b.dataset.v; sfx.tap(); save(); renderNursery(); break;
+    /* Parent HQ */
+    case "pplay": speak(b.dataset.w, b); break;
+    case "prec": recTarget = b.dataset.w; $("#voice-file").click(); break;
+    case "pdel": removeVoice(b.dataset.w).then(() => { toast("Removed."); renderParent(); }); break;
+    case "mic": micStart(b, b.dataset.w); break;
+    case "guided": startGuided(ri); break;
+    case "grback": micStop(); GR = null; renderParent(); break;
+    case "grprev": micStop(); GR.k = Math.max(0, GR.k - 1); renderGuided(); break;
+    case "grnext": micStop(); if (GR.k < GR.list.length - 1) { GR.k++; renderGuided(); } else { GR = null; renderParent(); } break;
+    case "recroom": renderRecRoom(ri); break;
+    case "recpick": case "recback": case "recgap": case "recplay": case "recuse": case "recsave": recAction(act, b); break;
+    case "vexport": exportVoices(); break;
+    case "vimport": importInput.click(); break;
+    case "unlockall": S.unlockAll = !S.unlockAll; save(); renderParent(); break;
+    case "treat": S.sp += 200; save(); sfx.coin(); renderParent(); break;
+    case "reset": if (!resetArmed) { resetArmed = true; renderParent(); } else { resetArmed = false; S = blank(); save(); toast("Progress erased. Recordings are kept."); renderParent(); } break;
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+/* ===== Start ===== */
+(async () => {
+  try { voices = await IDB.all(); } catch (e) { try { Object.keys(localStorage).filter(k => k.startsWith("eva.voice.")).forEach(k => voices[k.slice(10)] = localStorage.getItem(k)); } catch (e2) {} }
+  adamV = await adamVoices();
+  if (TAB === "parent") renderParent();
+})();
+try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
+go("home");
+
+</script>
+
+<script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
+(function(){ const V = "50086670de"; let busy = false;
+  const check = () => { if (busy || !navigator.onLine) return; busy = true;
+    fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+      busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("eva.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("eva.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
+  addEventListener("load", check); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); }); addEventListener("pageshow", check);
+})();</script>
+</body></html>
