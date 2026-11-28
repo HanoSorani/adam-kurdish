@@ -350,6 +350,17 @@ h1,h2,h3{margin:0}
 @media (min-width:700px){.bctrl{padding-left:calc(50% - 300px);padding-right:calc(50% - 300px)}}
 .bctrl .btn{min-height:56px;font-size:18px;padding:0 8px}
 .bfull .bemo .emobar{position:absolute;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.joy{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(26,15,61,.32);border:3px solid rgba(255,255,255,.55);touch-action:none;z-index:2}
+.joy.L{left:max(20px,env(safe-area-inset-left,0px))}
+.joy.A{right:max(20px,env(safe-area-inset-right,0px))}
+.joy .knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:linear-gradient(180deg,#fff,#cfe9ff);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;font-size:26px;pointer-events:none}
+.joy.A .knob{background:linear-gradient(180deg,#ff8f99,#ff2a3d)}
+.joy.on{background:rgba(26,15,61,.5);border-color:#fff}
+.joyS{position:absolute;right:calc(max(20px,env(safe-area-inset-right,0px)) + 112px);bottom:calc(132px + env(safe-area-inset-bottom,0px));width:70px;height:70px;border-radius:50%;background:#6c6a80;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:28px;line-height:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.joyS small{font-size:11px;font-weight:900}
+.joyS.ready{background:linear-gradient(180deg,#fff27a,#ffb300);color:var(--ink);animation:ring 1s infinite}
+@media (min-width:700px){.joy{width:160px;height:160px}.joy .knob{width:72px;height:72px;margin:-36px 0 0 -36px}.joyS{width:84px;height:84px;right:calc(max(20px,env(safe-area-inset-right,0px)) + 140px);bottom:calc(160px + env(safe-area-inset-bottom,0px))}}
+.bfull .bemo .emobar{bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
 @media (max-width:430px){.name{display:none}.pill{font-size:15px;padding:2px 8px 2px 5px}.pill b{font-size:15px}.res{flex-wrap:nowrap;gap:4px}}
 @media (max-width:380px){.big-say{font-size:36px}.opt .o-big{font-size:19px}.hs-name{font-size:25px}.avatar{width:80px;height:80px;font-size:48px}.tab{font-size:11px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -1317,7 +1328,7 @@ function startBrawl() {
   const mkp = (team, x, y, look, me) => { const [px, py] = P(x, y); return mk(team, px, py, look, me); };
   const units = [mkp(0, 50, 170, h, true), mkp(0, 50, 90, allies[0], false), mkp(0, 50, 250, allies[1], false), mkp(1, 350, 90, foes[0], false), mkp(1, 350, 170, foes[1], false), mkp(1, 350, 250, foes[2], false)];
   units.forEach(u => u.hp = u.max);
-  BR = {port:L.port, h, units, bullets:[], fx:[], score:[0, 0], goal:6, time:120, ammo:3, sup:0, words:brawlWords(), q:null, qn:0, lock:0, over:false, last:performance.now(), raf:0, correct:0, wonIds:[]};
+  BR = {port:L.port, mv:{x:0, y:0}, aim:null, reload:0, h, units, bullets:[], fx:[], score:[0, 0], goal:6, time:120, ammo:3, sup:0, words:brawlWords(), q:null, qn:0, lock:0, over:false, last:performance.now(), raf:0, correct:0, wonIds:[]};
   const boostT = S.boosts.time > 0; if (boostT) { S.boosts.time--; BR.time += 15; }
   if (S.boosts.heart > 0) { S.boosts.heart--; units[0].max += 2; units[0].hp = units[0].max; }
   save();
@@ -1326,16 +1337,33 @@ function startBrawl() {
   <div class="bqtop" id="bqtop"></div>
   <div class="bside L" id="bqL"></div><div class="bside R" id="bqR"></div>
   <div class="bemo">${emoteBar()}</div>
-  <div class="bctrl"><span class="ammo" id="ammo"></span><button class="btn b-red" data-act="fire">🎯 ATTACK</button><button class="btn b-gold" id="supbtn" data-act="brsuper" disabled>⚡ SUPER</button></div></div>`, true);
-  toast(`Tap to move · Answer for ⚡ power!`);
+  <div class="joy L" id="joyL" aria-label="Move"><div class="knob"></div></div>
+  <div class="joy A" id="joyA" aria-label="Aim and shoot"><div class="knob">🎯</div></div>
+  <button class="joyS" id="supbtn" data-act="brsuper" aria-label="Super">⚡<small id="supn">0/3</small></button></div>`, true);
+  toast(`Left stick: move · Right stick: aim & shoot!`);
   const cvA = $("#arena"); sizeArena(cvA);
-  cvA.addEventListener("pointerdown", arenaPoint); cvA.addEventListener("pointermove", e => { if (e.buttons) arenaPoint(e); });
+  initSticks();
   nextBQ(); updCtrl();
   setTimeout(() => { const ally = BR && BR.units[1]; if (ally) { ally.bubble = {w:WBY.w001, t:2.2}; } }, 600);
   BR.raf = requestAnimationFrame(brLoop);
 }
 function sizeArena(c) { if (!BR || !c) return; const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); BR.sx = c.width / WORLD.w; BR.sy = c.height / WORLD.h; BR.scale = BR.sx; }
 addEventListener("resize", () => { if (BR && !BR.over) sizeArena($("#arena")); });
+function stick(el, onMove, onEnd) {
+  const knob = el.querySelector(".knob"); let id = null, cx = 0, cy = 0, R = 1;
+  const upd = e => { let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy); if (d > R) { dx = dx / d * R; dy = dy / d * R; } knob.style.transform = `translate(${dx}px,${dy}px)`; onMove(dx / R, dy / R); };
+  el.addEventListener("pointerdown", e => { if (id !== null) return; id = e.pointerId; try { el.setPointerCapture(id); } catch (x) {} const r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; R = r.width * .38; el.classList.add("on"); upd(e); e.preventDefault(); });
+  el.addEventListener("pointermove", e => { if (e.pointerId === id) upd(e); });
+  const end = e => { if (e.pointerId !== id) return; id = null; knob.style.transform = ""; el.classList.remove("on"); onEnd(); };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+function initSticks() {
+  const jl = $("#joyL"), ja = $("#joyA"); if (!jl || !ja) return;
+  stick(jl, (x, y) => { if (BR) BR.mv = {x, y}; }, () => { if (BR) BR.mv = {x:0, y:0}; });
+  let mx = 0, my = 0;
+  stick(ja, (x, y) => { if (!BR) return; mx = x; my = y; BR.aim = Math.hypot(x, y) > .3 ? Math.atan2(y / BR.sy, x / BR.sx) : null; },
+    () => { if (!BR) return; const a = BR.aim; BR.aim = null; mx = my = 0; if (a === null) brFire(); else brFire(a); });
+}
 function arenaPoint(e) { if (!BR) return; const r = e.currentTarget.getBoundingClientRect(); const me = BR.units[0]; me.tx = (e.clientX - r.left) / r.width * WORLD.w; me.ty = (e.clientY - r.top) / r.height * WORLD.h; }
 function collide(u) {
   u.x = Math.max(14, Math.min(WORLD.w - 14, u.x)); u.y = Math.max(14, Math.min(WORLD.h - 14, u.y));
@@ -1356,14 +1384,15 @@ function brLoop(t) {
 }
 function brStep(dt) {
   BR.time -= dt; BR.lock = Math.max(0, BR.lock - dt);
+  if (BR.ammo < 3) { BR.reload += dt; if (BR.reload >= 2.4) { BR.reload = 0; BR.ammo++; updCtrl(); } } else BR.reload = 0;
   const tm = $("#timer"); if (tm) { tm.textContent = fmtTime(Math.max(0, BR.time)); tm.classList.toggle("low", BR.time <= 15); }
   if (BR.time <= 0) return endBrawl();
   BR.units.forEach(u => {
     if (u.bubble) { u.bubble.t -= dt; if (u.bubble.t <= 0) u.bubble = null; }
     if (!alive(u)) { u.dead -= dt; if (u.dead <= 0) { u.hp = u.max; u.x = u.sx; u.y = u.sy; u.tx = u.sx; u.ty = u.sy; } return; }
     if (u.me) {
-      const dx = u.tx - u.x, dy = u.ty - u.y, d = Math.hypot(dx, dy);
-      if (d > 3) { const sp = 100 * dt; u.x += dx / d * Math.min(sp, d); u.y += dy / d * Math.min(sp, d); }
+      let vx = BR.mv.x / BR.sx, vy = BR.mv.y / BR.sy; const m = Math.min(1, Math.hypot(BR.mv.x, BR.mv.y)), vd = Math.hypot(vx, vy);
+      if (m > .12 && vd > 0) { const sp = 105 * dt * m; u.x += vx / vd * sp; u.y += vy / vd * sp; }
     } else {
       const tg = nearestFoe(u);
       if (tg) {
@@ -1411,7 +1440,7 @@ function brDraw() {
   BUSHES.forEach(b => { g.fillStyle = "#2e9e3a"; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; g.stroke(); });
   ROCKS.forEach(r => { g.fillStyle = "#c98b4b"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3; roundRect(g, r.x, r.y, r.w, r.h, 6); g.fill(); g.stroke(); g.strokeStyle = "rgba(26,15,61,.35)"; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x + 4, r.y + 4); g.lineTo(r.x + r.w - 4, r.y + r.h - 4); g.moveTo(r.x + r.w - 4, r.y + 4); g.lineTo(r.x + 4, r.y + r.h - 4); g.stroke(); });
   const me = BR.units[0];
-  if (alive(me) && Math.hypot(me.tx - me.x, me.ty - me.y) > 4) { g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 2; g.beginPath(); g.arc(me.tx, me.ty, 7, 0, 7); g.stroke(); }
+  if (alive(me) && BR.aim !== null) { const L = 230, ex = me.x + Math.cos(BR.aim) * L, ey = me.y + Math.sin(BR.aim) * L; g.strokeStyle = BR.ammo > 0 ? "rgba(255,255,255,.55)" : "rgba(255,80,80,.5)"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(me.x, me.y); g.lineTo(ex, ey); g.stroke(); g.lineCap = "butt"; }
   g.textAlign = "center"; g.textBaseline = "middle";
   BR.units.forEach(u => {
     if (!alive(u)) { g.globalAlpha = .5; g.font = "12px Lilita One, sans-serif"; g.fillStyle = "#fff"; g.fillText("💤 " + Math.ceil(u.dead), u.sx, u.sy); g.globalAlpha = 1; return; }
@@ -1422,6 +1451,7 @@ function brDraw() {
     g.font = "20px serif"; g.fillText(u.e, u.x, u.y + 1);
     if (u.acc) { g.font = "11px serif"; g.fillText(u.acc, u.x + 11, u.y - 13); }
     const bw = 30; g.fillStyle = "#0e0726"; g.fillRect(u.x - bw / 2, u.y - 27, bw, 5); g.fillStyle = u.team === 0 ? "#5ee05a" : "#ff4f5e"; g.fillRect(u.x - bw / 2, u.y - 27, bw * u.hp / u.max, 5);
+    if (u.me) { for (let i = 0; i < 3; i++) { const x0 = u.x - 15 + i * 10.3; g.fillStyle = "#0e0726"; g.fillRect(x0, u.y + 20, 9, 4); const f = i < BR.ammo ? 1 : i === BR.ammo ? BR.reload / 2.4 : 0; g.fillStyle = "#ff9a1f"; g.fillRect(x0, u.y + 20, 9 * f, 4); } }
     if (u.bubble) { const txt = u.bubble.w.say.replace(/‑/g, "-"); g.font = "bold 11px Nunito, sans-serif"; const tw = g.measureText(txt).width + 26; g.fillStyle = "#fff"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; roundRect(g, u.x - tw / 2, u.y - 50, tw, 18, 8); g.fill(); g.stroke(); g.fillStyle = "#1a0f3d"; g.fillText(u.bubble.w.pic + " " + txt, u.x, u.y - 41); }
   });
   BR.bullets.forEach(b => { if (b.e) { g.font = "16px serif"; g.fillText(b.e, b.x, b.y); } else { g.fillStyle = b.team === 0 ? "#bfe6ff" : "#ffb3ba"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 1.5; g.beginPath(); g.arc(b.x, b.y, 4, 0, 7); g.fill(); g.stroke(); } });
@@ -1430,15 +1460,16 @@ function brDraw() {
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function updCtrl() {
   if (!BR) return;
-  const a = $("#ammo"); if (a) a.innerHTML = [0, 1, 2].map(i => `<i class="${i < BR.ammo ? "on" : ""}"></i>`).join("") + `<small>AMMO</small>`;
-  const sb = $("#supbtn"); if (sb) { sb.disabled = BR.sup < 3; sb.textContent = BR.sup >= 3 ? `⚡ ${BR.h.sn}` : `⚡ SUPER ${BR.sup}/3`; }
+  const sb = $("#supbtn"), sn = $("#supn"); if (sb) sb.classList.toggle("ready", BR.sup >= 3); if (sn) sn.textContent = BR.sup >= 3 ? "GO!" : `${BR.sup}/3`;
 }
-function brFire() {
+function brFire(ang) {
   if (!BR || BR.over) return; const me = BR.units[0];
-  if (!alive(me)) { toast("Wait for your hero to come back!"); return; }
-  if (BR.ammo <= 0) { sfx.bad(); toast("No ammo! Answer a Kurdish question to reload."); return; }
-  const t = nearestFoe(me, 230); if (!t) { toast("Get closer to an enemy!"); return; }
-  BR.ammo--; fireAt(me, t, 2, .08, shotOf(BR.h)); sfx.shoot(); updCtrl();
+  if (!alive(me)) return;
+  if (BR.ammo <= 0) { sfx.bad(); toast("Reloading… answer a ⚡ question to refill now!"); return; }
+  let t;
+  if (typeof ang === "number") t = {x:me.x + Math.cos(ang) * 100, y:me.y + Math.sin(ang) * 100};
+  else { t = nearestFoe(me, 240); if (!t) { toast("No enemy close. Drag the right stick to aim!"); return; } }
+  BR.ammo--; fireAt(me, t, 2, .05, shotOf(BR.h)); sfx.shoot(); updCtrl();
 }
 function brSuper() {
   if (!BR || BR.sup < 3) return; const me = BR.units[0]; if (!alive(me)) return;
@@ -1474,7 +1505,7 @@ function bqAnswer(j) {
   if (!BR || BR.lock > 0 || BR.over) return;
   const Q = BR.q, o = Q.opts[j], btns = document.querySelectorAll(".bside .opt");
   if (o.id === Q.w.id) {
-    btns[j].classList.add("right"); sfx.good(); BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 1); BR.correct++; bump("correct");
+    btns[j].classList.add("right"); sfx.good(); BR.ammo = 3; BR.reload = 0; BR.sup = Math.min(3, BR.sup + 1); BR.correct++; bump("correct");
     if (!BR.wonIds.includes(Q.w.id)) BR.wonIds.push(Q.w.id);
     speak(Q.w); updCtrl(); BR.lock = .5; const me = BR.units[0]; BR.fx.push({x:me.x, y:me.y - 26, t:.9, txt:"⚡ POWER!", c:"#fff27a"}); setTimeout(nextBQ, 600);
   } else {
@@ -1489,7 +1520,7 @@ function bqSay() {
   speak(w); S.said[w.id] = 1; bump("said");
   const top = $("#bqtop"); if (top) top.innerHTML = `<span class="bqpic">${w.pic}</span><span><b class="o-big" style="color:var(--gold)">${w.say}</b> ${kuSpan(w.ku, "o-ku")}</span>`;
   ["#bqL", "#bqR"].forEach(id => { const e = $(id); if (e) e.innerHTML = ""; });
-  BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 2); updCtrl(); sfx.good();
+  BR.ammo = 3; BR.sup = Math.min(3, BR.sup + 2); updCtrl(); sfx.good();
   setTimeout(nextBQ, 1800);
 }
 function stopBrawl() { if (BR) { BR.over = true; cancelAnimationFrame(BR.raf); } }
@@ -1697,7 +1728,7 @@ go("lobby");
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "a083f6e7fa"; let busy = false;
+(function(){ const V = "6242d2053f"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("adoomi.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("adoomi.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
