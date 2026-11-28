@@ -18,26 +18,26 @@
 @font-face{font-family:"Naskh";src:url("fonts/naskh-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Naskh";src:url("fonts/naskh-700.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{
-  --bg:#f6f1e6;--card:#fffdf7;--ink:#1e2925;--muted:#66706b;--line:#e4dccb;
+  --bg:#f4efe4;--card:#ffffff;--ink:#14201c;--muted:#56605b;--line:#ddd4c1;--qink:#0d1512;
   --green:#0f5c4d;--green-ink:#fff;--green-soft:#e2eee8;--gold:#a87a22;--gold-soft:#f6ecd5;
-  --red:#9b3b2b;--red-soft:#f7e4df;--mask:#d9d1bf;--hl:#f4e3b3;--shadow:0 2px 10px rgba(40,30,10,.07);
-  --qfs:34px;
+  --red:#9b3b2b;--red-soft:#f7e4df;--mask:#e8e1d0;--hl:#f4e3b3;--shadow:0 2px 10px rgba(40,30,10,.07);
+  --qfs:40px;
 }
 :root[data-theme="dark"]{
-  --bg:#111917;--card:#18221f;--ink:#ece6d8;--muted:#9da8a2;--line:#2a3733;
+  --bg:#111917;--card:#18221f;--ink:#f1ece0;--qink:#f6f1e4;--muted:#9da8a2;--line:#2a3733;
   --green:#4fae95;--green-ink:#0c1513;--green-soft:#1d332d;--gold:#d9b45e;--gold-soft:#2d2a1e;
   --red:#e08a76;--red-soft:#3a231e;--mask:#34413d;--hl:#3b3622;--shadow:none;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]):not([data-theme="dark"]){
-    --bg:#111917;--card:#18221f;--ink:#ece6d8;--muted:#9da8a2;--line:#2a3733;
+    --bg:#111917;--card:#18221f;--ink:#f1ece0;--qink:#f6f1e4;--muted:#9da8a2;--line:#2a3733;
     --green:#4fae95;--green-ink:#0c1513;--green-soft:#1d332d;--gold:#d9b45e;--gold-soft:#2d2a1e;
     --red:#e08a76;--red-soft:#3a231e;--mask:#34413d;--hl:#3b3622;--shadow:none;
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:"Naskh","Noto Naskh Arabic","Geeza Pro","Arabic Typesetting",serif;font-size:21px;line-height:1.6;
+body{font-family:"Naskh","Noto Naskh Arabic","Geeza Pro","Arabic Typesetting",serif;font-size:22px;line-height:1.65;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{max-width:760px;margin:0 auto;padding:12px 16px 120px}
@@ -79,17 +79,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--green);border-radius:6px}
 .juzh{color:var(--gold);font-size:18px;margin:18px 4px 8px;font-weight:700}
-.quran{font-family:"Hafs",serif;font-size:var(--qfs);line-height:2.15;text-align:justify;text-align-last:center;word-spacing:2px}
+.quran{font-family:"Hafs",serif;font-size:var(--qfs);line-height:2.3;color:var(--qink);word-spacing:.12em;text-align:right}
 .quran.center{text-align:center}
-.mushaf{background:var(--card);border:2px solid var(--gold-soft);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
-.basm{font-family:"Hafs",serif;font-size:calc(var(--qfs) * .95);text-align:center;margin:4px 0 10px;color:var(--ink)}
-.ay{border-radius:10px;padding:0 2px;transition:background .2s}
-.ay.sel{background:var(--green-soft)}
-.ay.now{background:var(--hl)}
-.ay.mem .an{color:var(--green)}
+.mushaf{background:var(--card);border:2px solid var(--gold-soft);border-radius:20px;padding:8px 0;box-shadow:var(--shadow);overflow:hidden}
+.mushaf .basm{padding:8px 16px 4px;border-bottom:1px solid var(--line);margin:0}
+.basm{font-family:"Hafs",serif;font-size:calc(var(--qfs) * .9);text-align:center;margin:4px 0 10px;color:var(--qink);line-height:2}
+.ay{display:block;padding:10px 18px 12px;border-bottom:1px solid var(--line);border-right:6px solid transparent;cursor:pointer;transition:background .2s}
+.ay:last-child{border-bottom:0}
+.ay.sel{background:var(--green-soft);border-right-color:var(--green)}
+.ay.now{background:var(--hl);border-right-color:var(--gold)}
+.ay .tag{display:block;font-family:"Naskh",serif;font-size:16px;color:var(--green);line-height:1.4;margin-top:2px}
 .an{color:var(--gold)}
 .w{border-radius:10px;transition:color .25s,background .25s}
-.w.hid{color:transparent;background:var(--mask);cursor:pointer}
+.w.hid{color:transparent;background:var(--mask);outline:2px dashed var(--line);outline-offset:-2px;cursor:pointer}
 .w.hid *{color:transparent}
 .stepper{display:flex;align-items:center;gap:10px;margin:6px 0}
 .stepper label{flex:1;font-size:20px}
@@ -103,9 +105,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dots i.ok{background:var(--green)}.dots i.cur{background:var(--gold)}
 .phase{text-align:center;font-size:22px;font-weight:700;margin:4px 0 2px}
 .phase small{display:block;font-weight:400;color:var(--muted);font-size:18px}
-.ayahcard{background:var(--card);border:2px solid var(--gold-soft);border-radius:22px;padding:18px;margin:10px 0 12px;min-height:140px;box-shadow:var(--shadow)}
+.ayahcard{background:var(--card);border:2px solid var(--gold-soft);border-radius:22px;padding:18px 14px;margin:10px 0 14px;min-height:150px;box-shadow:var(--shadow)}
+.ayahcard .quran{font-size:calc(var(--qfs) * 1.12);text-align:center;line-height:2.25}
 .ref{text-align:center;color:var(--muted);font-size:17px;margin-bottom:4px}
-.ctx{font-family:"Hafs",serif;font-size:calc(var(--qfs) * .62);color:var(--muted);text-align:center;line-height:2;margin-bottom:6px;opacity:.8}
+.ctx{font-family:"Hafs",serif;font-size:calc(var(--qfs) * .7);color:var(--muted);text-align:center;line-height:2;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.ctx small{display:block;font-family:"Naskh",serif;font-size:15px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tools .big{margin:0;min-height:60px;font-size:19px}
 .grade{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
@@ -136,6 +140,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .done-hero{text-align:center;padding:20px 8px}
 .done-hero .star{font-size:64px;color:var(--gold);line-height:1}
 .small{font-size:17px}
+.hero{background:var(--green);color:var(--green-ink);border-radius:22px;padding:20px;margin:0 0 14px}
+.hero h2{margin:0;font-size:20px;font-weight:400;opacity:.9}
+.hero .what{font-size:28px;font-weight:700;margin:2px 0 14px;line-height:1.4}
+.hero .big{background:var(--green-ink);color:var(--green);margin:0}
+:root[data-theme="dark"] .hero .big{background:#0c1513;color:var(--green)}
+.menu{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:76px}
+.mi .ic{width:48px;height:48px;flex:none;border-radius:14px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+.mi .tx{flex:1}.mi .tx b{display:block;font-size:22px;line-height:1.35}.mi .tx small{color:var(--muted);font-size:17px}
+.mi .chev{color:var(--muted);font-size:26px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:76px;border-radius:18px;border:none;margin:10px 0 0;padding:10px 16px;font-size:23px;font-weight:700;background:var(--green);color:var(--green-ink)}
+.act small{font-size:16px;font-weight:400;opacity:.9}
+.act.soft{background:var(--green-soft);color:var(--ink)}
+.rangeline{font-size:24px;font-weight:700;text-align:center;margin:2px 0 8px}
+.steps{display:flex;gap:6px;margin:0 0 6px}
+.steps span{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:17px}
+.steps span.on{background:var(--gold-soft);border:2px solid var(--gold);color:var(--ink);font-weight:700}
+.steps span.ok{background:var(--green-soft);color:var(--green)}
+.where{text-align:center;font-size:20px;margin:6px 0 0}
+.where b{color:var(--green)}
+.hint{text-align:center;color:var(--muted);font-size:18px;margin:0 0 4px}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:12px}
+.sub h3{margin:0 0 8px;font-size:18px;color:var(--muted);font-weight:400;text-align:center}
+.sub .tools .big{min-height:56px;font-size:18px}
 a{color:var(--green)}
 </style>
 </head>
@@ -162,7 +190,7 @@ const RECITERS = [
   {id:"Yasser_Ad-Dussary_128kbps", n:"ياسر الدوسري", d:"مرتّل"}
 ];
 const KEY = "hifz.v1";
-const DEF = {set:{rec:"Minshawy_Murattal_128kbps", reps:3, chunk:3, fs:34, rate:1, basm:true, hint:"first", theme:"auto"},
+const DEF = {set:{rec:"Minshawy_Murattal_128kbps", reps:3, chunk:3, fs:40, rate:1, basm:true, hint:"first", theme:"auto"},
   ay:{}, days:{}, last:{s:2, a:1}, tab:"all", hideInstall:false};
 
 /* ---------- storage ---------- */
@@ -170,6 +198,7 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
 if (!S || typeof S !== "object") S = JSON.parse(JSON.stringify(DEF));
 S.set = Object.assign({}, DEF.set, S.set || {}); S.ay = S.ay || {}; S.days = S.days || {};
+if (!S.v2) { if (S.set.fs === 34) S.set.fs = 40; S.v2 = 1; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
@@ -335,23 +364,22 @@ function nextUnlearned(s, from){ const n = META[s-1][1]; for (let a = from || 1;
 SCREENS.home = () => {
   const due = dueList().length, tm = totalMem(), st = streak();
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  let cont = "";
+  let hero = "";
   if (S.last && S.last.s) {
-    const s = S.last.s, a = nextUnlearned(s, S.last.a) || 0;
-    const fresh = !memCount(s);
-    cont = '<div class="card"><h2>' + (fresh ? "ابدئي من هنا" : "متابعة الحفظ") + '</h2><p>' + sname(s) + (a ? " — من الآية " + ar(a) : " — أتممتِ السورة، ما شاء الله") + '</p>' +
+    const s = S.last.s, a = nextUnlearned(s, S.last.a) || 0, fresh = !memCount(s);
+    hero = '<div class="hero"><h2>' + (fresh ? "ابدئي من هنا" : "تابعي حفظكِ") + '</h2><div class="what">' + sname(s) + (a ? "<br>من الآية " + ar(a) : "<br>أتممتِ السورة، ما شاء الله") + '</div>' +
       '<button class="big" data-act="surah" data-s="' + s + '">' + (a ? (fresh ? "ابدئي الحفظ" : "تابعي الحفظ") : "افتحي السورة") + '</button></div>';
   }
+  const item = (act, to, ic, t, d) => '<button class="mi" data-act="' + act + '"' + (to ? ' data-to="' + to + '"' : "") + '><span class="ic">' + ic + '</span><span class="tx"><b>' + t + '</b><small>' + d + '</small></span><span class="chev">‹</span></button>';
   return '<div class="top"><div class="brand"><img src="icon-192.png" alt=""><div><b>رفيق الحفظ</b><small>' + hijri() + '</small></div></div></div>' +
-    '<div class="card"><h2>مراجعة اليوم</h2>' + (due ? '<p>لديكِ ' + ayatWord(due) + ' للمراجعة اليوم.</p><button class="big gold" data-act="review">ابدئي المراجعة</button>'
-      : (tm ? '<p>لا توجد مراجعة مطلوبة اليوم. أحسنتِ، بارك الله فيكِ.</p>' : '<p>بعد أن تحفظي أول آيات، ستظهر مراجعتها هنا في الأيام المناسبة حتى تثبت في الذاكرة.</p>')) + '</div>' +
-    cont +
-    '<div class="nav"><button class="big" data-act="go" data-to="surahs"><span>📖</span>اختيار سورة</button>' +
-    '<button class="big soft" data-act="go" data-to="progress"><span>🌿</span>تقدّمي</button>' +
-    '<button class="big soft" data-act="go" data-to="settings"><span>⚙️</span>الإعدادات</button>' +
-    '<button class="big soft" data-act="go" data-to="help"><span>💡</span>طريقة الاستخدام</button></div>' +
-    '<div class="stats" style="margin-top:14px"><div class="stat"><b>' + ar(tm) + '</b><small>آية محفوظة</small></div>' +
-    '<div class="stat"><b>' + ar(st) + '</b><small>' + (st === 1 ? "يوم متتابع" : "أيام متتابعة") + '</small></div></div>' +
+    hero +
+    (due ? '<div class="card"><h2>مراجعة اليوم</h2><p>لديكِ ' + ayatWord(due) + ' للمراجعة اليوم.</p><button class="big gold" data-act="review">ابدئي المراجعة</button></div>'
+      : (tm ? '<div class="card"><h2>مراجعة اليوم</h2><p style="margin:0">لا توجد مراجعة اليوم. أحسنتِ، بارك الله فيكِ.</p></div>' : "")) +
+    '<div class="menu">' +
+    item("go", "surahs", "📖", "اختيار سورة", "اختاري أي سورة للحفظ") +
+    item("go", "progress", "🌿", "تقدّمي", tm ? "حفظتِ " + ayatWord(tm) + (st ? "، " + ar(st) + (st === 1 ? " يوم متتابع" : " أيام متتابعة") : "") : "ما حفظتِه وما راجعتِه") +
+    item("go", "settings", "⚙️", "الإعدادات", "القارئ، حجم الخط، الألوان") +
+    item("go", "help", "💡", "طريقة الاستخدام", "شرح قصير لخطوات الحفظ") + '</div>' +
     (!standalone && !S.hideInstall ? '<div class="card"><h2>ضعي التطبيق على الشاشة الرئيسية</h2><p>في الآيفون: اضغطي زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». في الأندرويد: من قائمة المتصفح ⋮ اختاري «تثبيت التطبيق».</p><button class="big line" data-act="hideinstall">حسناً</button></div>' : "");
 };
 
@@ -374,16 +402,18 @@ SCREENS.surah = () => {
   if (!view.r) view.r = defaultRange(s);
   const [f, t] = view.r;
   let txt = "";
-  for (let a = 1; a <= n; a++) txt += '<span class="ay' + (a >= f && a <= t ? " sel" : "") + (S.ay[k(s,a)] ? " mem" : "") + '" data-act="pick" data-a="' + a + '">' + ayahHTML(s, a, "show") + '</span> ';
+  for (let a = 1; a <= n; a++) txt += '<div class="ay quran' + (a >= f && a <= t ? " sel" : "") + '" data-act="pick" data-a="' + a + '">' + ayahHTML(s, a, "show") +
+    (S.ay[k(s,a)] ? '<span class="tag">✓ محفوظة</span>' : "") + '</div>';
   return topbar(sname(s)) +
-    '<p class="muted" style="margin:-6px 0 12px">' + ayatWord(n) + ' — الجزء ' + ar(META[s-1][2]) + (m ? ' — حفظتِ ' + ar(m) + (m === n ? " ✓" : "") : "") + '</p>' +
-    '<div class="card"><h2>اختاري الآيات</h2>' +
+    '<p class="muted" style="margin:-6px 0 12px">' + ayatWord(n) + '، الجزء ' + ar(META[s-1][2]) + (m ? '، حفظتِ ' + ar(m) + (m === n ? " ✓" : "") : "") + '</p>' +
+    '<div class="card"><div class="rangeline">' + (f === t ? "الآية " + ar(f) : "من الآية " + ar(f) + " إلى الآية " + ar(t)) + '</div>' +
     '<div class="stepper"><label>من الآية</label><button data-act="rng" data-w="0" data-d="1" aria-label="زيادة">+</button><output>' + ar(f) + '</output><button data-act="rng" data-w="0" data-d="-1" aria-label="نقص">−</button></div>' +
     '<div class="stepper"><label>إلى الآية</label><button data-act="rng" data-w="1" data-d="1" aria-label="زيادة">+</button><output>' + ar(t) + '</output><button data-act="rng" data-w="1" data-d="-1" aria-label="نقص">−</button></div>' +
-    '<p class="small" style="margin:6px 0 0">يمكنكِ أيضاً الضغط على أي آية في النص لتبدئي منها.</p>' +
-    '<button class="big" data-act="learn">ابدئي الحفظ</button>' +
-    '<div class="row"><button class="big soft" data-act="listen">🔁 استماع وتكرار</button><button class="big soft" data-act="test">🗣 تسميع</button></div></div>' +
-    '<div class="mushaf">' + (s !== 1 && s !== 9 ? '<div class="basm">' + esc(basmala()) + '</div>' : "") + '<div class="quran">' + txt + '</div></div>' +
+    '<p class="small muted" style="margin:6px 0 0">أو اضغطي على الآية في الأسفل لتبدئي منها.</p>' +
+    '<button class="act" data-act="learn">ابدئي الحفظ<small>استماع، ثم تسميع من الحفظ</small></button>' +
+    '<button class="act soft" data-act="listen">استماع فقط<small>يُكرّر القارئ الآيات المختارة</small></button>' +
+    '<button class="act soft" data-act="test">تسميع فقط<small>لآياتٍ حفظتِها من قبل</small></button></div>' +
+    '<div class="mushaf">' + (s !== 1 && s !== 9 ? '<div class="basm">' + esc(basmala()) + '</div>' : "") + txt + '</div>' +
     '<button class="big line" data-act="dl" style="margin-top:14px">⬇ تنزيل تلاوة السورة للاستماع دون إنترنت</button>';
 };
 
@@ -391,34 +421,38 @@ SCREENS.surah = () => {
 function sessAyah(){ return view.list[view.i]; }
 SCREENS.learn = () => {
   const s = view.s, list = view.list, i = view.i, a = list[i];
-  const dots = '<div class="dots">' + list.map((x, j) => '<i class="' + (j < i ? "ok" : j === i ? "cur" : "") + '"></i>').join("") + '</div>';
-  const head = '<div class="sesshead"><button class="back" data-act="back">✕ خروج</button><div class="t">' + sname(s) + ' — الآية ' + ar(a) + ' (' + ar(i + 1) + ' من ' + ar(list.length) + ')</div></div>' + dots;
-  if (view.ph === "done") {
+  const ph = view.ph, order = ["listen", "recite", "link"];
+  const steps = '<div class="steps">' + [["listen", "١ استماع"], ["recite", "٢ تسميع"], ["link", "٣ ربط"]].map(([id, t]) =>
+    '<span class="' + (id === ph ? "on" : order.indexOf(id) < order.indexOf(ph) ? "ok" : "") + '">' + t + '</span>').join("") + '</div>';
+  const head = '<div class="sesshead"><button class="back" data-act="back">✕ خروج</button><div class="t">' + sname(s) + '</div></div>' +
+    '<div class="where">الآية <b>' + ar(a) + '</b>' + (list.length > 1 ? ' <span class="muted small">(' + ar(i + 1) + ' من ' + ar(list.length) + ')</span>' : "") + '</div>';
+  if (ph === "done") {
     return '<div class="done-hero"><div class="star">✦</div><h2>ما شاء الله، أحسنتِ!</h2><p>حفظتِ ' + (list.length === 1 ? "الآية " + ar(list[0]) : "الآيات من " + ar(list[0]) + " إلى " + ar(list[list.length-1])) + ' من ' + sname(s) + '.</p>' +
       '<p class="muted">ستظهر هذه الآيات في «مراجعة اليوم» غداً إن شاء الله، ثم بفترات أطول كلما ثبتت.</p></div>' +
       '<button class="big" data-act="nextchunk">' + (nextUnlearned(s) ? "تابعي الآيات التالية" : "العودة إلى السورة") + '</button>' +
-      '<button class="big soft" data-act="testall">🗣 سمّعي هذه الآيات كلها</button><button class="big line" data-act="home">الصفحة الرئيسية</button>';
+      '<button class="big soft" data-act="testall">سمّعي هذه الآيات كلها</button><button class="big line" data-act="home">الصفحة الرئيسية</button>';
   }
-  if (view.ph === "listen") {
-    return head + '<div class="phase">١. استمعي واقرئي مع القارئ<small id="repinfo">اضغطي «تشغيل» وكرّري مع القارئ</small></div>' +
-      '<div class="ayahcard"><div class="quran center">' + ayahHTML(s, a, "show") + '</div></div>' +
+  if (ph === "listen") {
+    return head + '<div class="ayahcard"><div class="quran">' + ayahHTML(s, a, "show") + '</div></div>' + steps +
+      '<p class="hint" id="repinfo">استمعي واقرئي مع القارئ</p>' +
       '<button class="big" data-act="lplay" id="lplay">▶ تشغيل (' + ar(S.set.reps) + ' مرات)</button>' +
-      '<button class="big gold" data-act="toRecite">٢. سمّعيها الآن من حفظكِ ←</button>';
+      '<button class="act soft" data-act="toRecite" style="border:2px solid var(--gold)">التالي: سمّعيها من حفظكِ ←</button>';
   }
-  if (view.ph === "recite") {
-    return head + '<div class="phase">٢. سمّعي الآية من حفظكِ<small>اقرئيها بصوتٍ مسموع، والكلمات مخفية. اضغطي على أي كلمة لإظهارها.</small></div>' +
-      '<div class="ayahcard"><div class="quran center" id="ayt">' + ayahHTML(s, a, S.set.hint, view.rev) + '</div></div>' +
-      '<div class="tools"><button class="big soft" data-act="reveal1">أظهري كلمة</button><button class="big soft" data-act="revealall">أظهري الآية</button>' +
-      '<button class="big soft" data-act="rec" id="recb">🎙 سجّلي تلاوتكِ</button><button class="big soft" data-act="mine" id="mine" disabled>▶ صوتي</button>' +
-      '<button class="big soft" data-act="reciter1" style="grid-column:1/-1">▶ استمعي للقارئ مرة</button></div>' +
-      '<div class="grade"><button class="big" data-act="gotit">✓ حفظتُها</button><button class="big line" data-act="again">↺ أعيدي الاستماع</button></div>';
+  if (ph === "recite") {
+    return head + '<div class="ayahcard"><div class="quran" id="ayt">' + ayahHTML(s, a, S.set.hint, view.rev) + '</div></div>' + steps +
+      '<p class="hint">اقرئي الآية بصوتٍ مسموع. اضغطي على أي مربع لإظهار كلمته.</p>' +
+      '<div class="tools"><button class="big soft" data-act="reveal1">أظهري كلمة</button><button class="big soft" data-act="revealall">أظهري الآية</button></div>' +
+      '<div class="grade"><button class="big" data-act="gotit">✓ حفظتُها</button><button class="big line" data-act="again">↺ أعيدي الاستماع</button></div>' +
+      '<div class="sub"><h3>قارني تلاوتكِ بالقارئ (اختياري)</h3><div class="tools">' +
+      '<button class="big soft" data-act="rec" id="recb">🎙 سجّلي</button><button class="big soft" data-act="mine" id="mine" disabled>▶ صوتي</button>' +
+      '<button class="big soft" data-act="reciter1" style="grid-column:1/-1">▶ صوت القارئ</button></div></div>';
   }
-  if (view.ph === "link") {
+  if (ph === "link") {
     const from = list[0];
-    return head + '<div class="phase">٣. اربطي الآيات معاً<small>من الآية ' + ar(from) + ' إلى الآية ' + ar(a) + '</small></div>' +
-      '<div class="ayahcard"><div class="quran center" id="ayt">' + list.slice(0, i + 1).map(x => ayahHTML(s, x, view.linkHide ? S.set.hint : "show")).join(" ") + '</div></div>' +
-      '<div class="tools"><button class="big soft" data-act="linkplay">▶ استمعي إليها معاً</button><button class="big soft" data-act="linkhide">' + (view.linkHide ? "👁 أظهري النص" : "🙈 أخفي النص") + '</button></div>' +
-      '<div class="grade"><button class="big" data-act="linknext">التالي ←</button></div>';
+    return head + '<div class="ayahcard"><div class="quran" id="ayt">' + list.slice(0, i + 1).map(x => ayahHTML(s, x, view.linkHide ? S.set.hint : "show")).join(" ") + '</div></div>' + steps +
+      '<p class="hint">اربطي الآيات من ' + ar(from) + ' إلى ' + ar(a) + ' حتى تتصل في ذهنكِ</p>' +
+      '<div class="tools"><button class="big soft" data-act="linkplay">▶ استمعي إليها معاً</button><button class="big soft" data-act="linkhide">' + (view.linkHide ? "أظهري النص" : "أخفي النص") + '</button></div>' +
+      '<div class="grade"><button class="big" data-act="linknext">' + (i + 1 < list.length ? "التالي: الآية " + ar(list[i + 1]) + " ←" : "إنهاء الجلسة ←") + '</button></div>';
   }
   return "";
 };
@@ -436,16 +470,16 @@ SCREENS.review = () => {
       '<button class="big" data-act="home">الصفحة الرئيسية</button>';
   }
   const [s, a] = q[i];
-  const ctx = a > 1 ? '<div class="ctx">' + esc(parse(Q[s][a-1]).words.slice(-4).join(" ")) + '</div>' : "";
-  const dots = q.length <= 40 ? '<div class="dots">' + q.map((x, j) => '<i class="' + (j < i ? "ok" : j === i ? "cur" : "") + '"></i>').join("") + '</div>' : '<p class="center muted">' + ar(i + 1) + ' من ' + ar(q.length) + '</p>';
-  return '<div class="sesshead"><button class="back" data-act="back">✕ خروج</button><div class="t">' + (view.mode === "test" ? "تسميع" : "مراجعة اليوم") + '</div></div>' + dots +
-    '<div class="ref">' + sname(s) + ' — الآية ' + ar(a) + '</div>' +
-    '<div class="ayahcard">' + ctx + '<div class="quran center" id="ayt">' + ayahHTML(s, a, S.set.hint, view.rev) + '</div></div>' +
-    '<div class="tools"><button class="big soft" data-act="reveal1">أظهري كلمة</button><button class="big soft" data-act="revealall">أظهري الآية</button>' +
+  const ctx = a > 1 ? '<div class="ctx"><small>آخر الآية السابقة</small>' + esc(parse(Q[s][a-1]).words.slice(-4).join(" ")) + '</div>' : "";
+  return '<div class="sesshead"><button class="back" data-act="back">✕ خروج</button><div class="t">' + (view.mode === "test" ? "تسميع" : "مراجعة اليوم") + ' (' + ar(i + 1) + ' من ' + ar(q.length) + ')</div></div>' +
+    '<div class="where">' + sname(s) + '، الآية <b>' + ar(a) + '</b></div>' +
+    '<div class="ayahcard">' + ctx + '<div class="quran" id="ayt">' + ayahHTML(s, a, S.set.hint, view.rev) + '</div></div>' +
+    '<p class="hint">اقرئي الآية من حفظكِ، ثم اختاري كيف كان حفظكِ لها.</p>' +
+    '<div class="tools"><button class="big soft" data-act="reveal1">أظهري كلمة</button><button class="big soft" data-act="revealall">أظهري الآية</button></div>' +
+    '<div class="grade"><button class="big" data-act="rg" data-g="2">✓ حفظتُها جيداً</button><button class="big gold" data-act="rg" data-g="1">صعبة قليلاً</button><button class="big red" data-act="rg" data-g="0">نسيتُها</button></div>' +
+    '<div class="sub"><h3>قارني تلاوتكِ بالقارئ (اختياري)</h3><div class="tools">' +
     '<button class="big soft" data-act="rec" id="recb">🎙 سجّلي</button><button class="big soft" data-act="mine" id="mine" disabled>▶ صوتي</button>' +
-    '<button class="big soft" data-act="reciter1" style="grid-column:1/-1">▶ استمعي للقارئ</button></div>' +
-    '<p class="center muted small" style="margin:14px 0 0">كيف كان حفظكِ لهذه الآية؟</p>' +
-    '<div class="grade" style="margin-top:6px"><button class="big" data-act="rg" data-g="2">✓ سهلة</button><button class="big gold" data-act="rg" data-g="1">صعبة قليلاً</button><button class="big red" data-act="rg" data-g="0">نسيتُها</button></div>';
+    '<button class="big soft" data-act="reciter1" style="grid-column:1/-1">▶ صوت القارئ</button></div></div>';
 };
 AFTER.review = () => { if (view.i < view.q.length) { const [s, a] = view.q[view.i]; recGet(k(s, a)).then(b => { const m = $("#mine"); if (b && m) m.disabled = false; }); } };
 
@@ -568,7 +602,7 @@ history.replaceState({d:0}, "");
 })();
 </script>
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "2f96d1a673"; let busy = false;
+(function(){ const V = "484cdce265"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {}
