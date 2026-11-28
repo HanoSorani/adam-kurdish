@@ -188,6 +188,17 @@ h1,h2,h3,p{margin:0}
 .tray .opt{min-height:84px}
 .tray .opt .o-pic{font-size:42px}
 
+.scene.night{background:linear-gradient(180deg,#ffe9c9,#ffd3e8)}
+.scene.night.dark{background:linear-gradient(180deg,#25245a,#4a3c8c)}
+.scene.night.dark::before{content:"🌙 ✨  ✨";position:absolute;top:10px;left:16px;font-size:22px}
+.scene.park{height:300px;align-items:flex-end;justify-content:flex-start;background:linear-gradient(180deg,#bfe8ff 0,#e6f7ff 55%,#9be38a 55%,#6fcf6a)}
+.scene.park::after{content:"";position:absolute;left:-10%;right:-10%;bottom:18%;height:16px;background:#f3e2b8;border-radius:50%;opacity:.9}
+.stroller{position:absolute;left:2%;bottom:4%;width:42%;max-width:190px;z-index:2;animation:roll 1s ease-out}
+.stroller.home{position:relative;left:auto;bottom:auto;animation:roll 2s ease-out}
+@keyframes roll{from{transform:translateX(-80%)}}
+.pitem{position:absolute;transform:translate(-50%,0);font-size:54px;line-height:1;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;z-index:3}
+.pitem.ok{background:rgba(63,207,168,.4);animation:pop .3s}
+.pitem.bad{animation:shake .35s}
 /* Memory */
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mcard{aspect-ratio:3/4;border-radius:18px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:repeating-linear-gradient(45deg,var(--pink-2) 0 10px,var(--pink) 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;padding:4px;text-align:center;overflow:hidden}
@@ -260,8 +271,8 @@ summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:point
 <script>
 "use strict";
 /* ===== Words (from eva_vocab.json) ===== */
-const RAW = [{"i":"w001","t":"hello","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"hello","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"hello","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"hello","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"hello","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"hello","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"hello","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"hello","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"hello","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"🚶‍♀️"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"e001","t":"colors","k":"زێڕ","s":"zayr","e":"gold","m":"🥇"},{"i":"e002","t":"colors","k":"زیو","s":"zeew","e":"silver","m":"🥈"},{"i":"w053","t":"face","k":"سەر","s":"ser","e":"head","m":"👤"},{"i":"w054","t":"face","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"face","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"face","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"face","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"face","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w062","t":"face","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"e003","t":"face","k":"دەموچاو","s":"de-mu-chaaw","e":"face","m":"😊"},{"i":"e004","t":"face","k":"لێو","s":"layw","e":"lips","m":"💋"},{"i":"e005","t":"face","k":"ڕوومەت","s":"roo-met","e":"cheek","m":"😳"},{"i":"e006","t":"face","k":"برۆ","s":"bi-roh","e":"eyebrow","m":"🤨"},{"i":"e007","t":"face","k":"برژانگ","s":"bir-zhaang","e":"eyelashes","m":"😌"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"e008","t":"body","k":"نینۆک","s":"nee-nok","e":"nail","m":"💅"},{"i":"e009","t":"body","k":"پەنجە","s":"pen-jeh","e":"finger","m":"☝️"},{"i":"e010","t":"body","k":"مل","s":"mil","e":"neck","m":"🦒"},{"i":"e011","t":"body","k":"شان","s":"shaan","e":"shoulder","m":"🤷"},{"i":"e012","t":"clothes","k":"جل","s":"jil","e":"clothes","m":"👚"},{"i":"e013","t":"clothes","k":"کراس","s":"ki-raas","e":"dress","m":"👗"},{"i":"e014","t":"clothes","k":"تەنوورە","s":"te-noo-reh","e":"skirt","m":"💃"},{"i":"e015","t":"clothes","k":"پانتۆڵ","s":"paan-tol","e":"trousers","m":"👖"},{"i":"e016","t":"clothes","k":"چاکەت","s":"chaa-ket","e":"jacket","m":"🧥"},{"i":"e017","t":"clothes","k":"پێڵاو","s":"pay-laaw","e":"shoes","m":"👠"},{"i":"e018","t":"clothes","k":"گۆرەوی","s":"go-re-wee","e":"socks","m":"🧦"},{"i":"e019","t":"clothes","k":"کڵاو","s":"ki-laaw","e":"hat","m":"👒"},{"i":"e020","t":"clothes","k":"جانتا","s":"jaan-taa","e":"bag","m":"👜"},{"i":"e021","t":"jewels","k":"تاج","s":"taaj","e":"crown","m":"👑"},{"i":"e022","t":"jewels","k":"ملوانکە","s":"mil-waan-keh","e":"necklace","m":"📿"},{"i":"e023","t":"jewels","k":"گوارە","s":"gwaa-reh","e":"earring","m":"💎"},{"i":"e024","t":"jewels","k":"ئەنگوستیلە","s":"en-gus-tee-leh","e":"ring","m":"💍"},{"i":"e025","t":"jewels","k":"بازن","s":"baa-zin","e":"bracelet","m":"⭕"},{"i":"e026","t":"jewels","k":"گوڵ","s":"gul","e":"flower","m":"🌸"},{"i":"e027","t":"jewels","k":"شازادە","s":"shaa-zaa-deh","e":"princess","m":"👸"},{"i":"e028","t":"jewels","k":"جوان","s":"ji-waan","e":"pretty / beautiful","m":"✨"},{"i":"e029","t":"beauty","k":"مکیاج","s":"mik-yaaj","e":"makeup","m":"🎨"},{"i":"e030","t":"beauty","k":"سوراو","s":"soo-raaw","e":"lipstick","m":"💄"},{"i":"e031","t":"beauty","k":"ئاوێنە","s":"aa-way-neh","e":"mirror","m":"🪞"},{"i":"e032","t":"beauty","k":"شانە","s":"shaa-neh","e":"comb","m":"💇‍♀️"},{"i":"e033","t":"beauty","k":"عەتر","s":"e-tir","e":"perfume","m":"🌺"},{"i":"e034","t":"beauty","k":"بۆیەی نینۆک","s":"bo-yey nee-nok","e":"nail polish","m":"💅"},{"i":"e035","t":"beauty","k":"سابوون","s":"saa-boon","e":"soap","m":"🧼"},{"i":"e036","t":"beauty","k":"شامپۆ","s":"shaam-poh","e":"shampoo","m":"🧴"},{"i":"w024","t":"baby","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"baby","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"e037","t":"baby","k":"کۆرپە","s":"kor-peh","e":"baby","m":"👶"},{"i":"e038","t":"baby","k":"بووکەڵە","s":"boo-ke-leh","e":"doll","m":"🪆"},{"i":"e039","t":"baby","k":"بێشکە","s":"baysh-keh","e":"cradle","m":"🛏️"},{"i":"e040","t":"baby","k":"شووشەی شیر","s":"shoo-shey sheer","e":"baby bottle","m":"🍼"},{"i":"e041","t":"baby","k":"پەمپەرز","s":"pem-perz","e":"diaper","m":"🩲"},{"i":"e042","t":"baby","k":"بەتانی","s":"be-taa-nee","e":"blanket","m":"🧣"},{"i":"e043","t":"baby","k":"خاولی","s":"khaaw-lee","e":"towel","m":"🧖‍♀️"},{"i":"e044","t":"baby","k":"کەوچک","s":"kew-chik","e":"spoon","m":"🥄"},{"i":"e045","t":"baby","k":"حەمام","s":"he-maam","e":"bath","m":"🛁"},{"i":"e046","t":"baby","k":"لایلایە","s":"laay-laa-yeh","e":"lullaby","m":"🎶"},{"i":"e047","t":"baby","k":"ماچ","s":"maach","e":"kiss","m":"😘"},{"i":"e048","t":"baby","k":"باوەش","s":"baa-wesh","e":"hug","m":"🤗"},{"i":"w098","t":"care","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"care","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w101","t":"care","k":"ماندوو","s":"maan-doo","e":"tired","m":"🥱"},{"i":"w102","t":"care","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"care","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w105","t":"care","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w107","t":"care","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"e049","t":"care","k":"خەو","s":"khew","e":"sleep","m":"💤"},{"i":"e050","t":"care","k":"گریان","s":"gir-yaan","e":"crying","m":"😭"},{"i":"e051","t":"care","k":"پێکەنین","s":"pay-ke-neen","e":"laughing","m":"😆"},{"i":"e052","t":"care","k":"گەرم","s":"germ","e":"warm / hot","m":"🔥"},{"i":"e053","t":"care","k":"سارد","s":"saard","e":"cold","m":"🥶"},{"i":"e054","t":"care","k":"پاک","s":"paak","e":"clean","m":"🫧"},{"i":"e055","t":"care","k":"پیس","s":"pees","e":"dirty","m":"💩"},{"i":"e056","t":"care","k":"بچووک","s":"bi-chook","e":"small","m":"🐣"},{"i":"e057","t":"care","k":"گەورە","s":"gew-reh","e":"big","m":"🐘"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p017","t":"chat","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"e058","t":"chat","k":"ناوم ئیڤایە.","s":"naa-wim Ee-vaa-yeh.","e":"My name is Eva.","m":"🙋‍♀️"},{"i":"e059","t":"chat","k":"تەمەنم هەشت ساڵە.","s":"te-me-nim hesht saa-leh.","e":"I am eight years old.","m":"8️⃣"},{"i":"e060","t":"chat","k":"زۆر جوانە!","s":"zor ji-waa-neh!","e":"So pretty!","m":"😍"},{"i":"e061","t":"chat","k":"کۆرپەکە برسییەتی.","s":"kor-pe-keh bir-see-ye-tee.","e":"The baby is hungry.","m":"🍼"},{"i":"e062","t":"chat","k":"کۆرپەکە دەگری.","s":"kor-pe-keh de-gi-ree.","e":"The baby is crying.","m":"😭"},{"i":"e063","t":"chat","k":"بخەوە.","s":"bi-khe-weh.","e":"Go to sleep.","m":"🌙"}];
-const THEMES = {"hello":"Hello Garden","family":"Family Home","colors":"Rainbow Room","face":"Pretty Face","body":"Body Dance","clothes":"Dress Closet","jewels":"Jewel Box","beauty":"Beauty Salon","baby":"Baby Nursery","care":"Baby Feelings","numbers":"Cupcake Count","chat":"Tea Party Talk"};
+const RAW = [{"i":"w001","t":"hello","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"hello","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"hello","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"hello","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"hello","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"hello","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"hello","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"hello","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"hello","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"🚶‍♀️"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"e001","t":"colors","k":"زێڕ","s":"zayr","e":"gold","m":"🥇"},{"i":"e002","t":"colors","k":"زیو","s":"zeew","e":"silver","m":"🥈"},{"i":"w053","t":"face","k":"سەر","s":"ser","e":"head","m":"👤"},{"i":"w054","t":"face","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"face","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"face","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"face","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"face","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w062","t":"face","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"e003","t":"face","k":"دەموچاو","s":"de-mu-chaaw","e":"face","m":"😊"},{"i":"e004","t":"face","k":"لێو","s":"layw","e":"lips","m":"💋"},{"i":"e005","t":"face","k":"ڕوومەت","s":"roo-met","e":"cheek","m":"😳"},{"i":"e006","t":"face","k":"برۆ","s":"bi-roh","e":"eyebrow","m":"🤨"},{"i":"e007","t":"face","k":"برژانگ","s":"bir-zhaang","e":"eyelashes","m":"😌"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"e008","t":"body","k":"نینۆک","s":"nee-nok","e":"nail","m":"💅"},{"i":"e009","t":"body","k":"پەنجە","s":"pen-jeh","e":"finger","m":"☝️"},{"i":"e010","t":"body","k":"مل","s":"mil","e":"neck","m":"🦒"},{"i":"e011","t":"body","k":"شان","s":"shaan","e":"shoulder","m":"🤷"},{"i":"e012","t":"clothes","k":"جل","s":"jil","e":"clothes","m":"👚"},{"i":"e013","t":"clothes","k":"کراس","s":"ki-raas","e":"dress","m":"👗"},{"i":"e014","t":"clothes","k":"تەنوورە","s":"te-noo-reh","e":"skirt","m":"💃"},{"i":"e015","t":"clothes","k":"پانتۆڵ","s":"paan-tol","e":"trousers","m":"👖"},{"i":"e016","t":"clothes","k":"چاکەت","s":"chaa-ket","e":"jacket","m":"🧥"},{"i":"e017","t":"clothes","k":"پێڵاو","s":"pay-laaw","e":"shoes","m":"👠"},{"i":"e018","t":"clothes","k":"گۆرەوی","s":"go-re-wee","e":"socks","m":"🧦"},{"i":"e019","t":"clothes","k":"کڵاو","s":"ki-laaw","e":"hat","m":"👒"},{"i":"e020","t":"clothes","k":"جانتا","s":"jaan-taa","e":"bag","m":"👜"},{"i":"e021","t":"jewels","k":"تاج","s":"taaj","e":"crown","m":"👑"},{"i":"e022","t":"jewels","k":"ملوانکە","s":"mil-waan-keh","e":"necklace","m":"📿"},{"i":"e023","t":"jewels","k":"گوارە","s":"gwaa-reh","e":"earring","m":"💎"},{"i":"e024","t":"jewels","k":"ئەنگوستیلە","s":"en-gus-tee-leh","e":"ring","m":"💍"},{"i":"e025","t":"jewels","k":"بازن","s":"baa-zin","e":"bracelet","m":"⭕"},{"i":"e026","t":"jewels","k":"گوڵ","s":"gul","e":"flower","m":"🌸"},{"i":"e027","t":"jewels","k":"شازادە","s":"shaa-zaa-deh","e":"princess","m":"👸"},{"i":"e028","t":"jewels","k":"جوان","s":"ji-waan","e":"pretty / beautiful","m":"✨"},{"i":"e029","t":"beauty","k":"مکیاج","s":"mik-yaaj","e":"makeup","m":"🎨"},{"i":"e030","t":"beauty","k":"سوراو","s":"soo-raaw","e":"lipstick","m":"💄"},{"i":"e031","t":"beauty","k":"ئاوێنە","s":"aa-way-neh","e":"mirror","m":"🪞"},{"i":"e032","t":"beauty","k":"شانە","s":"shaa-neh","e":"comb","m":"💇‍♀️"},{"i":"e033","t":"beauty","k":"عەتر","s":"e-tir","e":"perfume","m":"🌺"},{"i":"e034","t":"beauty","k":"بۆیەی نینۆک","s":"bo-yey nee-nok","e":"nail polish","m":"💅"},{"i":"e035","t":"beauty","k":"سابوون","s":"saa-boon","e":"soap","m":"🧼"},{"i":"e036","t":"beauty","k":"شامپۆ","s":"shaam-poh","e":"shampoo","m":"🧴"},{"i":"w024","t":"baby","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"baby","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"w093","t":"baby","k":"چرا","s":"chi-raa","e":"lamp / light","m":"💡"},{"i":"e037","t":"baby","k":"کۆرپە","s":"kor-peh","e":"baby","m":"👶"},{"i":"e038","t":"baby","k":"بووکەڵە","s":"boo-ke-leh","e":"doll","m":"🪆"},{"i":"e039","t":"baby","k":"بێشکە","s":"baysh-keh","e":"cradle","m":"🛏️"},{"i":"e040","t":"baby","k":"شووشەی شیر","s":"shoo-shey sheer","e":"baby bottle","m":"🍼"},{"i":"e041","t":"baby","k":"پەمپەرز","s":"pem-perz","e":"diaper","m":"🩲"},{"i":"e042","t":"baby","k":"بەتانی","s":"be-taa-nee","e":"blanket","m":"🧣"},{"i":"e043","t":"baby","k":"خاولی","s":"khaaw-lee","e":"towel","m":"🧖‍♀️"},{"i":"e044","t":"baby","k":"کەوچک","s":"kew-chik","e":"spoon","m":"🥄"},{"i":"e045","t":"baby","k":"حەمام","s":"he-maam","e":"bath","m":"🛁"},{"i":"e046","t":"baby","k":"لایلایە","s":"laay-laa-yeh","e":"lullaby","m":"🎶"},{"i":"e047","t":"baby","k":"ماچ","s":"maach","e":"kiss","m":"😘"},{"i":"e048","t":"baby","k":"باوەش","s":"baa-wesh","e":"hug","m":"🤗"},{"i":"w098","t":"care","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"care","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w101","t":"care","k":"ماندوو","s":"maan-doo","e":"tired","m":"🥱"},{"i":"w102","t":"care","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"care","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w105","t":"care","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w107","t":"care","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"e049","t":"care","k":"خەو","s":"khew","e":"sleep","m":"💤"},{"i":"e050","t":"care","k":"گریان","s":"gir-yaan","e":"crying","m":"😭"},{"i":"e051","t":"care","k":"پێکەنین","s":"pay-ke-neen","e":"laughing","m":"😆"},{"i":"e052","t":"care","k":"گەرم","s":"germ","e":"warm / hot","m":"🔥"},{"i":"e053","t":"care","k":"سارد","s":"saard","e":"cold","m":"🥶"},{"i":"e054","t":"care","k":"پاک","s":"paak","e":"clean","m":"🫧"},{"i":"e055","t":"care","k":"پیس","s":"pees","e":"dirty","m":"💩"},{"i":"e056","t":"care","k":"بچووک","s":"bi-chook","e":"small","m":"🐣"},{"i":"e057","t":"care","k":"گەورە","s":"gew-reh","e":"big","m":"🐘"},{"i":"w038","t":"park","k":"پشیلە","s":"pi-shee-leh","e":"cat","m":"🐱"},{"i":"w039","t":"park","k":"سەگ","s":"seg","e":"dog","m":"🐶"},{"i":"w044","t":"park","k":"باڵندە","s":"baa-lin-deh","e":"bird","m":"🐦"},{"i":"w050","t":"park","k":"کەروێشک","s":"ker-wayshk","e":"rabbit","m":"🐰"},{"i":"w045","t":"park","k":"ماسی","s":"maa-see","e":"fish","m":"🐟"},{"i":"e064","t":"park","k":"دار","s":"daar","e":"tree","m":"🌳"},{"i":"e065","t":"park","k":"خۆر","s":"khor","e":"sun","m":"☀️"},{"i":"e066","t":"park","k":"هەور","s":"hewr","e":"cloud","m":"☁️"},{"i":"e067","t":"park","k":"باران","s":"baa-raan","e":"rain","m":"🌧️"},{"i":"e068","t":"park","k":"پەپوولە","s":"pe-poo-leh","e":"butterfly","m":"🦋"},{"i":"e069","t":"park","k":"پیاسە","s":"pee-yaa-seh","e":"a walk","m":"👣"},{"i":"e070","t":"park","k":"دەرەوە","s":"de-re-weh","e":"outside","m":"🚪"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p017","t":"chat","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"e058","t":"chat","k":"ناوم ئیڤایە.","s":"naa-wim Ee-vaa-yeh.","e":"My name is Eva.","m":"🙋‍♀️"},{"i":"e059","t":"chat","k":"تەمەنم هەشت ساڵە.","s":"te-me-nim hesht saa-leh.","e":"I am eight years old.","m":"8️⃣"},{"i":"e060","t":"chat","k":"زۆر جوانە!","s":"zor ji-waa-neh!","e":"So pretty!","m":"😍"},{"i":"e061","t":"chat","k":"کۆرپەکە برسییەتی.","s":"kor-pe-keh bir-see-ye-tee.","e":"The baby is hungry.","m":"🍼"},{"i":"e062","t":"chat","k":"کۆرپەکە دەگری.","s":"kor-pe-keh de-gi-ree.","e":"The baby is crying.","m":"😭"},{"i":"e063","t":"chat","k":"بخەوە.","s":"bi-khe-weh.","e":"Go to sleep.","m":"🌙"}];
+const THEMES = {"hello":"Hello Garden","family":"Family Home","colors":"Rainbow Room","face":"Pretty Face","body":"Body Dance","clothes":"Dress Closet","jewels":"Jewel Box","beauty":"Beauty Salon","baby":"Baby Nursery","care":"Baby Feelings","park":"Park Walk","numbers":"Cupcake Count","chat":"Tea Party Talk"};
 const BAKED = {};
 const IDB = {
   db:null, name:"eva-dolls",
@@ -298,6 +309,7 @@ const ROOMS = [
   {id:"beauty", icon:"🪞", c1:"#ffe6f6", c2:"#f59de0", game:"dress"},
   {id:"baby", icon:"🍼", c1:"#e8f7ff", c2:"#a9dcff", game:"feed"},
   {id:"care", icon:"🧸", c1:"#fff1e0", c2:"#ffc79a", game:"mood"},
+  {id:"park", icon:"🌳", c1:"#eaffe0", c2:"#9be38a", game:"walk"},
   {id:"numbers", icon:"🧁", c1:"#fff0f6", c2:"#ffadd2", game:"count"},
   {id:"chat", icon:"☕", c1:"#efe9ff", c2:"#b9a6ff", game:"talk"}
 ];
@@ -313,6 +325,7 @@ const MODES = {
   dress:{i:"👗", n:"Dress Up", d:"Find the thing you hear and the doll puts it on."},
   feed:{i:"🍼", n:"Baby Wants…", d:"The baby asks for something in Kurdish. Give it to her!"},
   mood:{i:"🧸", n:"How Does Baby Feel?", d:"Look at the baby and pick the right Kurdish word."},
+  walk:{i:"👣", n:"Stroller Walk", d:"Push the stroller through the park. Find what the baby sees!"},
   count:{i:"🧁", n:"Cupcake Count", d:"Listen to the number and find the plate with that many cupcakes."}
 };
 function packsOf(ws) { const k = Math.max(1, Math.ceil(ws.length / 6)), out = []; let i = 0; for (let p = 0; p < k; p++) { const n = Math.round((ws.length - i) / (k - p)); out.push(ws.slice(i, i + n)); i += n; } return out; }
@@ -331,8 +344,8 @@ const COLORS = {w066:"#ff4d6d", w067:"#4d8dff", w068:"#45c46a", w069:"#ffd23f", 
 const PAID_COLORS = {e001:100, e002:100};
 const SKINS = ["#ffe1cc", "#f6c7a3", "#d9a066", "#a0694a"];
 const HAIRS = [
-  {id:"long", e:"👱‍♀️", n:"Long", p:0}, {id:"bob", e:"💁‍♀️", n:"Short", p:0}, {id:"pony", e:"🎀", n:"Ponytail", p:60},
-  {id:"buns", e:"🍡", n:"Two buns", p:70}, {id:"curly", e:"➰", n:"Curly", p:80}, {id:"braids", e:"🪢", n:"Braids", p:90}
+  {id:"long", e:"👱‍♀️", n:"Long", p:0}, {id:"bob", e:"💁‍♀️", n:"Short", p:0}, {id:"pony", e:"🎀", n:"Ponytail", p:0},
+  {id:"buns", e:"🍡", n:"Two buns", p:0}, {id:"curly", e:"➰", n:"Curly", p:0}, {id:"braids", e:"🪢", n:"Braids", p:0}
 ];
 const STYLES = [
   {id:"kiras", w:"e013", e:"👗", p:0}, {id:"skirt", w:"e014", e:"💃", p:60}, {id:"pants", w:"e015", e:"👖", p:80}, {id:"gown", w:"e027", e:"👸", p:200}
@@ -341,23 +354,25 @@ const ACCS = [
   {id:"crown", w:"e021", e:"👑", p:150}, {id:"hat", w:"e019", e:"👒", p:70}, {id:"flower", w:"e026", e:"🌸", p:30},
   {id:"necklace", w:"e022", e:"📿", p:60}, {id:"earring", w:"e023", e:"💎", p:50}, {id:"bracelet", w:"e025", e:"⭕", p:40},
   {id:"ring", w:"e024", e:"💍", p:40}, {id:"bag", w:"e020", e:"👜", p:60}, {id:"jacket", w:"e016", e:"🧥", p:70},
-  {id:"socks", w:"e018", e:"🧦", p:30}, {id:"lashes", w:"e007", e:"😌", p:40}, {id:"perfume", w:"e033", e:"🌺", p:50}
+  {id:"socks", w:"e018", e:"🧦", p:30}, {id:"lashes", w:"e007", e:"😌", p:0}, {id:"perfume", w:"e033", e:"🌺", p:50}
 ];
 const TARGETS = [
   {id:"dressC", w:"e013", n:"Dress"}, {id:"shoesC", w:"e017", n:"Shoes"}, {id:"hairC", w:"w062", n:"Hair"}, {id:"lipC", w:"e004", n:"Lips"},
   {id:"nailC", w:"e008", n:"Nails", need:"nails"}, {id:"eyeC", w:"w054", n:"Eyes", need:"shadow"}, {id:"babyC", w:"e037", n:"Baby"}
 ];
-const EXTRA = [{id:"nails", w:"e034", e:"💅", p:50, n:"Nail polish"}, {id:"shadow", w:"e029", e:"🎨", p:40, n:"Eye makeup"}, {id:"babyhat", w:"e019", e:"🧢", p:40, n:"Baby hat"}];
+const EXTRA = [{id:"nails", w:"e034", e:"💅", p:0, n:"Nail polish"}, {id:"shadow", w:"e029", e:"🎨", p:0, n:"Eye makeup"}, {id:"babyhat", w:"e019", e:"🧢", p:40, n:"Baby hat"}];
 /* Everything that can be won in a gift box or bought */
-const SHOP = [].concat(
+const SHOP0 = [].concat(
   STYLES.filter(s => s.p).map(s => ({key:"st_" + s.id, p:s.p, e:s.e, w:s.w})),
   HAIRS.filter(h => h.p).map(h => ({key:"hs_" + h.id, p:h.p, e:h.e, w:"w062", n:h.n})),
   ACCS.map(a => ({key:"ac_" + a.id, p:a.p, e:a.e, w:a.w})),
   EXTRA.map(x => ({key:"ex_" + x.id, p:x.p, e:x.e, w:x.w, n:x.n})),
   Object.keys(PAID_COLORS).map(c => ({key:"co_" + c, p:PAID_COLORS[c], e:"🎨", w:c, sw:COLORS[c]}))
 );
+const SHOP = SHOP0.filter(s => s.p > 0);
+const has = key => !SBY[key] || !!S.owned[key];
 const SBY = {}; SHOP.forEach(s => SBY[s.key] = s);
-const baseLook = () => ({skin:0, hair:"long", hairC:"w075", style:"kiras", dressC:"w074", shoesC:"w073", lipC:"w066", nailC:"", eyeC:"", blush:true, acc:{}, babyC:"w069", babyHat:false, fx:""});
+const baseLook = () => ({skin:0, hair:"long", hairC:"w075", style:"kiras", dressC:"w074", shoesC:"w073", lipC:"w066", blushC:"w074", nailC:"", eyeC:"", blush:true, acc:{}, babyC:"w069", babyHat:false, fx:""});
 
 /* ===== State ===== */
 const KEY = "eva.dolls.v1";
@@ -515,7 +530,7 @@ function dollSVG(L, o = {}) {
   s += A.lashes ? `<path d="M78,79 l-5,-4 M81,76 l-3,-5 M85,75 l-1,-5 M122,79 l5,-4 M119,76 l3,-5 M115,75 l1,-5" stroke="#1d1020" stroke-width="1.8" stroke-linecap="round"/><path d="M78.5,79 Q86,72 93.5,79 M106.5,79 Q114,72 121.5,79" stroke="#1d1020" stroke-width="2.4" fill="none"/>` : `<path d="M79,79 Q86,74 93,79 M107,79 Q114,74 121,79" stroke="#4a1d4f" stroke-width="1.6" fill="none"/>`;
   s += `<path d="M78,68 Q86,${L.brow ? 61 : 63} 94,67 M106,67 Q114,${L.brow ? 61 : 63} 122,68" stroke="${shade(hc, -.25)}" stroke-width="${L.brow ? 3.6 : 2.6}" fill="none" stroke-linecap="round"/>`;
   s += `<path d="M98,95 Q100,98 102,95" stroke="${sd}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
-  s += `<circle cx="76" cy="99" r="7" fill="${col("w074")}" opacity="${L.blush ? .5 : .18}"/><circle cx="124" cy="99" r="7" fill="${col("w074")}" opacity="${L.blush ? .5 : .18}"/>`;
+  s += `<circle cx="76" cy="99" r="7" fill="${col(L.blush ? L.blushC || "w074" : "w074")}" opacity="${L.blush ? .5 : .18}"/><circle cx="124" cy="99" r="7" fill="${col(L.blush ? L.blushC || "w074" : "w074")}" opacity="${L.blush ? .5 : .18}"/>`;
   s += `<path d="M90,106 Q95,102 100,105 Q105,102 110,106 Q100,116 90,106 Z" fill="${lip}" stroke="${shade(lip === "#ffffff" ? "#e0c0c8" : lip, -.3)}" stroke-width="1.2"/>`;
   s += hairFront(L.hair, hc);
   if (A.flower) s += `<g transform="translate(66 50)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${Math.cos(a * Math.PI / 180) * 6}" cy="${Math.sin(a * Math.PI / 180) * 6}" r="5" fill="${col("w074")}" stroke="#4a1d4f" stroke-width="1"/>`).join("")}<circle r="4" fill="${col("w069")}"/></g>`;
@@ -574,7 +589,7 @@ function babySVG(B = {}, hits = "") {
 
 /* ===== Tabs ===== */
 let TAB = "home", G = null, holdTimer = null, resetArmed = false, buyArmed = "";
-function go(tab) { stopAudio(); micStop(); G = null; REC = null; GR = null; TAB = tab; ({home:renderHome, rooms:renderRooms, studio:renderStudio, nursery:renderNursery})[tab](); }
+function go(tab) { stopAudio(); micStop(); G = null; REC = null; GR = null; ACT = null; TAB = tab; ({home:renderHome, rooms:renderRooms, studio:renderStudio, nursery:renderNursery})[tab](); }
 
 /* ----- Home ----- */
 function renderHome() {
@@ -617,7 +632,7 @@ function startLevel(ri, li) {
   const l = ROOMS[ri].levels[li]; closeSheet(); stopAudio();
   G = {l, mode:l.mode, i:0, miss:0, done:false, look:JSON.parse(JSON.stringify(S.look))};
   G.look.fx = "";
-  ({learn:startLearn, quiz:startQuiz, show:startQuiz, memory:startMemory, talk:startTalk, paint:startPaint, face:startFace, bath:startBath, dress:startDress, feed:startFeed, mood:startMood, count:startCount})[l.mode]();
+  ({learn:startLearn, quiz:startQuiz, show:startQuiz, memory:startMemory, talk:startTalk, paint:startPaint, face:startFace, bath:startBath, dress:startDress, feed:startFeed, mood:startMood, count:startCount, walk:startWalk})[l.mode]();
 }
 const ghead = (extra = "") => `<div class="ghead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="gtag">${MODES[G.mode].i} ${G.l.n}</span>${extra}</div><div class="prog"><i style="width:${Math.round(G.i / G.n * 100)}%"></i></div>`;
 const poolOf = (l, n = 4) => l.words.length >= n ? l.words : l.room.words.length >= n ? l.room.words : W;
@@ -864,21 +879,22 @@ function boxTap() {
 /* ===== Studio: dress up with everything she owns. Every item says its Kurdish word. ===== */
 let CAT = "clothes", TGT = "dressC";
 const CATS = [{id:"clothes", n:"👗 Clothes"}, {id:"colors", n:"🎨 Colors"}, {id:"hair", n:"💇‍♀️ Hair"}, {id:"jewels", n:"💎 Jewels & more"}, {id:"makeup", n:"💄 Makeup"}, {id:"skin", n:"🙂 Skin"}];
-function priceTag(key) { return S.owned[key] ? "" : `<span class="price">✨${SBY[key].p}</span>`; }
+function priceTag(key) { return has(key) ? "" : `<span class="price">✨${SBY[key].p}</span>`; }
 function renderStudio() {
   const L = S.look; let tiles = "", extra = "";
   if (CAT === "clothes") tiles = STYLES.map(s => { const key = "st_" + s.id, got = !s.p || S.owned[key]; return `<button class="tile ${L.style === s.id ? "on" : ""} ${got ? "" : "lock"}" data-act="style" data-v="${s.id}"><span class="te">${got ? s.e : "🔒"}</span>${label(s.w)}${s.p ? priceTag(key) : ""}</button>`; }).join("");
   else if (CAT === "colors") {
-    extra = `<div class="targets">${TARGETS.map(t => { const ok = !t.need || S.owned["ex_" + t.need]; return `<button class="cat ${TGT === t.id ? "on" : ""}" data-act="tgt" data-v="${t.id}" ${ok ? "" : "disabled style=\"opacity:.45\""}>${ok ? "" : "🔒 "}${t.n} · ${wsay(t.w)}</button>`; }).join("")}</div>`;
+    extra = `<div class="targets">${TARGETS.map(t => { const ok = !t.need || has("ex_" + t.need); return `<button class="cat ${TGT === t.id ? "on" : ""}" data-act="tgt" data-v="${t.id}" ${ok ? "" : "disabled style=\"opacity:.45\""}>${ok ? "" : "🔒 "}${t.n} · ${wsay(t.w)}</button>`; }).join("")}</div>`;
     tiles = Object.keys(COLORS).map(c => { const key = "co_" + c, got = !PAID_COLORS[c] || S.owned[key]; return `<button class="tile ${L[TGT] === c ? "on" : ""} ${got ? "" : "lock"}" data-act="color" data-v="${c}"><span class="tsw" style="background:${COLORS[c]}"></span>${label(c)}${PAID_COLORS[c] ? priceTag(key) : ""}</button>`; }).join("");
   }
-  else if (CAT === "hair") tiles = HAIRS.map(h => { const key = "hs_" + h.id, got = !h.p || S.owned[key]; return `<button class="tile ${L.hair === h.id ? "on" : ""} ${got ? "" : "lock"}" data-act="hair" data-v="${h.id}"><span class="te">${got ? h.e : "🔒"}</span>${label("w062")}<small>${h.n}</small>${h.p ? priceTag(key) : ""}</button>`; }).join("");
-  else if (CAT === "jewels") tiles = ACCS.filter(a => a.id !== "lashes").map(a => { const key = "ac_" + a.id, got = S.owned[key]; return `<button class="tile ${L.acc[a.id] ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="${a.id}"><span class="te">${got ? a.e : "🔒"}</span>${label(a.w)}${priceTag(key)}</button>`; }).join("");
+  else if (CAT === "hair") tiles = HAIRS.map(h => { const key = "hs_" + h.id, got = !h.p || S.owned[key]; return `<button class="tile ${L.hair === h.id ? "on" : ""} ${got ? "" : "lock"}" data-act="hair" data-v="${h.id}"><span class="te">${got ? h.e : "🔒"}</span>${label("w062")}<small>${h.n}</small>${h.p ? priceTag(key) : ""}</button>`; }).join("") + `</div><p class="sub">Hair color · ${wsay("w062")} ${kuSpan(wku("w062"))}</p><div class="tiles">` + Object.keys(COLORS).filter(c => has("co_" + c)).map(c => `<button class="tile ${L.hairC === c ? "on" : ""}" data-act="haircolor" data-v="${c}"><span class="tsw" style="background:${COLORS[c]}"></span>${label(c)}</button>`).join("");
+  else if (CAT === "jewels") tiles = ACCS.filter(a => a.id !== "lashes").map(a => { const key = "ac_" + a.id, got = has(key); return `<button class="tile ${L.acc[a.id] ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="${a.id}"><span class="te">${got ? a.e : "🔒"}</span>${label(a.w)}${priceTag(key)}</button>`; }).join("");
   else if (CAT === "makeup") tiles = [
+      `<button class="tile" data-act="mkopen" style="grid-column:1/-1;background:var(--pink-3)"><span class="te">💄✨</span><span class="ts">Do her makeup!</span><small>Pick a tool, pick a color, tap her face</small></button>`,
       `<button class="tile ${L.blush ? "on" : ""}" data-act="blush"><span class="te">😳</span>${label("e005")}</button>`,
       `<button class="tile" data-act="gocolor" data-v="lipC"><span class="te">💄</span>${label("e030")}</button>`,
-      (() => { const key = "ac_lashes", got = S.owned[key]; return `<button class="tile ${L.acc.lashes ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="lashes"><span class="te">${got ? "😌" : "🔒"}</span>${label("e007")}${priceTag(key)}</button>`; })(),
-      ...EXTRA.filter(x => x.id !== "babyhat").map(x => { const key = "ex_" + x.id, got = S.owned[key]; return `<button class="tile ${got ? "" : "lock"}" data-act="extra" data-v="${x.id}"><span class="te">${got ? x.e : "🔒"}</span>${label(x.w)}${priceTag(key)}</button>`; }),
+      (() => { const key = "ac_lashes", got = has(key); return `<button class="tile ${L.acc.lashes ? "on" : ""} ${got ? "" : "lock"}" data-act="acc" data-v="lashes"><span class="te">${got ? "😌" : "🔒"}</span>${label("e007")}${priceTag(key)}</button>`; })(),
+      ...EXTRA.filter(x => x.id !== "babyhat").map(x => { const key = "ex_" + x.id, got = has(key); return `<button class="tile ${got ? "" : "lock"}" data-act="extra" data-v="${x.id}"><span class="te">${got ? x.e : "🔒"}</span>${label(x.w)}${priceTag(key)}</button>`; }),
       `<button class="tile" data-act="nomakeup"><span class="te">🫧</span>${label("e035")}<small>Wash off</small></button>`].join("");
   else tiles = SKINS.map((c, i) => `<button class="tile ${L.skin === i ? "on" : ""}" data-act="skin" data-v="${i}"><span class="tsw" style="background:${c}"></span>${label("e003")}</button>`).join("");
   show(`<h1 class="title">Doll Studio</h1>
@@ -888,7 +904,7 @@ function renderStudio() {
   <p class="sub" style="font-size:13px">Tap anything to hear its Kurdish name. Win ✨ in Lessons to buy more.</p>`);
 }
 function tryBuy(key, then) {
-  if (S.owned[key]) return then();
+  if (has(key)) return then();
   const it = SBY[key];
   if (S.sp < it.p) { sfx.bad(); speak(it.w); toast(`You need ✨${it.p}. Play Lessons to win more sparkles!`); return; }
   if (buyArmed !== key) { buyArmed = key; sfx.tap(); speak(it.w); toast(`Tap again to buy ${wsay(it.w)} for ✨${it.p}`); return; }
@@ -907,6 +923,7 @@ function studioAct(act, v) {
   else if (act === "blush") { L.blush = !L.blush; speak("e005"); }
   else if (act === "nomakeup") { L.blush = false; L.eyeC = ""; L.nailC = ""; L.lipC = "w074"; speak("e035"); sfx.splash(); }
   else if (act === "skin") { L.skin = +v; speak("e003"); }
+  else if (act === "haircolor") { L.hairC = v; speak(v); }
   save(); renderStudio();
 }
 
@@ -923,11 +940,16 @@ function renderNursery() {
   if (!NEED) NEED = pick(NEEDS);
   const n = NEED, d = dayState();
   show(`<h1 class="title">Baby ${S.babyName}'s Room</h1>
+  <p class="sub">You're the babysitter today! 💗</p>
+  <div class="quick" style="grid-template-columns:repeat(3,1fr);gap:8px">
+    <button class="qbtn b-white" data-act="babyact" data-v="bath"><span>🛁</span>Bath<small>${wsay("e045")}</small></button>
+    <button class="qbtn b-white" data-act="freewalk"><span>👣</span>Walk<small>${wsay("e069")}</small></button>
+    <button class="qbtn b-white" data-act="babyact" data-v="bed"><span>🌙</span>Bedtime<small>${wsay("e049")}</small></button></div>
   <div class="bubble">${n.done ? `<span class="say" style="font-size:24px">${wsay("w098")} ${kuSpan(wku("w098"))}</span> 💗` : `<span class="q" style="font-size:14px;color:var(--ink-2)">The baby is…</span><br><span class="say" style="font-size:30px;color:var(--pink)">${wsay(n.w)}</span> ${kuSpan(wku(n.w))} <button class="speak mini" data-act="speakw" data-w="${n.w}" aria-label="Hear it">🔊</button>`}</div>
   <div class="scene baby" id="babyscene">${babySVG({mood:n.done ? BABYMOOD : n.mood, hat:S.look.babyHat})}</div>
   <p class="sub">${n.done ? "All better! Here comes the next thing…" : "What does the baby need? Tap it!"}</p>
   <div class="tiles">${TOYS.map(id => `<button class="tile" data-act="care" data-w="${id}"><span class="te">${WBY[id].pic}</span>${label(id)}</button>`).join("")}
-    <button class="tile ${S.look.babyHat ? "on" : ""} ${S.owned.ex_babyhat ? "" : "lock"}" data-act="babyhat"><span class="te">${S.owned.ex_babyhat ? "🧢" : "🔒"}</span>${label("e019")}${priceTag("ex_babyhat")}</button></div>
+    <button class="tile ${S.look.babyHat ? "on" : ""} ${has("ex_babyhat") ? "" : "lock"}" data-act="babyhat"><span class="te">${has("ex_babyhat") ? "🧢" : "🔒"}</span>${label("e019")}${priceTag("ex_babyhat")}</button></div>
   <div class="panel"><p class="sub" style="margin-bottom:8px">Baby clothes color</p><div class="tiles">${Object.keys(COLORS).filter(c => !PAID_COLORS[c] || S.owned["co_" + c]).map(c => `<button class="tile ${S.look.babyC === c ? "on" : ""}" data-act="babyc" data-v="${c}"><span class="tsw" style="background:${COLORS[c]}"></span>${label(c)}</button>`).join("")}</div>
   <p class="sub" style="margin:10px 0 6px">Baby's name</p><div class="chips">${["Lana", "Hana", "Dilan", "Shilan", "Rozh", "Nazdar"].map(nm => `<button class="cat ${S.babyName === nm ? "on" : ""}" data-act="babyname" data-v="${nm}">${nm}</button>`).join("")}</div></div>
   <p class="sub" style="font-size:13px">Each happy baby gives +2 ✨ (${Math.min(d.care, 20)}/20 today)</p>`);
@@ -935,13 +957,15 @@ function renderNursery() {
 }
 function careAct(id) {
   speak(id);
+  if (["e045", "e035", "e043"].includes(id) && NEED && !NEED.done && NEED.fix.includes(id)) { setTimeout(() => startAct("bath"), 900); }
+  if (["e039", "e046"].includes(id) && NEED && !NEED.done && NEED.fix.includes(id)) { setTimeout(() => startAct("bed"), 900); }
   if (!NEED || NEED.done) return;
   if (NEED.fix.includes(id)) {
     NEED.done = true; sfx.good(); S.won[NEED.w] = 1; S.cares++; const d = dayState();
     BABYMOOD = pick(["laugh", "loved", "happy"]);
     if (d.care < 20) { d.care++; S.sp += 2; }
     save(); confetti(40); renderNursery();
-    setTimeout(() => { if (TAB !== "nursery" || G) return; const old = NEED; let nx; do nx = pick(NEEDS); while (nx === old); NEED = Object.assign({}, nx); renderNursery(); }, 3200);
+    setTimeout(() => { if (TAB !== "nursery" || G || ACT) return; const old = NEED; let nx; do nx = pick(NEEDS); while (nx === old); NEED = Object.assign({}, nx); renderNursery(); }, 3200);
   } else { sfx.tap(); toast(`${wsay(id)}? Hmm, the baby is ${wsay(NEED.w)}. Try something else!`); }
 }
 
@@ -1134,8 +1158,20 @@ document.addEventListener("click", e => {
     case "gift": if (S.giftDay !== today()) { S.giftDay = today(); S.sp += 25; markPlayed(); save(); sfx.coin(); confetti(60); toast("+25 ✨ Come back tomorrow for more!"); renderHome(); } break;
     case "openbox": openBox(); break;
     case "boxtap": boxTap(); break;
-    case "cat": case "tgt": case "gocolor": case "style": case "color": case "hair": case "acc": case "extra": case "blush": case "nomakeup": case "skin": studioAct(act, b.dataset.v); break;
+    case "haircolor": case "cat": case "tgt": case "gocolor": case "style": case "color": case "hair": case "acc": case "extra": case "blush": case "nomakeup": case "skin": studioAct(act, b.dataset.v); break;
     case "care": careAct(b.dataset.w); break;
+    case "mkopen": sfx.tap(); renderMakeup(); break;
+    case "mktool": MK.tool = b.dataset.v; MK.c = MK.c || "w066"; sfx.tap(); speak(MKT[MK.tool].w); renderMakeup(); break;
+    case "mkcolor": MK.c = b.dataset.v; speak(b.dataset.v); renderMakeup(); break;
+    case "mkpart": mkPart(+b.dataset.k, b); break;
+    case "mkwash": Object.assign(S.look, {blush:false, eyeC:"", nailC:"", lipC:"w074", brow:false}); S.look.acc.lashes = false; save(); sfx.splash(); speak("e035"); renderMakeup(); break;
+    case "mkdone": CAT = "makeup"; go("studio"); break;
+    case "babyact": startAct(b.dataset.v); break;
+    case "acttool": actTool(b.dataset.w, b); break;
+    case "actbaby": actBaby(); break;
+    case "actend": ACT = null; go("nursery"); break;
+    case "freewalk": startFreeWalk(); break;
+    case "walkans": answerWalk(+b.dataset.j, b); break;
     case "babyc": S.look.babyC = b.dataset.v; speak(b.dataset.v); save(); renderNursery(); break;
     case "babyhat": tryBuy("ex_babyhat", () => { S.look.babyHat = !S.look.babyHat; speak("e019"); save(); renderNursery(); }); break;
     case "babyname": S.babyName = b.dataset.v; sfx.tap(); save(); renderNursery(); break;
@@ -1166,12 +1202,146 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
   if (TAB === "parent") renderParent();
 })();
 try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {}
+
+
+
+/* ===== Makeup mode: pick a tool, pick a color, tap her face ===== */
+const MKT = {
+  lip:{w:"e030", e:"💄", part:7, to:"e004", color:true, apply:(L, c) => L.lipC = c},
+  blush:{w:"e005", e:"😳", part:6, to:"e005", color:true, apply:(L, c) => { L.blush = true; L.blushC = c; }},
+  shadow:{w:"e029", e:"🎨", part:3, to:"w054", color:true, apply:(L, c) => L.eyeC = c},
+  lashes:{w:"e007", e:"😌", part:3, to:"w054", apply:L => L.acc.lashes = true},
+  brow:{w:"e006", e:"✏️", part:2, to:"e006", apply:L => L.brow = true},
+  comb:{w:"e032", e:"💇‍♀️", part:1, to:"w062", apply:L => { const i = HAIRS.findIndex(h => h.id === L.hair); L.hair = HAIRS[(i + 1) % HAIRS.length].id; }},
+  earring:{w:"e023", e:"💎", part:4, to:"w055", need:"ac_earring", apply:L => L.acc.earring = !L.acc.earring},
+  flower:{w:"e026", e:"🌸", part:1, to:"w062", need:"ac_flower", apply:L => L.acc.flower = !L.acc.flower},
+  nails:{w:"e034", e:"💅", color:true, nohit:true, apply:(L, c) => L.nailC = c}
+};
+let MK = {tool:"lip", c:"w066"};
+function renderMakeup() {
+  TAB = "studio"; const t = MKT[MK.tool], L = S.look;
+  const hits = FACE_PARTS.map((p, k) => `<g class="hit" data-act="mkpart" data-k="${k}">${p.shape}</g>`).join("");
+  show(`<div class="ghead"><button class="x" data-act="mkdone" aria-label="Back">✕</button><span class="gtag">💄 Makeup Studio</span><button class="x" data-act="mkwash" aria-label="Wash off">🫧</button></div>
+  <div class="scene face">${dollSVG(L, {face:true, hits})}</div>
+  ${t.nohit ? `<div class="scene" style="min-height:0;padding:6px"><div style="width:110px">${dollSVG(L)}</div></div>` : ""}
+  <section class="prompt"><span style="font-size:30px">${t.e}</span><span class="say">${wsay(t.w)}</span>${kuSpan(wku(t.w))}<span class="q">${t.nohit ? "Pick a color for her nails" : `Tap her ${wsay(t.to)} ${t.color ? "· pick a color first" : ""}`}</span></section>
+  ${t.color ? `<div class="tiles" style="grid-template-columns:repeat(6,1fr);gap:6px">${Object.keys(COLORS).filter(c => has("co_" + c)).map(c => `<button class="tile ${MK.c === c ? "on" : ""}" style="min-height:0;padding:6px 2px" data-act="mkcolor" data-v="${c}" aria-label="${WBY[c].en}"><span class="tsw" style="width:30px;height:30px;background:${COLORS[c]}"></span><span class="ts" style="font-size:11px">${WBY[c].say}</span></button>`).join("")}</div>` : ""}
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">${Object.entries(MKT).map(([k, m]) => `<button class="tile ${MK.tool === k ? "on" : ""} ${m.need && !has(m.need) ? "lock" : ""}" data-act="mktool" data-v="${k}"><span class="te">${m.need && !has(m.need) ? "🔒" : m.e}</span>${label(m.w)}</button>`).join("")}</div>`, true);
+}
+function mkPart(k, el) {
+  const t = MKT[MK.tool];
+  if (t.need && !has(t.need)) { sfx.bad(); toast(`Win or buy the ${wsay(t.w)} first (Studio → Jewels)`); return; }
+  if (t.nohit) return;
+  if (k === t.part || (MK.tool === "lashes" && k === 3)) { t.apply(S.look, MK.c); save(); sfx.sparkle(); speak(t.to); S.won[t.to] = 1; renderMakeup(); }
+  else { sfx.bad(); el.classList.add("wrong"); setTimeout(() => el.classList.remove("wrong"), 500); toast(`The ${wsay(t.w)} goes on her ${wsay(t.to)}!`); speak(t.to); }
+}
+/* nails: choosing a color paints them straight away */
+const _mkcolorHook = document.addEventListener("click", e => { const b = e.target.closest('[data-act="mkcolor"]'); if (b && MK.tool === "nails") { MKT.nails.apply(S.look, b.dataset.v); save(); sfx.sparkle(); setTimeout(renderMakeup, 0); } });
+
+/* ===== Babysitter activities: bath and bedtime ===== */
+let ACT = null;
+const TUB = `<path d="M6,178 L214,178 L202,238 Q110,258 18,238 Z" fill="#fff" stroke="#4a1d4f" stroke-width="3"/><rect x="0" y="170" width="220" height="13" rx="6" fill="#e9f6ff" stroke="#4a1d4f" stroke-width="3"/>`;
+const FOAM = [20, 46, 72, 98, 124, 150, 176, 200].map((x, i) => `<circle cx="${x}" cy="${170 - i % 2 * 5}" r="${12 + i % 3 * 3}" fill="#fff" stroke="#9fd4ff" stroke-width="2"/>`).join("");
+const HEADFOAM = [80, 100, 120, 140].map((x, i) => `<circle cx="${x}" cy="${36 - i % 2 * 6}" r="13" fill="#fff" stroke="#9fd4ff" stroke-width="2"/>`).join("");
+const TOWEL = `<path d="M40,150 Q110,120 180,150 L192,238 Q110,256 28,238 Z" fill="#ffd0e6" stroke="#4a1d4f" stroke-width="2.5"/><path d="M40,200 L182,200" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>`;
+const CRADLE = `<path d="M-4,176 Q110,266 224,176 L224,196 Q110,284 -4,196 Z" fill="#d49a62" stroke="#4a1d4f" stroke-width="3"/><path d="M20,190 Q110,250 200,190" stroke="#f1c493" stroke-width="4" fill="none"/>`;
+const BLANKET = `<path d="M36,150 Q110,132 184,150 L196,226 Q110,246 24,226 Z" fill="${col("w073")}" stroke="#4a1d4f" stroke-width="2.5"/><text x="70" y="196" font-size="18">⭐</text><text x="130" y="210" font-size="16">🌙</text>`;
+const ACTS = {
+  bath:{title:"Bath Time", icon:"🛁", tools:["w024", "e035", "e036", "e043", "e041"], steps:[
+    {t:"w024", say:"Fill the bath with", msg:"Splash! Warm water 💧"}, {t:"e035", say:"Now wash her with", msg:"Bubbles everywhere! 🫧"},
+    {t:"e036", say:"Wash her hair with", msg:"Foamy hair! 😆"}, {t:"w024", say:"Rinse her off with", msg:"Squeaky clean! ✨"},
+    {t:"e043", say:"Dry her with the", msg:"Warm and cozy 💗"}, {t:"e041", say:"Put on a fresh", msg:"All done! The baby is clean."}]},
+  bed:{title:"Bedtime", icon:"🌙", tools:["e042", "e046", "w093", "p008"], steps:[
+    {t:"e042", say:"Cover her with the", msg:"Snug as a bug 🧸"}, {t:"e046", say:"Sing her a", msg:"La la la… 🎶"},
+    {t:"rock", say:"Rock the cradle. Tap the baby 3 times and say", w:"e063", msg:"Her eyes are closing… 😴"},
+    {t:"w093", say:"Turn off the", msg:"Shhh… 🌙"}, {t:"p008", say:"Now whisper", msg:"Sweet dreams, baby! 💤"}]}
+};
+function startAct(kind) { ACT = {kind, step:0, taps:0}; NEED = null; renderAct(); }
+function actBabyArt() {
+  const k = ACT.kind, st = ACT.step, hat = S.look.babyHat;
+  if (k === "bath") {
+    const done = st >= 6;
+    if (done) return babySVG({mood:"laugh", hat});
+    if (st >= 5) return babySVG({mood:"happy", extra:TOWEL});
+    let extra = TUB; if (st >= 2 && st <= 3) extra += FOAM; if (st === 3) extra += HEADFOAM;
+    return babySVG({mood:st === 0 ? "dirty" : st >= 4 ? "clean" : "laugh", c:"#ffffff", extra});
+  }
+  const mood = st === 0 ? "tired" : st <= 2 ? "tired" : "sleep";
+  return babySVG({mood:st >= 3 ? "sleep" : mood, extra:(st >= 1 ? BLANKET : "") + CRADLE, hat});
+}
+function renderAct() {
+  const A = ACTS[ACT.kind], s = A.steps[ACT.step], done = ACT.step >= A.steps.length, dark = ACT.kind === "bed" && ACT.step >= 4;
+  const wid = s ? (s.w || s.t) : "";
+  show(`<div class="ghead"><button class="x" data-act="actend" aria-label="Back">✕</button><span class="gtag">${A.icon} ${A.title}</span><span></span></div>
+  <div class="prog"><i style="width:${Math.round(ACT.step / A.steps.length * 100)}%"></i></div>
+  <button class="scene baby ${ACT.kind === "bath" ? "bath" : "night"} ${dark ? "dark" : ""}" data-act="actbaby" aria-label="Baby" style="width:100%">${actBabyArt()}</button>
+  ${done ? `<section class="prompt"><span class="say">${ACT.kind === "bath" ? wsay("e054") : wsay("e049")}</span>${kuSpan(ACT.kind === "bath" ? wku("e054") : wku("e049"))}<span class="q">${A.steps[A.steps.length - 1].msg} +3 ✨</span></section>
+    <div class="row"><button class="btn b-white" data-act="actend">Baby room</button><button class="btn b-pink" data-act="babyact" data-v="${ACT.kind === "bath" ? "bed" : "bath"}">${ACT.kind === "bath" ? "🌙 Bedtime" : "🛁 Bath"}</button></div>`
+  : `<section class="prompt"><span class="q">${s.say}…</span><span class="say">${wsay(wid)}</span>${kuSpan(wku(wid))}<button class="speak mini" data-act="speakw" data-w="${wid}" aria-label="Hear it">🔊</button></section><div class="feedback" id="fb">${s.t === "rock" ? "👆".repeat(3 - ACT.taps) : ""}</div>
+    <div class="tiles" style="grid-template-columns:repeat(${A.tools.length > 4 ? 3 : A.tools.length},1fr)">${A.tools.map(id => `<button class="tile" data-act="acttool" data-w="${id}"><span class="te">${WBY[id].pic}</span>${label(id)}</button>`).join("")}</div>`}`, true);
+  if (!done) setTimeout(() => speak(wid), 300);
+}
+function actTool(id, el) {
+  const A = ACTS[ACT.kind], s = A.steps[ACT.step]; speak(id);
+  if (!s) return;
+  if (s.t === id) { sfx[ACT.kind === "bath" ? "splash" : "good"](); S.won[id] = 1; if (id === "e046") lullaby(); stepDone(); }
+  else { sfx.tap(); el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 400); toast(s.t === "rock" ? "Tap the baby to rock the cradle!" : `Not yet! First the ${wsay(s.t)}`); }
+}
+function actBaby() {
+  const s = ACTS[ACT.kind].steps[ACT.step];
+  if (s && s.t === "rock") { ACT.taps++; tone(392 + ACT.taps * 60, .3, "sine", .05); const sc = $(".scene"); if (sc) { sc.animate([{transform:"rotate(-3deg)"}, {transform:"rotate(3deg)"}, {transform:"rotate(0)"}], {duration:600}); } if (ACT.taps >= 3) { speak("e063"); stepDone(); } else { const f = $("#fb"); if (f) f.textContent = "👆".repeat(3 - ACT.taps); } }
+  else { sfx.tap(); speak(ACT.kind === "bath" ? "e037" : "e049"); }
+}
+function stepDone() {
+  const A = ACTS[ACT.kind], msg = A.steps[ACT.step].msg; ACT.step++;
+  const f = $("#fb"); if (f) f.textContent = msg;
+  if (ACT.step >= A.steps.length) { const d = dayState(); if (d.care < 20) { d.care++; S.sp += 3; } S.cares++; markPlayed(); save(); sfx.win(); confetti(70); }
+  setTimeout(() => { if (ACT) renderAct(); }, 1100);
+}
+function lullaby() { [392, 330, 392, 330, 349, 294, 330, 262].forEach((f, i) => tone(f, .45, "sine", .05, .6 + i * .45)); }
+
+/* ===== Stroller walk in the park (lesson game and free play) ===== */
+const SKY = ["w044", "e065", "e066", "e067", "e068"], GROUND = ["w038", "w039", "w050", "e064", "w045"];
+function strollerSVG() {
+  const sk = SKINS[S.look.skin] || SKINS[0];
+  return `<svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stroller with the baby"><line x1="142" y1="62" x2="164" y2="20" stroke="#4a1d4f" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="44" cy="128" r="16" fill="#fff" stroke="#4a1d4f" stroke-width="5"/><circle cx="122" cy="128" r="16" fill="#fff" stroke="#4a1d4f" stroke-width="5"/>
+  <path d="M16,62 Q18,110 62,112 L122,112 Q146,106 146,62 Z" fill="${col("w074")}" stroke="#4a1d4f" stroke-width="3"/>
+  <circle cx="108" cy="54" r="20" fill="${sk}" stroke="#4a1d4f" stroke-width="2"/><circle cx="101" cy="52" r="2.6" fill="#3a2233"/><circle cx="115" cy="52" r="2.6" fill="#3a2233"/><path d="M102,60 Q108,66 114,60" stroke="#3a2233" stroke-width="2" fill="none"/><circle cx="97" cy="59" r="3.5" fill="${col("w074")}" opacity=".5"/><circle cx="119" cy="59" r="3.5" fill="${col("w074")}" opacity=".5"/>
+  <path d="M16,64 Q24,8 86,18 L86,64 Z" fill="${col("w073")}" stroke="#4a1d4f" stroke-width="3"/><path d="M30,40 Q52,26 80,30" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></svg>`;
+}
+function startWalk() { const pool = G.l.words.filter(w => SKY.includes(w.id) || GROUND.includes(w.id)); G.list = shuffle(pool).slice(0, 6); G.n = G.list.length; renderWalk(); }
+function startFreeWalk() { const r = ROOMS.find(x => x.id === "park"); G = {l:r.levels.find(l => l.mode === "walk"), mode:"walk", i:0, miss:0, free:true, look:S.look}; startWalk(); }
+function renderWalk() {
+  const w = G.list[G.i]; G.busy = false;
+  if (G.optsFor !== G.i) { const others = shuffle(SKY.concat(GROUND).filter(id => id !== w.id && WBY[id])).slice(0, 2); const ids = shuffle([w.id].concat(others));
+    const sky = ids.filter(id => SKY.includes(id)), gr = ids.filter(id => GROUND.includes(id));
+    const SS = [["16%", "6%"], ["46%", "3%"], ["76%", "9%"]], GS = [["44%", "52%"], ["64%", "62%"], ["84%", "48%"]];
+    G.items = sky.map((id, i) => ({id, l:SS[i][0], t:SS[i][1]})).concat(gr.map((id, i) => ({id, l:GS[i][0], t:GS[i][1]}))); G.optsFor = G.i; }
+  show(ghead() + `<div class="scene park"><div class="stroller">${strollerSVG()}</div>
+    ${G.items.map((it, j) => `<button class="pitem" style="left:${it.l};top:${it.t}" data-act="walkans" data-j="${j}" aria-label="Thing ${j + 1}">${WBY[it.id].pic}</button>`).join("")}</div>
+  <section class="prompt"><span class="q">Look! Where is the…</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section><div class="feedback" id="fb">${G.i === 0 ? `Let's go for ${wsay("e069")} ${kuSpan(wku("e069"))}!` : ""}</div>`, true);
+  setTimeout(() => speak(w), 350);
+}
+function answerWalk(j, el) {
+  if (G.busy) return; const w = G.list[G.i], it = G.items[j];
+  if (it.id === w.id) {
+    G.busy = true; el.classList.add("ok"); sfx.good(); S.won[w.id] = 1; speak(w); $("#fb").textContent = pick(["The baby laughs! 😆", "Wow! 👶💗", "So pretty! 🌸"]);
+    setTimeout(() => { G.i++; if (G.i >= G.n) { if (G.free) endFreeWalk(); else endGame(starsFor(G.miss)); } else renderWalk(); }, 1300);
+  } else { G.miss++; sfx.bad(); el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 400); $("#fb").innerHTML = `That's the <b>${wsay(it.id)}</b> ${kuSpan(wku(it.id))}`; setTimeout(() => speak(w), 800); }
+}
+function endFreeWalk() {
+  G = null; const d = dayState(); if (d.care < 20) { d.care++; S.sp += 3; } S.cares++; markPlayed(); save(); sfx.win(); confetti(70);
+  show(`<section class="result"><h1 class="title">What a lovely walk!</h1><div class="scene park" style="width:100%"><div class="stroller home">${strollerSVG()}</div></div>
+    <p class="gain">+3 ✨</p><div class="row" style="width:100%"><button class="btn b-white" data-act="actend">Baby room</button><button class="btn b-pink" data-act="babyact" data-v="bed">🌙 Bedtime</button></div></section>`);
+}
+
 go("home");
 
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "50086670de"; let busy = false;
+(function(){ const V = "a37cc0c7ad"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("eva.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("eva.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
