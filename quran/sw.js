@@ -1,4 +1,4 @@
-const APP = "quran-app-eec6a3eea4", DATA = "quran-data-4a817021";
+const APP = "quran-app-2f96d1a673", DATA = "quran-data-4a817021";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const STATIC = ["./quran-hafs18-4a817021.json", "./fonts/hafs18.woff2", "./fonts/naskh-400.woff2", "./fonts/naskh-700.woff2"];
 self.addEventListener("install", e => { e.waitUntil(Promise.all([
