@@ -326,6 +326,30 @@ h1,h2,h3{margin:0}
 .brawlbtn{min-height:62px;font-size:26px}
 .micbig{width:100%;min-height:70px;font-size:24px;margin-top:6px}
 .recording{animation:blink .6s infinite;background:linear-gradient(180deg,#ff8f99,#ff2a3d)!important}
+/* full-screen brawl */
+.bfull{position:fixed;inset:0;z-index:45;background:#4cc94a;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.bfull #arena{position:absolute;inset:0;width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
+.bfull .bhead{position:absolute;top:0;left:0;right:0;padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 14px max(10px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(26,15,61,.8),rgba(26,15,61,0));pointer-events:none}
+.bfull .bhead button{pointer-events:auto}
+.bqtop{position:absolute;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));width:max-content;max-width:min(94vw,560px);background:rgba(26,15,61,.85);border:2px solid var(--ink);border-radius:16px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;box-shadow:0 3px 0 var(--ink)}
+.bqtop:empty{display:none}
+.bqtop .bqpic{font-size:30px}
+.bqtop b{font-family:var(--f-display);font-weight:400;font-size:17px}
+.bqtop .jam{font-size:15px}
+.bside{position:absolute;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;width:clamp(84px,24vw,150px)}
+.bside.L{left:max(6px,env(safe-area-inset-left,0px))}
+.bside.R{right:max(6px,env(safe-area-inset-right,0px))}
+.bside .opt{min-height:64px;padding:6px 4px;gap:2px;box-shadow:0 4px 0 var(--ink)}
+.bside .opt .o-big{font-size:15px;line-height:1.1}
+.bside .opt .o-ku{font-size:15px}
+.bside .opt .o-pic{font-size:28px}
+.bside .opt .o-sm{font-size:12px;font-weight:900}
+.bpow{align-self:center;font-family:var(--f-display);font-size:13px;color:var(--gold);background:rgba(26,15,61,.85);border:2px solid var(--ink);border-radius:999px;padding:1px 8px}
+.bside .bsay{min-height:84px;font-size:16px;padding:6px}
+.bctrl{position:absolute;left:0;right:0;bottom:0;padding:10px max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;background:linear-gradient(rgba(26,15,61,0),rgba(26,15,61,.6))}
+@media (min-width:700px){.bctrl{padding-left:calc(50% - 300px);padding-right:calc(50% - 300px)}}
+.bctrl .btn{min-height:56px;font-size:18px;padding:0 8px}
+.bfull .bemo .emobar{position:absolute;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (max-width:430px){.name{display:none}.pill{font-size:15px;padding:2px 8px 2px 5px}.pill b{font-size:15px}.res{flex-wrap:nowrap;gap:4px}}
 @media (max-width:380px){.big-say{font-size:36px}.opt .o-big{font-size:19px}.hs-name{font-size:25px}.avatar{width:80px;height:80px;font-size:48px}.tab{font-size:11px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -1270,9 +1294,18 @@ function showEmote(id, anchorSel) {
 
 /* ===== 3v3 Team Brawl ===== */
 const WORLD = {w:400, h:340};
-const ROCKS = [{x:110, y:48, w:42, h:42}, {x:248, y:250, w:42, h:42}, {x:180, y:148, w:40, h:44}, {x:96, y:250, w:34, h:34}, {x:270, y:56, w:34, h:34}];
-const BUSHES = [{x:30, y:20, r:22}, {x:370, y:320, r:22}, {x:205, y:40, r:18}, {x:195, y:300, r:18}];
+let ROCKS = [], BUSHES = [];
+const ROCKS0 = [{x:110, y:48, w:42, h:42}, {x:248, y:250, w:42, h:42}, {x:180, y:148, w:40, h:44}, {x:96, y:250, w:34, h:34}, {x:270, y:56, w:34, h:34}];
+const BUSHES0 = [{x:30, y:20, r:22}, {x:370, y:320, r:22}, {x:205, y:40, r:18}, {x:195, y:300, r:18}];
 let BR = null;
+function layoutWorld() {
+  const vw = innerWidth || 390, vh = innerHeight || 700, asp = vh / vw;
+  const port = asp > 1.1; WORLD.w = 400; WORLD.h = port ? Math.round(Math.min(900, 400 * asp)) : Math.round(Math.max(240, Math.min(400, 400 * asp)));
+  const tf = (x, y) => port ? [y / 340 * WORLD.w, 110 + (1 - x / 400) * (WORLD.h - 220)] : [x, y * WORLD.h / 340];
+  ROCKS = ROCKS0.map(r => { const [ax, ay] = tf(r.x, r.y), [bx, by] = tf(r.x + r.w, r.y + r.h); return {x:Math.min(ax, bx), y:Math.min(ay, by), w:Math.abs(bx - ax), h:Math.abs(by - ay)}; });
+  BUSHES = BUSHES0.map(b => { const [x, y] = tf(b.x, b.y); return {x, y, r:b.r}; });
+  return {port, tf};
+}
 function brawlWords() { const ws = W.filter(w => S.seen[w.id] || S.won[w.id]); return ws.length >= 8 ? ws : ARENAS[0].words.concat(ARENAS[1].words); }
 function startBrawl() {
   stopTimer(); stopAudio(); closeSheet();
@@ -1280,24 +1313,29 @@ function startBrawl() {
   const allies = shuffle(HEROES.filter(x => x.id !== h.id)).slice(0, 2);
   const foes = shuffle([{n:"Mute Bot", e:"🤖"}, {n:"Glitch", e:"👾"}, {n:"Grumpus", e:"👹"}, {n:"Ghosty", e:"👻"}, {n:"Zom", e:"🧟"}, {n:"Rex", e:"🦖"}]).slice(0, 3);
   const mk = (team, x, y, look, me) => ({team, me, x, y, sx:x, sy:y, max:me ? 8 + (powerOf(h.id) - 1) : 6, hp:0, e:look.e, n:me ? look.say : (look.say || look.n), c:team === 0 ? (me ? colorOf(h) : look.c) : "#ff4f5e", acc:me ? skinOf(h).acc : "", cd:1.5 + Math.random(), tx:x, ty:y, dead:0, str:Math.random() < .5 ? 1 : -1, strT:0, bubble:null});
-  const units = [mk(0, 50, 170, h, true), mk(0, 50, 90, allies[0], false), mk(0, 50, 250, allies[1], false), mk(1, 350, 90, foes[0], false), mk(1, 350, 170, foes[1], false), mk(1, 350, 250, foes[2], false)];
+  const L = layoutWorld(), P = (x, y) => L.tf(x, y);
+  const mkp = (team, x, y, look, me) => { const [px, py] = P(x, y); return mk(team, px, py, look, me); };
+  const units = [mkp(0, 50, 170, h, true), mkp(0, 50, 90, allies[0], false), mkp(0, 50, 250, allies[1], false), mkp(1, 350, 90, foes[0], false), mkp(1, 350, 170, foes[1], false), mkp(1, 350, 250, foes[2], false)];
   units.forEach(u => u.hp = u.max);
-  BR = {h, units, bullets:[], fx:[], score:[0, 0], goal:6, time:120, ammo:3, sup:0, words:brawlWords(), q:null, qn:0, lock:0, over:false, last:performance.now(), raf:0, correct:0, wonIds:[]};
+  BR = {port:L.port, h, units, bullets:[], fx:[], score:[0, 0], goal:6, time:120, ammo:3, sup:0, words:brawlWords(), q:null, qn:0, lock:0, over:false, last:performance.now(), raf:0, correct:0, wonIds:[]};
   const boostT = S.boosts.time > 0; if (boostT) { S.boosts.time--; BR.time += 15; }
   if (S.boosts.heart > 0) { S.boosts.heart--; units[0].max += 2; units[0].hp = units[0].max; }
   save();
-  show(`<div class="bhead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="score"><span class="blue">${BR.score[0]}</span> : <span class="red">${BR.score[1]}</span></span><span class="timer" id="timer">${fmtTime(BR.time)}</span><button class="x" data-act="emotes" aria-label="Emotes">💬</button></div>
-  <p class="hint" style="text-align:center">First team to ${BR.goal} knockouts wins. Tap the arena to move. Answer Kurdish questions to load ammo!</p>
-  <div class="arenawrap" id="arenawrap"><canvas id="arena" aria-label="3v3 arena"></canvas>${emoteBar()}</div>
-  <div class="ctrl"><span class="ammo" id="ammo"></span><button class="btn b-red" data-act="fire">🎯 ATTACK</button><button class="btn b-gold" id="supbtn" data-act="brsuper" disabled>⚡ SUPER</button></div>
-  <div class="panel bq" id="bq"></div>`, true);
+  show(`<div class="bfull" id="arenawrap"><canvas id="arena" aria-label="3v3 arena"></canvas>
+  <div class="bhead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="score"><span class="blue">${BR.score[0]}</span> : <span class="red">${BR.score[1]}</span></span><span class="timer" id="timer">${fmtTime(BR.time)}</span><button class="x" data-act="emotes" aria-label="Emotes">💬</button></div>
+  <div class="bqtop" id="bqtop"></div>
+  <div class="bside L" id="bqL"></div><div class="bside R" id="bqR"></div>
+  <div class="bemo">${emoteBar()}</div>
+  <div class="bctrl"><span class="ammo" id="ammo"></span><button class="btn b-red" data-act="fire">🎯 ATTACK</button><button class="btn b-gold" id="supbtn" data-act="brsuper" disabled>⚡ SUPER</button></div></div>`, true);
+  toast(`Tap to move · Answer for ⚡ power!`);
   const cvA = $("#arena"); sizeArena(cvA);
   cvA.addEventListener("pointerdown", arenaPoint); cvA.addEventListener("pointermove", e => { if (e.buttons) arenaPoint(e); });
   nextBQ(); updCtrl();
   setTimeout(() => { const ally = BR && BR.units[1]; if (ally) { ally.bubble = {w:WBY.w001, t:2.2}; } }, 600);
   BR.raf = requestAnimationFrame(brLoop);
 }
-function sizeArena(c) { const wrap = $("#arenawrap"); const w = Math.min(wrap.clientWidth, 540); const dpr = devicePixelRatio || 1; c.style.width = w + "px"; c.style.height = (w * WORLD.h / WORLD.w) + "px"; c.width = w * dpr; c.height = w * WORLD.h / WORLD.w * dpr; BR.scale = c.width / WORLD.w; }
+function sizeArena(c) { if (!BR || !c) return; const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); BR.sx = c.width / WORLD.w; BR.sy = c.height / WORLD.h; BR.scale = BR.sx; }
+addEventListener("resize", () => { if (BR && !BR.over) sizeArena($("#arena")); });
 function arenaPoint(e) { if (!BR) return; const r = e.currentTarget.getBoundingClientRect(); const me = BR.units[0]; me.tx = (e.clientX - r.left) / r.width * WORLD.w; me.ty = (e.clientY - r.top) / r.height * WORLD.h; }
 function collide(u) {
   u.x = Math.max(14, Math.min(WORLD.w - 14, u.x)); u.y = Math.max(14, Math.min(WORLD.h - 14, u.y));
@@ -1365,10 +1403,11 @@ function damage(u, dmg, byTeam) {
   }
 }
 function brDraw() {
-  const c = $("#arena"); if (!c) return; const g = c.getContext("2d"), s = BR.scale;
-  g.setTransform(s, 0, 0, s, 0, 0);
-  for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "#4cc94a" : "#58d655"; g.fillRect(0, i * 34, WORLD.w, 34); }
-  g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, 0, 70, WORLD.h); g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(WORLD.w - 70, 0, 70, WORLD.h);
+  const c = $("#arena"); if (!c) return; const g = c.getContext("2d");
+  g.setTransform(BR.sx, 0, 0, BR.sy, 0, 0);
+  for (let i = 0; i * 34 < WORLD.h; i++) { g.fillStyle = i % 2 ? "#4cc94a" : "#58d655"; g.fillRect(0, i * 34, WORLD.w, 34); }
+  if (BR.port) { g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(0, 0, WORLD.w, 80); g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, WORLD.h - 80, WORLD.w, 80); }
+  else { g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, 0, 70, WORLD.h); g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(WORLD.w - 70, 0, 70, WORLD.h); }
   BUSHES.forEach(b => { g.fillStyle = "#2e9e3a"; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; g.stroke(); });
   ROCKS.forEach(r => { g.fillStyle = "#c98b4b"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3; roundRect(g, r.x, r.y, r.w, r.h, 6); g.fill(); g.stroke(); g.strokeStyle = "rgba(26,15,61,.35)"; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x + 4, r.y + 4); g.lineTo(r.x + r.w - 4, r.y + r.h - 4); g.moveTo(r.x + r.w - 4, r.y + 4); g.lineTo(r.x + 4, r.y + r.h - 4); g.stroke(); });
   const me = BR.units[0];
@@ -1417,34 +1456,39 @@ function nextBQ() {
   const w = pick(BR.words), type = BR.qn % 4 === 0 ? "speak" : pick(["see", "hear", "see"]);
   const others = shuffle(BR.words.filter(x => x.id !== w.id && x.en !== w.en && x.pic !== w.pic)).slice(0, 3);
   BR.q = {w, type, opts:shuffle([w, ...others])};
-  const el = $("#bq"); if (!el) return;
+  const top = $("#bqtop"), L = $("#bqL"), R = $("#bqR"); if (!top) return;
+  const optBtn = (o, j, see) => `<button class="opt" data-act="bqans" data-j="${j}" data-id="${o.id}">${see ? `<span class="o-big">${o.say}</span>${kuSpan(o.ku, "o-ku")}` : `<span class="o-pic">${o.pic}</span><span class="o-sm">${o.en}</span>`}</button>`;
+  const head = `<div class="bpow">⚡ POWER</div>`;
   if (type === "speak") {
-    el.innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><b>Say “${w.en}” out loud!</b></div><button class="btn b-green" style="width:100%" data-act="bqsay">🗣️ I SAID IT! (+Super)</button>`;
-  } else if (type === "see") {
-    el.innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><b>How do you say “${w.en}”?</b></div><div class="bqo">${BR.q.opts.map((o, j) => `<button class="opt" data-act="bqans" data-j="${j}" data-id="${o.id}"><span class="o-big" style="font-size:17px">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join("")}</div>`;
+    top.innerHTML = `<span class="bqpic">${w.pic}</span><b>Say “${w.en}” out loud!</b>`;
+    L.innerHTML = ""; R.innerHTML = head + `<button class="btn b-green bsay" data-act="bqsay">🗣️ I SAID IT!</button>`;
   } else {
-    el.innerHTML = `<div class="bqp"><button class="speak mini" data-act="bqspeak" aria-label="Hear it">🔊</button><b>Which one did you hear?</b></div><div class="bqo">${BR.q.opts.map((o, j) => `<button class="opt" data-act="bqans" data-j="${j}" data-id="${o.id}"><span class="o-pic" style="font-size:30px">${o.pic}</span><span class="o-sm">${o.en}</span></button>`).join("")}</div>`;
-    setTimeout(() => BR && BR.q && BR.q.w === w && speak(w), 200);
+    const see = type === "see";
+    top.innerHTML = see ? `<span class="bqpic">${w.pic}</span><b>How do you say “${w.en}”?</b>` : `<button class="speak mini" data-act="bqspeak" aria-label="Hear it">🔊</button><b>Which one did you hear?</b>`;
+    L.innerHTML = head + BR.q.opts.slice(0, 2).map((o, j) => optBtn(o, j, see)).join("");
+    R.innerHTML = head + BR.q.opts.slice(2).map((o, j) => optBtn(o, j + 2, see)).join("");
+    if (!see) setTimeout(() => BR && BR.q && BR.q.w === w && speak(w), 200);
   }
 }
 function bqAnswer(j) {
   if (!BR || BR.lock > 0 || BR.over) return;
-  const Q = BR.q, o = Q.opts[j], btns = document.querySelectorAll("#bq .opt");
+  const Q = BR.q, o = Q.opts[j], btns = document.querySelectorAll(".bside .opt");
   if (o.id === Q.w.id) {
     btns[j].classList.add("right"); sfx.good(); BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 1); BR.correct++; bump("correct");
     if (!BR.wonIds.includes(Q.w.id)) BR.wonIds.push(Q.w.id);
-    speak(Q.w); updCtrl(); BR.lock = .5; setTimeout(nextBQ, 600);
+    speak(Q.w); updCtrl(); BR.lock = .5; const me = BR.units[0]; BR.fx.push({x:me.x, y:me.y - 26, t:.9, txt:"⚡ POWER!", c:"#fff27a"}); setTimeout(nextBQ, 600);
   } else {
     btns[j].classList.add("wrong"); const ri = Q.opts.findIndex(x => x.id === Q.w.id); btns[ri].classList.add("right"); sfx.bad();
     BR.lock = 2; speak(Q.w);
-    const el = $("#bq"); el.insertAdjacentHTML("afterbegin", `<div class="jam">Jammed! It was “${Q.w.say}” (${Q.w.ku})</div>`);
+    const el = $("#bqtop"); if (el) el.innerHTML = `<div class="jam">Jammed! It was “${Q.w.say}” ${kuSpan(Q.w.ku, "o-ku")}</div>`;
     setTimeout(nextBQ, 2100);
   }
 }
 function bqSay() {
   if (!BR || BR.lock > 0) return; const w = BR.q.w; BR.lock = 1.2;
   speak(w); S.said[w.id] = 1; bump("said");
-  $("#bq").innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><span><b class="o-big" style="font-size:24px;color:var(--gold)">${w.say}</b> ${kuSpan(w.ku, "o-ku")}</span></div><p class="hint" style="text-align:center">That's how it sounds! +1 ammo, +2 Super</p>`;
+  const top = $("#bqtop"); if (top) top.innerHTML = `<span class="bqpic">${w.pic}</span><span><b class="o-big" style="color:var(--gold)">${w.say}</b> ${kuSpan(w.ku, "o-ku")}</span>`;
+  ["#bqL", "#bqR"].forEach(id => { const e = $(id); if (e) e.innerHTML = ""; });
   BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 2); updCtrl(); sfx.good();
   setTimeout(nextBQ, 1800);
 }
@@ -1653,7 +1697,7 @@ go("lobby");
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "f802cc6e65"; let busy = false;
+(function(){ const V = "a083f6e7fa"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("adoomi.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("adoomi.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
