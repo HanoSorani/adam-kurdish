@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shayr Brawl">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Shayr Hero Brawl</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&family=Vazirmatn:wght@600;800&display=swap">
+<meta name="theme-color" content="#1a0f3d">
+<style>
+/* Layout: mobile game shell (max 560px) — sticky top resource bar, scrolling screen, fixed bottom tab bar. Bright cartoon arena look by choice (single theme). */
+:root{
+  --sky-1:#47b8ff; --sky-2:#1b5fe0; --ink:#1a0f3d; --panel:#3a2a8c; --panel-2:#4b38b0; --panel-3:#2b1f6e;
+  --gold:#ffd23f; --gold-2:#ffad0a; --green:#5ee05a; --green-2:#2fa52c; --red:#ff4f5e; --pink:#ff6fd0; --cyan:#3ee8ff;
+  --white:#ffffff; --dim:#d9d2ff;
+  --f-display:"Lilita One","Arial Black",Impact,sans-serif;
+  --f-body:"Nunito","Trebuchet MS",system-ui,sans-serif;
+  --f-ku:"Vazirmatn","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --line:3px solid var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--sky-2);color:var(--white);font-family:var(--f-body);font-weight:800;font-size:16px;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px),linear-gradient(180deg,var(--sky-1),var(--sky-2) 70%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:15}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[lang="ckb"]{font-family:var(--f-ku);direction:rtl;unicode-bidi:isolate}
+.t{font-family:var(--f-display);font-weight:400;letter-spacing:.01em;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+
+/* Shell */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);padding-block:8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.topbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.gear{width:40px;height:40px;border-radius:12px;background:var(--panel);border:2px solid #5a48c8;font-size:20px;position:relative;overflow:hidden;flex:none}
+.gear i{position:absolute;left:0;bottom:0;height:0;width:100%;background:rgba(62,232,255,.55)}
+.gear.on i{height:100%;transition:height 1.4s linear}
+.gear span{position:relative}
+.res{display:flex;gap:6px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:5px;background:#0e0726;border:2px solid #5a48c8;border-radius:99px;padding:3px 10px 3px 6px;font-family:var(--f-display);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{font-size:18px}
+.name{font-family:var(--f-display);font-size:18px;white-space:nowrap}
+#screen{max-width:560px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:14px calc(110px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;border-radius:14px;font-family:var(--f-display);font-size:11px;color:var(--dim);position:relative}
+.tab span{font-size:24px;line-height:1}
+.tab.on{background:var(--panel-2);color:var(--white);box-shadow:inset 0 -3px 0 var(--gold)}
+.badge{position:absolute;top:2px;right:18%;min-width:18px;height:18px;border-radius:9px;background:var(--red);border:2px solid var(--ink);font-size:11px;line-height:14px;color:#fff;font-family:var(--f-body);font-weight:900}
+.hide-tabs .tabs{display:none}
+.hide-tabs #screen{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+
+/* Building blocks */
+.panel{background:var(--panel);border:var(--line);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 18px;border-radius:16px;border:var(--line);font-family:var(--f-display);font-size:20px;color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{filter:grayscale(1) brightness(.8);pointer-events:none}
+.b-gold{background:linear-gradient(180deg,#ffe776,var(--gold) 50%,var(--gold-2))}
+.b-green{background:linear-gradient(180deg,#8cf588,var(--green) 50%,var(--green-2))}
+.b-blue{background:linear-gradient(180deg,#7fd8ff,#38a7ff 50%,#1f6fe0)}
+.b-purple{background:linear-gradient(180deg,#8c78ff,#6a52f0 50%,#4b34c8)}
+.b-red{background:linear-gradient(180deg,#ff8f99,var(--red) 50%,#d42a3a)}
+.sm{min-height:40px;font-size:15px;padding:0 12px;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.row{display:flex;gap:10px}
+.row>.btn{flex:1}
+h1,h2,h3{margin:0}
+.title{font-family:var(--f-display);font-size:28px;text-align:center}
+.sub{color:var(--dim);font-weight:800;margin:0;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--gold);color:var(--ink);font-weight:900;border:var(--line);border-radius:14px;padding:10px 16px;box-shadow:0 5px 0 var(--ink);max-width:calc(100% - 32px);text-align:center;animation:drop .25s}
+@keyframes drop{from{transform:translate(-50%,20px);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+
+/* Lobby */
+.hero-show{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;overflow:hidden;background:linear-gradient(160deg,var(--panel-2),var(--panel-3))}
+.hero-show::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--hc,#ffd23f) 0,transparent 65%);opacity:.35}
+.avatar{width:96px;height:96px;border-radius:28px;border:var(--line);background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--hc,#ffd23f);display:grid;place-items:center;font-size:58px;box-shadow:0 5px 0 var(--ink);flex:none}
+.avatar.sm{width:56px;height:56px;border-radius:16px;font-size:32px;box-shadow:0 3px 0 var(--ink)}
+.hs-info{min-width:0;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}
+.hs-name{font-size:30px;line-height:1}
+.hs-ku{font-size:22px;font-weight:800;text-align:left}
+.hs-meta{color:var(--dim);font-size:14px}
+.power{display:inline-flex;gap:2px;font-size:14px}
+.power .off{opacity:.25}
+.nextup{display:flex;flex-direction:column;gap:10px;text-align:center}
+.nextup .lbl{font-size:13px;letter-spacing:.12em;color:var(--cyan)}
+.nextup .lv{font-size:24px}
+.play{min-height:74px;font-size:34px;border-radius:22px}
+.mini{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mini .ic{font-size:34px}
+.mini .tx{min-width:0}
+.mini .tx b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px}
+.mini .tx small{color:var(--dim)}
+.prog{height:12px;border-radius:99px;background:#0e0726;border:2px solid var(--ink);overflow:hidden;margin-top:4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#b6ff8a)}
+
+/* Map */
+.arena-card{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border-radius:20px;border:var(--line);box-shadow:0 5px 0 var(--ink);padding:10px 12px;background:linear-gradient(135deg,var(--a1),var(--a2));position:relative;overflow:hidden}
+.arena-card .ai{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.25);border:2px solid var(--ink);display:grid;place-items:center;font-size:38px}
+.arena-card .an{font-size:21px;line-height:1.05}
+.arena-card .ak{font-size:13px;color:#fff;opacity:.9;font-weight:800}
+.arena-card .as{font-family:var(--f-display);font-size:16px;white-space:nowrap}
+.arena-card.locked{filter:grayscale(.85) brightness(.7)}
+.arena-card .lockmsg{font-size:12px;color:#fff}
+.path{display:flex;flex-direction:column;gap:10px}
+.lvl{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--panel);border:var(--line);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:8px 12px 8px 8px}
+.lvl:nth-child(odd){margin-right:22px} .lvl:nth-child(even){margin-left:22px}
+.lvl .li{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--panel-3);border:2px solid var(--ink)}
+.lvl .ln{font-family:var(--f-display);font-size:18px;line-height:1.1}
+.lvl .lw{font-size:12px;color:var(--dim)}
+.lvl .ls{font-size:15px;white-space:nowrap;letter-spacing:-2px}
+.lvl .ls .off{opacity:.25;filter:grayscale(1)}
+.lvl.cur{background:var(--panel-2);border-color:var(--gold);box-shadow:0 4px 0 var(--ink),0 0 0 4px rgba(255,210,63,.35);animation:glow 1.6s ease-in-out infinite}
+.lvl.locked{opacity:.5}
+.lvl.boss .li{background:#5a1030}
+@keyframes glow{50%{box-shadow:0 4px 0 var(--ink),0 0 0 8px rgba(255,210,63,.12)}}
+.back{align-self:flex-start}
+
+/* Heroes */
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:20px;border:var(--line);box-shadow:0 5px 0 var(--ink);background:linear-gradient(180deg,var(--panel-2),var(--panel-3));text-align:center;min-width:0;position:relative}
+.hcard.sel{border-color:var(--gold);box-shadow:0 5px 0 var(--ink),0 0 0 4px var(--gold)}
+.hcard.locked .avatar{filter:grayscale(1) brightness(.4)}
+.hcard .hn{font-size:22px;line-height:1}
+.hcard .hk{font-size:18px}
+.hcard .he{font-size:12px;color:var(--dim)}
+.rar{font-size:11px;letter-spacing:.1em;padding:1px 8px;border-radius:99px;border:2px solid var(--ink);color:var(--ink);font-weight:900}
+.r-Starter,.r-Common{background:#b8f2ff}.r-Rare{background:#6fe36b}.r-Epic{background:#d38cff}.r-Mythic{background:#ff7a7a}.r-Legendary{background:var(--gold)}
+.hdetail{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.hdetail .avatar{width:120px;height:120px;font-size:76px;border-radius:34px}
+.statrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.stat{background:#0e0726;border:2px solid #5a48c8;border-radius:12px;padding:6px 10px;font-size:14px}
+.stat b{color:var(--gold)}
+
+/* Road */
+.road{display:flex;flex-direction:column;gap:8px;position:relative}
+.ms{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;background:var(--panel);border:var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 var(--ink)}
+.ms .mt{font-family:var(--f-display);font-size:18px;text-align:center;color:var(--gold)}
+.ms .mi{display:flex;align-items:center;gap:8px;min-width:0}
+.ms .mi span:first-child{font-size:30px}
+.ms.done{opacity:.55}
+.ms.ready{border-color:var(--gold);background:var(--panel-2)}
+.ms.future .mi{filter:saturate(.6)}
+.roadbar{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:5}
+
+/* Quests */
+.quest{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.quest .qt{font-size:17px}
+.quest small{color:var(--dim)}
+
+/* Battle */
+.bhead{display:flex;align-items:center;gap:10px}
+.x{width:44px;height:44px;border-radius:12px;background:var(--panel);border:var(--line);font-size:20px;box-shadow:0 3px 0 var(--ink);flex:none}
+.timer{flex:1;text-align:center;font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red);animation:tick 1s infinite}
+@keyframes tick{50%{transform:scale(1.12)}}
+.modetag{font-family:var(--f-display);font-size:14px;color:var(--cyan);white-space:nowrap}
+.stage{position:relative;border:var(--line);border-radius:22px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:linear-gradient(180deg,var(--a1,#62c9ff) 0%,var(--a2,#2f8be6) 62%,#4bbd4a 62%,#2f9a33 100%);padding:10px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:178px}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.fighter .hpb{width:100%;height:14px;border-radius:99px;background:#0e0726;border:2px solid var(--ink);overflow:hidden}
+.fighter .hpb i{display:block;height:100%;transition:width .35s}
+.me .hpb i{background:linear-gradient(90deg,var(--green),#b6ff8a)}
+.foe .hpb i{background:linear-gradient(90deg,var(--red),#ffa0a8)}
+.fighter .fn{font-family:var(--f-display);font-size:14px;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.body{font-size:64px;line-height:1;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35));margin-top:6px}
+.me .body{transform:scaleX(-1)}
+.body.shake{animation:shake .45s}
+.foe .body.shake{animation:shake .45s}
+@keyframes shake{20%{translate:-8px 0;filter:brightness(2.2)}60%{translate:8px 0}}
+.hearts{font-size:16px;letter-spacing:-1px}
+.hearts .off{opacity:.2;filter:grayscale(1)}
+.supbar{width:100%;height:10px;border-radius:99px;background:#0e0726;border:2px solid var(--ink);overflow:hidden}
+.supbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fff27a);transition:width .3s}
+.supbar.full i{animation:blink .6s infinite}
+@keyframes blink{50%{filter:brightness(1.6)}}
+.proj{position:absolute;top:58px;font-size:40px;z-index:3;pointer-events:none}
+.proj.r{left:18%;animation:shootR .45s ease-in forwards}
+.proj.l{right:18%;animation:shootL .45s ease-in forwards}
+@keyframes shootR{to{left:72%;transform:rotate(360deg) scale(1.3)}}
+@keyframes shootL{to{right:72%;transform:rotate(-360deg) scale(1.3)}}
+.dmg{position:absolute;top:30px;font-family:var(--f-display);font-size:30px;color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;animation:rise .8s forwards;z-index:4;pointer-events:none}
+@keyframes rise{to{transform:translateY(-36px);opacity:0}}
+.superbtn{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4}
+.prompt{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.prompt h2{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.2;text-wrap:balance}
+.hint{margin:0;color:var(--dim);font-size:14px}
+.picbig{font-size:76px;line-height:1.05}
+.big-say{font-family:var(--f-body);font-weight:900;font-size:44px;line-height:1.05;color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);overflow-wrap:anywhere;text-wrap:balance}
+.ku{font-family:var(--f-ku);font-size:30px;font-weight:800;line-height:1.35;color:#fff}
+.en{font-family:var(--f-display);font-size:20px;color:var(--cyan)}
+.speak{width:92px;height:92px;border-radius:50%;border:var(--line);background:radial-gradient(circle at 35% 30%,#fff3a8,var(--gold) 55%,var(--gold-2));box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;line-height:1;color:var(--ink)}
+.speak span{font-family:var(--f-display);font-size:12px;margin-top:3px}
+.speak:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.speak.playing{animation:ring .8s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 6px 0 var(--ink),0 0 0 0 rgba(255,210,63,.7)}100%{box-shadow:0 6px 0 var(--ink),0 0 0 22px rgba(255,210,63,0)}}
+.vtag{font-size:12px;color:var(--dim)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{min-height:96px;border-radius:18px;background:linear-gradient(180deg,#fff,#e6e0ff);color:var(--ink);border:var(--line);box-shadow:0 5px 0 var(--ink);padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.opt .o-big{font-weight:900;font-size:22px;line-height:1.1;color:var(--ink);overflow-wrap:anywhere}
+.opt .o-ku{font-family:var(--f-ku);font-size:19px;font-weight:800;color:#5a2bb0;direction:rtl}
+.opt .o-pic{font-size:44px;line-height:1}
+.opt .o-en{font-family:var(--f-display);font-size:18px;line-height:1.15}
+.opt .o-sm{font-size:13px;color:#4a3d80}
+.opt.right{background:linear-gradient(180deg,#d8ffd2,#8cf588)}
+.opt.wrong{background:linear-gradient(180deg,#ffd6da,#ff8f99);animation:shake .4s}
+.opt.gone{visibility:hidden}
+.feedback{min-height:26px;text-align:center;font-family:var(--f-display);font-size:18px;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.feedback.good{color:var(--green)} .feedback.bad{color:#ffb3ba}
+.saybox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.saybox>.btn{width:100%}
+
+/* Card (training) */
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel-3));border:var(--line);border-radius:26px;box-shadow:0 6px 0 var(--ink);padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.4}}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:#0e0726;border:2px solid var(--ink)}
+.dots i.on{background:var(--gold)}
+.saidbtn.done{filter:none;background:linear-gradient(180deg,#d8ffd2,#8cf588);color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+
+/* Memory */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcard{aspect-ratio:1/1.05;max-width:100%;border-radius:16px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:repeating-linear-gradient(45deg,#6a52f0 0 10px,#5a42e0 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;color:var(--ink);font-size:30px;min-width:0;overflow:hidden}
+.mcard.up,.mcard.done{background:linear-gradient(180deg,#fff,#e6e0ff)}
+.mcard.done{background:linear-gradient(180deg,#d8ffd2,#8cf588)}
+.mcard .q{font-family:var(--f-display);color:#fff;font-size:34px;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.mcard .mb{font-weight:900;font-size:16px;line-height:1.05;overflow-wrap:anywhere;text-align:center}
+.mcard .mk{font-family:var(--f-ku);font-size:15px;font-weight:800;color:#5a2bb0}
+.mcard .me2{font-size:12px;font-weight:900;text-align:center;line-height:1.1}
+
+/* Result + box */
+.result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:8px}
+.banner{font-family:var(--f-display);font-size:46px;line-height:1;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+.banner.win{color:var(--gold)} .banner.lose{color:#ff9aa3}
+.bigstars{display:flex;gap:8px;font-size:56px}
+.bigstars span{animation:starIn .45s both}
+.bigstars span:nth-child(2){animation-delay:.2s}.bigstars span:nth-child(3){animation-delay:.4s}
+.bigstars .off{opacity:.2;filter:grayscale(1)}
+@keyframes starIn{from{transform:scale(0) rotate(-120deg)}70%{transform:scale(1.3)}}
+.loot{width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.loot div{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.loot div b{font-family:var(--f-display);font-weight:400;font-size:19px}
+.box{font-size:110px;line-height:1;cursor:pointer;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:float 2s ease-in-out infinite}
+.box.hit{animation:boxhit .3s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes boxhit{30%{transform:scale(1.15) rotate(-8deg)}70%{transform:scale(.95) rotate(6deg)}}
+.reward{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel-2);border:var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--ink);animation:pop .35s both}
+.reward .ri{font-size:40px}
+.reward .rt{font-family:var(--f-display);font-size:20px;text-align:left}
+
+/* Sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(10,4,30,.7);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;background:var(--panel);border:var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;animation:up .22s ease-out;max-height:86vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet .si{font-size:54px;line-height:1;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#0e0726;border:2px solid #5a48c8;border-radius:10px;padding:3px 9px;font-size:14px}
+.chip [lang="ckb"]{font-size:15px}
+
+/* Parent */
+.parent{display:flex;flex-direction:column;gap:12px}
+.parent p,.parent li{color:var(--dim);font-weight:700;line-height:1.45;margin:0}
+.parent ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.parent details{background:var(--panel-3);border:2px solid var(--ink);border-radius:14px;padding:8px 10px}
+.parent summary{font-family:var(--f-display);font-size:17px;cursor:pointer}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #4b38b0}
+.wrow .wk{font-family:var(--f-ku);font-size:20px;font-weight:800;direction:rtl;text-align:left}
+.wrow .ws{font-size:13px;color:var(--dim)}
+.wrow .wa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:10px;letter-spacing:.06em;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:middle;font-weight:900}
+.tag.ok{background:#2fa52c;color:#fff}.tag.no{background:#0e0726;color:var(--dim)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* Shop */
+.shoph{font-size:22px;margin-top:6px}
+.shoprow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.shoprow .ic{font-size:36px}.shoprow .tx{min-width:0;display:flex;flex-direction:column}.shoprow .tx b{font-family:var(--f-display);font-weight:400;font-size:18px}.shoprow small{color:var(--dim)}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sitem{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px 8px;border-radius:18px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:linear-gradient(180deg,var(--panel-2),var(--panel-3));min-width:0}
+.sitem b{font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1.1;overflow-wrap:anywhere}
+.sitem small{color:var(--dim);font-size:12px}
+.sitem .se{font-size:40px;line-height:1.1}
+.sitem .sk{font-size:16px}
+.sitem.on{border-color:var(--gold);box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold)}
+.avatar{position:relative}
+.acc{position:absolute;top:-14px;right:-10px;font-size:.55em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+.body{position:relative}.body .acc{font-size:.45em;top:-8px;right:-6px}
+/* Emotes */
+.emobar{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--ink);border-radius:14px}
+.emo{flex:none;display:flex;flex-direction:column;align-items:center;font-size:26px;background:var(--panel);border:2px solid #5a48c8;border-radius:12px;padding:4px 8px}
+.emo small{font-size:11px;font-weight:900;white-space:nowrap}
+.bubble{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:#fff;color:var(--ink);border:var(--line);border-radius:14px;padding:4px 10px;font-size:15px;white-space:nowrap;z-index:6;animation:pop .25s;box-shadow:0 3px 0 var(--ink)}
+.bubble [lang="ckb"]{color:#5a2bb0;font-weight:800}
+.hintbtn{align-self:center}
+/* 3v3 */
+.score{flex:1;text-align:center;font-family:var(--f-display);font-size:28px;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.score .blue{color:#7fd8ff}.score .red{color:#ff8f99}
+.arenawrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+#arena{border:var(--line);border-radius:18px;box-shadow:0 5px 0 var(--ink);touch-action:none;max-width:100%;background:#4cc94a}
+.arenawrap .emobar{position:absolute;bottom:8px;left:8px;right:8px}
+.ctrl{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}
+.ctrl .btn{min-height:50px;font-size:17px;padding:0 8px}
+.ammo{display:flex;align-items:center;gap:3px;flex-direction:row}
+.ammo i{width:14px;height:26px;border-radius:5px;background:#0e0726;border:2px solid var(--ink)}
+.ammo i.on{background:linear-gradient(180deg,#fff27a,var(--gold-2))}
+.ammo small{font-size:10px;writing-mode:vertical-rl;color:var(--dim)}
+.bq{display:flex;flex-direction:column;gap:8px;padding:10px}
+.bqp{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center}
+.bqp b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.bqpic{font-size:38px}
+.bqo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bqo .opt{min-height:62px}
+.speak.mini{width:54px;height:54px;font-size:24px;flex:none}
+.jam{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;text-align:center;font-weight:900}
+.readlist{display:flex;flex-direction:column;gap:6px}
+.readlist .wk{font-size:22px}
+.brawlbtn{min-height:62px;font-size:26px}
+.micbig{width:100%;min-height:70px;font-size:24px;margin-top:6px}
+.recording{animation:blink .6s infinite;background:linear-gradient(180deg,#ff8f99,#ff2a3d)!important}
+@media (max-width:430px){.name{display:none}.pill{font-size:15px;padding:2px 8px 2px 5px}.pill b{font-size:15px}.res{flex-wrap:nowrap;gap:4px}}
+@media (max-width:380px){.big-say{font-size:36px}.opt .o-big{font-size:19px}.hs-name{font-size:25px}.avatar{width:80px;height:80px;font-size:48px}.tab{font-size:11px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="topbar"><div class="topbar-in">
+  <button class="gear" id="gear" aria-label="Parent HQ: press and hold"><i></i><span>⚙️</span></button>
+  <span class="name">ADAM</span>
+  <div class="res" id="res"></div>
+</div></header>
+<main id="screen" aria-live="polite"></main>
+<nav class="tabs" id="tabs"><div class="tabs-in">
+  <button class="tab" data-tab="lobby"><span>🏠</span>Play</button>
+  <button class="tab" data-tab="map"><span>🗺️</span>Arenas</button>
+  <button class="tab" data-tab="heroes"><span>🦁</span>Heroes</button>
+  <button class="tab" data-tab="road"><span>🏆</span>Road</button>
+  <button class="tab" data-tab="shop"><span>🛒</span>Shop</button>
+  <button class="tab" data-tab="quests"><span>📜</span>Quests</button>
+</div></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+<input type="file" id="voice-file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm" hidden>
+
+<script>
+(() => {
+"use strict";
+/* ===== Vocabulary (from the project word list) ===== */
+const RAW = [{"i":"w001","t":"greetings","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"greetings","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"greetings","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"greetings","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"greetings","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"greetings","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"greetings","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"greetings","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"greetings","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"👋"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w016","t":"family","k":"مام","s":"maam","e":"uncle (dad's brother)","m":"🧔"},{"i":"w017","t":"family","k":"خاڵ","s":"khaal","e":"uncle (mum's brother)","m":"🧔"},{"i":"w018","t":"family","k":"پوور","s":"poor","e":"aunt (dad's sister)","m":"👩"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w023","t":"food","k":"نان","s":"naan","e":"bread","m":"🍞"},{"i":"w024","t":"food","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"food","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"w026","t":"food","k":"گۆشت","s":"gosht","e":"meat","m":"🥩"},{"i":"w027","t":"food","k":"مریشک","s":"mi-reeshk","e":"chicken","m":"🍗"},{"i":"w028","t":"food","k":"برنج","s":"bi-rinj","e":"rice","m":"🍚"},{"i":"w029","t":"food","k":"سێو","s":"sayw","e":"apple","m":"🍎"},{"i":"w030","t":"food","k":"پرتەقاڵ","s":"pur-te-kaal","e":"orange (fruit)","m":"🍊"},{"i":"w031","t":"food","k":"مۆز","s":"moz","e":"banana","m":"🍌"},{"i":"w032","t":"food","k":"هێلکە","s":"hayl-keh","e":"egg","m":"🥚"},{"i":"w033","t":"food","k":"پەنیر","s":"pe-neer","e":"cheese","m":"🧀"},{"i":"w034","t":"food","k":"ماست","s":"maast","e":"yogurt","m":"🥣"},{"i":"w035","t":"food","k":"چا","s":"chaa","e":"tea","m":"🍵"},{"i":"w036","t":"food","k":"شیرینی","s":"shee-ree-nee","e":"sweets / candy","m":"🍬"},{"i":"w037","t":"food","k":"خواردن","s":"khwaar-din","e":"food / to eat","m":"🍽️"},{"i":"w038","t":"animals","k":"پشیلە","s":"pi-shee-leh","e":"cat","m":"🐱"},{"i":"w039","t":"animals","k":"سەگ","s":"seg","e":"dog","m":"🐶"},{"i":"w040","t":"animals","k":"ئەسپ","s":"esp","e":"horse","m":"🐴"},{"i":"w041","t":"animals","k":"مانگا","s":"maan-gaa","e":"cow","m":"🐮"},{"i":"w042","t":"animals","k":"مەڕ","s":"mer","e":"sheep","m":"🐑"},{"i":"w043","t":"animals","k":"بزن","s":"bi-zin","e":"goat","m":"🐐"},{"i":"w044","t":"animals","k":"باڵندە","s":"baa-lin-deh","e":"bird","m":"🐦"},{"i":"w045","t":"animals","k":"ماسی","s":"maa-see","e":"fish","m":"🐟"},{"i":"w046","t":"animals","k":"شێر","s":"shayr","e":"lion","m":"🦁"},{"i":"w047","t":"animals","k":"گورگ","s":"gurg","e":"wolf","m":"🐺"},{"i":"w048","t":"animals","k":"ورچ","s":"wirch","e":"bear","m":"🐻"},{"i":"w049","t":"animals","k":"مار","s":"maar","e":"snake","m":"🐍"},{"i":"w050","t":"animals","k":"کەروێشک","s":"ker-wayshk","e":"rabbit","m":"🐰"},{"i":"w051","t":"animals","k":"مشک","s":"mishk","e":"mouse","m":"🐭"},{"i":"w052","t":"animals","k":"جاڵجاڵۆکە","s":"jaal-jaa-lo-keh","e":"spider","m":"🕷️"},{"i":"w053","t":"body","k":"سەر","s":"ser","e":"head","m":"🙂"},{"i":"w054","t":"body","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"body","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"body","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"body","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"body","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w062","t":"body","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w064","t":"body","k":"زمان","s":"zi-maan","e":"tongue / language","m":"👅"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"w086","t":"home","k":"ماڵ","s":"maal","e":"home","m":"🏠"},{"i":"w087","t":"home","k":"دەرگا","s":"der-gaa","e":"door","m":"🚪"},{"i":"w088","t":"home","k":"پەنجەرە","s":"pen-je-reh","e":"window","m":"🪟"},{"i":"w089","t":"home","k":"ژوور","s":"zhoor","e":"room","m":"🛏️"},{"i":"w090","t":"home","k":"جێگا","s":"jay-gaa","e":"bed","m":"🛏️"},{"i":"w091","t":"home","k":"کورسی","s":"kur-see","e":"chair","m":"🪑"},{"i":"w092","t":"home","k":"مێز","s":"mayz","e":"table","m":"🪵"},{"i":"w093","t":"home","k":"چرا","s":"chi-raa","e":"lamp / light","m":"💡"},{"i":"w094","t":"home","k":"کتێب","s":"ki-tayb","e":"book","m":"📖"},{"i":"w095","t":"home","k":"کلیل","s":"ki-leel","e":"key","m":"🔑"},{"i":"w096","t":"home","k":"باخچە","s":"baakh-cheh","e":"garden","m":"🌳"},{"i":"w097","t":"home","k":"تەلەفزیۆن","s":"te-le-fiz-yon","e":"TV","m":"📺"},{"i":"w098","t":"feelings","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"feelings","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w100","t":"feelings","k":"تووڕە","s":"too-reh","e":"angry","m":"😠"},{"i":"w101","t":"feelings","k":"ماندوو","s":"maan-doo","e":"tired","m":"😴"},{"i":"w102","t":"feelings","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"feelings","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w104","t":"feelings","k":"ترساو","s":"tir-saaw","e":"scared","m":"😨"},{"i":"w105","t":"feelings","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w106","t":"feelings","k":"بێزار","s":"bay-zaar","e":"bored","m":"🥱"},{"i":"w107","t":"feelings","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"w108","t":"hero_game","k":"پاڵەوان","s":"paa-le-waan","e":"hero","m":"🦸"},{"i":"w109","t":"hero_game","k":"هێز","s":"hayz","e":"power / strength","m":"💪"},{"i":"w110","t":"hero_game","k":"فڕین","s":"fi-reen","e":"to fly","m":"🕊️"},{"i":"w111","t":"hero_game","k":"بازدان","s":"baaz-daan","e":"to jump","m":"🦘"},{"i":"w112","t":"hero_game","k":"ڕاکردن","s":"raa-kir-din","e":"to run","m":"🏃"},{"i":"w113","t":"hero_game","k":"وەستان","s":"wes-taan","e":"to stop","m":"🛑"},{"i":"w114","t":"hero_game","k":"هێرش","s":"hay-rish","e":"attack","m":"⚔️"},{"i":"w115","t":"hero_game","k":"پاراستن","s":"paa-raas-tin","e":"to protect","m":"🛡️"},{"i":"w116","t":"hero_game","k":"ڕزگارکردن","s":"riz-gaar-kir-din","e":"to rescue","m":"🆘"},{"i":"w117","t":"hero_game","k":"بردنەوە","s":"bir-di-ne-weh","e":"to win","m":"🏆"},{"i":"w118","t":"hero_game","k":"دۆڕان","s":"do-raan","e":"to lose","m":"💀"},{"i":"w119","t":"hero_game","k":"یاری","s":"yaa-ree","e":"game / to play","m":"🎮"},{"i":"w120","t":"hero_game","k":"یاریزان","s":"yaa-ree-zaan","e":"player","m":"🕹️"},{"i":"w121","t":"hero_game","k":"ئەرک","s":"erk","e":"mission / task","m":"🎯"},{"i":"w122","t":"hero_game","k":"ئاست","s":"aast","e":"level","m":"📶"},{"i":"w123","t":"hero_game","k":"ئەستێرە","s":"es-tay-reh","e":"star","m":"⭐"},{"i":"w124","t":"hero_game","k":"دوژمن","s":"duzh-min","e":"enemy","m":"👾"},{"i":"w125","t":"hero_game","k":"هاوڕێ","s":"haaw-ray","e":"friend","m":"🤝"},{"i":"w126","t":"hero_game","k":"خێرا","s":"khay-raa","e":"fast","m":"⚡"},{"i":"w127","t":"hero_game","k":"ڕاست","s":"raast","e":"right","m":"➡️"},{"i":"w128","t":"hero_game","k":"چەپ","s":"chep","e":"left","m":"⬅️"},{"i":"w129","t":"hero_game","k":"سەرەوە","s":"se-re-weh","e":"up","m":"⬆️"},{"i":"w130","t":"hero_game","k":"خوارەوە","s":"khwaa-re-weh","e":"down","m":"⬇️"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p004","t":"chat","k":"ناوم ئادەمە.","s":"naa-wim Aa-de-meh.","e":"My name is Adam.","m":"🙋"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p006","t":"chat","k":"تەمەنم دە ساڵە.","s":"te-me-nim deh saa-leh.","e":"I am ten years old.","m":"🔟"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p009","t":"chat","k":"برسیمە.","s":"bir-see-meh.","e":"I'm hungry.","m":"🤤"},{"i":"p010","t":"chat","k":"ئاوم دەوێت.","s":"aa-wim de-wayt.","e":"I want water.","m":"💧"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p014","t":"chat","k":"دووبارە بکەرەوە.","s":"doo-baa-reh bi-ke-re-weh.","e":"Say it again, please.","m":"🔁"},{"i":"p015","t":"game","k":"ئامادەیت؟","s":"aa-maa-deyt?","e":"Are you ready?","m":"🚦"},{"i":"p016","t":"game","k":"با بڕۆین!","s":"baa bi-royn!","e":"Let's go!","m":"🚀"},{"i":"p017","t":"game","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"p018","t":"game","k":"بردمانەوە!","s":"bir-di-maa-ne-weh!","e":"We won!","m":"🏆"},{"i":"p019","t":"game","k":"هەوڵ بدەرەوە.","s":"hewl bi-de-re-weh.","e":"Try again.","m":"🔄"},{"i":"p020","t":"game","k":"من پاڵەوانم!","s":"min paa-le-waa-nim!","e":"I am a hero!","m":"🦸"}];
+const BAKED = {};
+const STANDALONE = !(window.claude && window.claude.use);
+const IDB = {
+  db:null,
+  open() { return new Promise((res, rej) => { if (this.db) return res(this.db); if (!window.indexedDB) return rej(new Error("no idb")); const r = indexedDB.open("shayr-brawl", 1); r.onupgradeneeded = () => r.result.createObjectStore("voices"); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); }); },
+  async all() { const db = await this.open(); return new Promise((res, rej) => { const out = {}; const rq = db.transaction("voices").objectStore("voices").openCursor(); rq.onsuccess = () => { const c = rq.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); }; rq.onerror = () => rej(rq.error); }); },
+  async put(k, v) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction("voices", "readwrite"); tx.objectStore("voices").put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async del(k) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction("voices", "readwrite"); tx.objectStore("voices").delete(k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+};
+const MIC_OK = STANDALONE && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+
+const ARENAS = [
+  {id:"greetings", name:"Hello Harbor", icon:"👋", a1:"#4fd0ff", a2:"#1f7be8", boss:{n:"Mr. Mute", e:"🤖"}},
+  {id:"family", name:"Family Fort", icon:"🏰", a1:"#ffb84d", a2:"#ff7a1f", boss:{n:"Grumble Ghost", e:"👻"}},
+  {id:"food", name:"Snack Stadium", icon:"🍕", a1:"#ff8a8a", a2:"#e8384a", boss:{n:"Sir Snatch", e:"🦝"}},
+  {id:"animals", name:"Wild Jungle", icon:"🌴", a1:"#7be86b", a2:"#2e9e3a", boss:{n:"Rex Ruckus", e:"🦖"}},
+  {id:"body", name:"Power Gym", icon:"💪", a1:"#ff9ae0", a2:"#c23fb0", boss:{n:"Germ Giant", e:"🦠"}},
+  {id:"colors", name:"Paint Park", icon:"🎨", a1:"#ffe066", a2:"#f0a000", boss:{n:"Inkblot", e:"🐙"}},
+  {id:"numbers", name:"Number Nexus", icon:"🔢", a1:"#8ab4ff", a2:"#4054e0", boss:{n:"Count Glitch", e:"👾"}},
+  {id:"home", name:"Hideout House", icon:"🏠", a1:"#c9a27a", a2:"#8a5a32", boss:{n:"Mess Monster", e:"🧟"}},
+  {id:"feelings", name:"Mood Mountain", icon:"⛰️", a1:"#a5f0ff", a2:"#3aa0c8", boss:{n:"Grumpus", e:"👹"}},
+  {id:"hero_game", name:"Hero City", icon:"⚡", a1:"#ffd23f", a2:"#ff6b2b", boss:{n:"Shadow Clone", e:"🥷"}},
+  {id:"chat", name:"Talk Tower", icon:"💬", a1:"#b9a6ff", a2:"#6a4ae0", boss:{n:"Static Storm", e:"🌪️"}},
+  {id:"game", name:"Battle Bay", icon:"🎮", a1:"#5ee0c0", a2:"#13887a", boss:{n:"Final Titan", e:"🗿"}}
+];
+const NBH = "‑";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:r.s.replace(/-/g, NBH), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬" }));
+const WBY = {}; W.forEach(w => WBY[w.id] = w);
+ARENAS.forEach(a => { a.words = W.filter(w => w.t === a.id); });
+const findSay = (ku, fb) => { const w = W.find(x => x.ku === ku); return w ? w.say : fb.replace(/-/g, NBH); };
+
+/* Levels per arena: packs of ~5 words (train + battle each), then Sniper, Memory, Duel, Boss */
+const MODES = {
+  train:{icon:"🎧", name:"Training"}, battle:{icon:"⚔️", name:"Quiz Battle"}, sniper:{icon:"🎯", name:"Listening Sniper"},
+  memory:{icon:"🃏", name:"Memory Match"}, duel:{icon:"🗣️", name:"Say It Duel"}, boss:{icon:"💀", name:"Boss Fight"}
+};
+ARENAS.forEach(a => {
+  const ws = a.words, packs = [];
+  for (let i = 0; i < ws.length; i += 5) packs.push(ws.slice(i, i + 5));
+  if (packs.length > 1 && packs[packs.length - 1].length < 3) { const last = packs.pop(); packs[packs.length - 1] = packs[packs.length - 1].concat(last); }
+  a.levels = [];
+  packs.forEach((p, k) => {
+    a.levels.push({mode:"train", words:p, label:"Training " + (k + 1)});
+    a.levels.push({mode:"battle", words:p, label:"Quiz Battle " + (k + 1)});
+  });
+  a.levels.push({mode:"sniper", words:ws, label:"Listening Sniper"});
+  a.levels.push({mode:"memory", words:ws, label:"Memory Match"});
+  a.levels.push({mode:"duel", words:ws, label:"Say It Duel"});
+  a.levels.push({mode:"boss", words:ws, label:"Boss: " + a.boss.n});
+  a.levels.forEach((l, i) => { l.key = a.id + ":" + i; l.i = i; l.arena = a; });
+});
+const TOTAL_LEVELS = ARENAS.reduce((n, a) => n + a.levels.length, 0);
+
+/* Heroes (original cast, named with Kurdish animal words) */
+const HEROES = [
+  {id:"shayr", ku:"شێر", s:"shayr", en:"Lion", e:"🦁", c:"#ffc53d", r:"Starter", sup:"dmg2", sn:"Mega Roar", sd:"Next hit does double damage", shot:"💥"},
+  {id:"gurg", ku:"گورگ", s:"gurg", en:"Wolf", e:"🐺", c:"#8fb3ff", r:"Common", sup:"time", sn:"Speed Howl", sd:"Adds 10 seconds to the clock", shot:"🌀"},
+  {id:"wirch", ku:"ورچ", s:"wirch", en:"Bear", e:"🐻", c:"#d08a4a", r:"Common", sup:"heal", sn:"Bear Hug", sd:"Gives you 1 heart back", shot:"🪨"},
+  {id:"pisheeleh", ku:"پشیلە", s:"pi-shee-leh", en:"Cat", e:"🐱", c:"#ff9be0", r:"Rare", sup:"fifty", sn:"Sneaky Paws", sd:"Removes 2 wrong answers", shot:"⭐"},
+  {id:"maar", ku:"مار", s:"maar", en:"Snake", e:"🐍", c:"#6be36b", r:"Rare", sup:"dmg2", sn:"Venom Strike", sd:"Next hit does double damage", shot:"🟢"},
+  {id:"esp", ku:"ئەسپ", s:"esp", en:"Horse", e:"🐴", c:"#c7a0ff", r:"Epic", sup:"time", sn:"Thunder Gallop", sd:"Adds 10 seconds to the clock", shot:"⚡"},
+  {id:"kerwayshk", ku:"کەروێشک", s:"ker-wayshk", en:"Rabbit", e:"🐰", c:"#b8f2ff", r:"Epic", sup:"fifty", sn:"Bunny Hop", sd:"Removes 2 wrong answers", shot:"🥕"},
+  {id:"mishk", ku:"مشک", s:"mishk", en:"Mouse", e:"🐭", c:"#e0e0e0", r:"Mythic", sup:"heal", sn:"Tiny Shield", sd:"Gives you 1 heart back", shot:"🧀"},
+  {id:"baaz", ku:"باز", s:"baaz", en:"Falcon", e:"🦅", c:"#ffa86b", r:"Mythic", sup:"dmg2", sn:"Sky Dive", sd:"Next hit does double damage", shot:"🪶"},
+  {id:"azhdeehaa", ku:"ئەژدیها", s:"azh-dee-haa", en:"Dragon", e:"🐉", c:"#ff5a5a", r:"Legendary", sup:"dmg3", sn:"Dragon Fire", sd:"Next hit does triple damage", shot:"🔥"}
+];
+HEROES.forEach(h => h.say = cap(findSay(h.ku, h.s)));
+const HBY = {}; HEROES.forEach(h => HBY[h.id] = h);
+const UPCOST = [0, 60, 120, 240, 400];
+
+/* Trophy road */
+const ROAD = [
+  {t:0, k:"hero", id:"shayr"}, {t:15, k:"box", b:"box"}, {t:30, k:"hero", id:"gurg"}, {t:50, k:"coins", n:100},
+  {t:80, k:"hero", id:"wirch"}, {t:110, k:"box", b:"big"}, {t:150, k:"hero", id:"pisheeleh"}, {t:190, k:"box", b:"box"},
+  {t:240, k:"hero", id:"maar"}, {t:290, k:"box", b:"big"}, {t:350, k:"hero", id:"esp"}, {t:410, k:"coins", n:300},
+  {t:480, k:"hero", id:"kerwayshk"}, {t:550, k:"box", b:"mega"}, {t:620, k:"hero", id:"mishk"}, {t:700, k:"box", b:"big"},
+  {t:800, k:"hero", id:"baaz"}, {t:900, k:"coins", n:500}, {t:1000, k:"hero", id:"azhdeehaa"}, {t:1150, k:"box", b:"mega"},
+  {t:1300, k:"box", b:"mega"}, {t:1500, k:"title", n:"Shayr Champion"}
+];
+const BOXES = {
+  box:{n:"Hero Box", e:"🎁", c:[25, 50], hero:.12},
+  big:{n:"Big Box", e:"🧰", c:[70, 130], hero:.35},
+  mega:{n:"Mega Box", e:"💎", c:[160, 300], hero:.7}
+};
+
+/* Daily quests */
+const QUESTS = [
+  {id:"win2", txt:"Win 2 fights", goal:2, key:"wins", rw:40},
+  {id:"say5", txt:"Say 5 words out loud", goal:5, key:"said", rw:30},
+  {id:"sniper", txt:"Play Listening Sniper", goal:1, key:"m_sniper", rw:30},
+  {id:"memory", txt:"Play Memory Match", goal:1, key:"m_memory", rw:30},
+  {id:"duel", txt:"Finish a Say It Duel", goal:1, key:"m_duel", rw:40},
+  {id:"star3", txt:"Get 3 stars on 2 levels", goal:2, key:"stars3", rw:50},
+  {id:"learn5", txt:"Learn 5 new words", goal:5, key:"newWords", rw:40},
+  {id:"right20", txt:"Answer 20 questions right", goal:20, key:"correct", rw:50},
+  {id:"brawl1", txt:"Win a 3v3 Team Brawl", goal:1, key:"brawlwins", rw:50}
+];
+
+/* ===== State ===== */
+const KEY = "shayr.brawl.v2";
+const today = (d = new Date()) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return today(d); };
+const blank = () => ({ trophies:0, coins:0, best:{}, seen:{}, said:{}, won:{}, streak:0, lastDay:"", hero:"shayr", owned:{shayr:1}, power:{shayr:1}, claimed:{0:1}, plays:0, day:null, unlockAll:false, title:"", gems:0, skin:{}, ownedSkins:{}, emotes:{}, boosts:{heart:0, time:0, hint:0}, effects:{}, effect:"", giftDay:"" });
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
+let DB = null, UID = null, T = null, kurdishTTS = false, capsReady = false;
+let voices = {};
+let saveTimer = null;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { if (DB && UID) DB.collection("data/users/" + UID).doc("brawl").set(Object.assign({}, S, {at: Date.now()})).catch(() => {}); }, 700);
+}
+function dayState() {
+  const d = today();
+  if (!S.day || S.day.date !== d) {
+    const seed = [...d].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const order = QUESTS.map((q, i) => ({q, r:(seed * (i + 3) * 2654435761 >>> 0) % 1000})).sort((a, b) => a.r - b.r).slice(0, 3).map(x => x.q.id);
+    S.day = { date:d, q:order, n:{}, done:{}, bonus:false, dailyBox:false };
+  }
+  return S.day;
+}
+function bump(key, n = 1) { const d = dayState(); d.n[key] = (d.n[key] || 0) + n; }
+
+/* ===== Helpers ===== */
+const $ = s => document.querySelector(s);
+const screen = $("#screen");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const stars = n => [0,1,2].map(i => `<span class="${i < n ? "" : "off"}">⭐</span>`).join("");
+const kuSpan = (ku, cls = "ku") => `<span class="${cls}" lang="ckb">${ku}</span>`;
+const hero = () => HBY[S.hero] && S.owned[S.hero] ? HBY[S.hero] : HEROES[0];
+const powerOf = id => S.power[id] || 1;
+const heartsFor = id => 3 + (powerOf(id) >= 3 ? 1 : 0) + (powerOf(id) >= 5 ? 1 : 0);
+function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function show(html, battle = false) { screen.innerHTML = html; document.body.classList.toggle("hide-tabs", battle); window.scrollTo(0, 0); renderTop(); }
+function streakNow() { return (S.lastDay === today() || S.lastDay === yesterday()) ? S.streak : 0; }
+function renderTop() {
+  $("#res").innerHTML = `<span class="pill"><b>🏆</b>${S.trophies}</span><span class="pill"><b>🪙</b>${S.coins}</span><span class="pill"><b>💎</b>${S.gems}</span><span class="pill"><b>🔥</b>${streakNow()}</span>`;
+  const rb = roadReady(), qb = questReady();
+  document.querySelectorAll(".tab").forEach(t => {
+    t.classList.toggle("on", t.dataset.tab === TAB);
+    t.querySelector(".badge")?.remove();
+    const n = t.dataset.tab === "road" ? rb : t.dataset.tab === "quests" ? qb : 0;
+    if (n) t.insertAdjacentHTML("beforeend", `<span class="badge">${n}</span>`);
+  });
+}
+function arenaUnlocked(ai) { return S.unlockAll || ai === 0 || (S.best[ARENAS[ai - 1].levels[ARENAS[ai - 1].levels.length - 1].key] || 0) >= 1; }
+function levelUnlocked(a, i) { const ai = ARENAS.indexOf(a); if (!arenaUnlocked(ai)) return false; return S.unlockAll || i === 0 || (S.best[a.levels[i - 1].key] || 0) >= 1; }
+function arenaStars(a) { return a.levels.reduce((n, l) => n + (S.best[l.key] || 0), 0); }
+function nextLevel() {
+  for (let ai = 0; ai < ARENAS.length; ai++) {
+    const a = ARENAS[ai]; if (!arenaUnlocked(ai)) break;
+    for (let i = 0; i < a.levels.length; i++) if (levelUnlocked(a, i) && !(S.best[a.levels[i].key] >= 1)) return a.levels[i];
+  }
+  // everything cleared: lowest-star level
+  let best = null; ARENAS.forEach(a => a.levels.forEach(l => { if (levelUnlocked(a, l.i) && (!best || (S.best[l.key] || 0) < (S.best[best.key] || 0))) best = l; }));
+  return best || ARENAS[0].levels[0];
+}
+function roadReady() { return ROAD.filter((m, i) => S.trophies >= m.t && !S.claimed[i]).length; }
+function questReady() { const d = dayState(); let n = d.q.filter(id => { const q = QUESTS.find(x => x.id === id); return (d.n[q.key] || 0) >= q.goal && !d.done[id]; }).length; if (allQuestsDone() && !d.bonus) n++; if ((d.n.wins || 0) >= 1 && !d.dailyBox) n++; return n; }
+function allQuestsDone() { const d = dayState(); return d.q.every(id => d.done[id]); }
+
+/* ===== Sound ===== */
+let AC = null, sfxOn = true;
+function tone(f, d, type = "square", v = .05, when = 0, slide = 0) {
+  if (!sfxOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+const sfx = {
+  tap: () => tone(600, .05, "triangle", .05),
+  shoot: () => tone(900, .18, "square", .04, 0, 200),
+  good: () => { tone(660, .09); tone(990, .14, "square", .05, .08); },
+  bad: () => tone(160, .3, "sawtooth", .045),
+  sup: () => [400, 600, 800, 1200].forEach((f, i) => tone(f, .12, "square", .05, i * .06)),
+  win: () => [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .2, "square", .05, i * .1)),
+  lose: () => [392, 330, 262].forEach((f, i) => tone(f, .25, "triangle", .06, i * .18)),
+  coin: () => { tone(1200, .07, "square", .04); tone(1600, .1, "square", .04, .06); }
+};
+
+/* ===== Confetti ===== */
+const cv = $("#fx"), cx = cv.getContext("2d"); let parts = [], raf = 0;
+function confetti(n = 120) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dpr = devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  const cols = ["#ffd23f", "#3ee8ff", "#ff6fd0", "#5ee05a", "#ffffff"];
+  for (let i = 0; i < n; i++) parts.push({x:cv.width / 2, y:cv.height * .3, vx:(Math.random() - .5) * 18 * dpr, vy:(-Math.random() * 16 - 4) * dpr, s:(6 + Math.random() * 6) * dpr, c:pick(cols), r:Math.random() * 6, life:110 + Math.random() * 60, g:.45 * dpr});
+  if (!raf) loop();
+}
+function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => { p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+  raf = parts.length ? requestAnimationFrame(loop) : 0;
+}
+
+/* ===== Speaking ===== */
+let curAudio = null;
+function stopAudio() { if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+const vtag = w => (voices[w.id] || BAKED[w.id]) ? "🎙️ Family voice" : "🤖 Robot voice (not accurate yet: record it in Parent HQ)";
+function speak(w, btn) {
+  if (!w) return;
+  stopAudio();
+  if (btn) { btn.classList.add("playing"); setTimeout(() => btn.classList.remove("playing"), 1500); }
+  const v = voices[w.id] || BAKED[w.id];
+  if (v) { curAudio = new Audio(v); curAudio.play().catch(() => robot(w)); return; }
+  robot(w);
+}
+function robot(w) {
+  if (T) {
+    T.speak(kurdishTTS ? w.ku : w.tts, {language: kurdishTTS ? "ckb" : "en", rate: .8}).catch(err => {
+      if (err && (err.code === "not_granted" || err.code === "unavailable")) T = null;
+      if (!err || err.code !== "stopped") browserSpeak(w);
+    });
+    return;
+  }
+  browserSpeak(w);
+}
+function browserSpeak(w) {
+  const s = window.speechSynthesis; if (!s) return;
+  try { s.cancel(); const kv = s.getVoices().find(v => /^ckb/i.test(v.lang)); const u = new SpeechSynthesisUtterance(kv ? w.ku : w.tts); if (kv) { u.voice = kv; u.lang = kv.lang; } else u.lang = "en-US"; u.rate = .75; s.speak(u); } catch (e) {}
+}
+
+/* ===== Tabs ===== */
+let TAB = "lobby", CTX = null, holdTimer = null;
+function go(tab) { stopTimer(); stopAudio(); stopBrawl(); BR = null; REC = null; GR = null; micStop(); TAB = tab; CTX = null; ({lobby:renderLobby, map:renderMap, heroes:renderHeroes, road:renderRoad, quests:renderQuests, shop:renderShop})[tab](); }
+
+/* ----- Lobby ----- */
+function renderLobby() {
+  const h = hero(), L = nextLevel(), a = L.arena, d = dayState();
+  const done = Object.keys(S.best).filter(k => S.best[k] >= 1).length;
+  const qDone = d.q.filter(id => d.done[id]).length;
+  show(`
+  <section class="panel hero-show" style="--hc:${h.c}">
+    ${avatar(h)}
+    <div class="hs-info">
+      <span class="t hs-name">${h.say}</span>
+      ${kuSpan(h.ku, "hs-ku")}
+      <span class="hs-meta">${h.en} · <span class="power">${[1,2,3,4,5].map(i => `<span class="${i <= powerOf(h.id) ? "" : "off"}">⚡</span>`).join("")}</span> Power ${powerOf(h.id)}</span>
+      <span class="hs-meta">${S.title ? "👑 " + S.title : "Super: " + h.sn}</span>
+    </div>
+  </section>
+  <section class="panel nextup">
+    <span class="lbl">NEXT FIGHT · ${a.icon} ${a.name.toUpperCase()}</span>
+    <span class="t lv">${MODES[L.mode].icon} ${L.label}</span>
+    <button class="btn b-gold play" data-act="level" data-a="${ARENAS.indexOf(a)}" data-l="${L.i}">PLAY</button>
+  </section>
+  <button class="btn b-red brawlbtn" data-act="brawl">⚔️ 3v3 TEAM BRAWL</button>
+  ${(d.n.wins || 0) >= 1 && !d.dailyBox ? `<button class="panel mini" data-act="dailybox" style="text-align:left;width:100%;border-color:var(--gold)"><span class="ic">🎁</span><span class="tx"><b>Daily box ready!</b><small>You won today. Tap to open it.</small></span><span class="btn b-green sm">OPEN</span></button>` : ""}
+  <button class="panel mini" data-tab="quests" style="text-align:left;width:100%"><span class="ic">📜</span><span class="tx"><b>Daily quests ${qDone}/3</b><small>Finish all 3 for a Big Box</small><div class="prog"><i style="width:${qDone / 3 * 100}%"></i></div></span><span>▶</span></button>
+  <button class="panel mini" data-tab="road" style="text-align:left;width:100%"><span class="ic">🏆</span><span class="tx"><b>Trophy Road</b><small>${nextRoadText()}</small><div class="prog"><i style="width:${roadPct()}%"></i></div></span><span>▶</span></button>
+  <div class="panel mini"><span class="ic">🗺️</span><span class="tx"><b>${done} of ${TOTAL_LEVELS} levels cleared</b><small>${Object.keys(S.won).length} of ${W.length} words won · ${S.plays} fights</small></span><button class="btn b-blue sm" data-act="sfx">${sfxOn ? "🔊" : "🔇"}</button></div>
+  `);
+}
+function nextRoadText() { const i = ROAD.findIndex(m => m.t > S.trophies); if (i < 0) return "You finished the whole road!"; return `${ROAD[i].t - S.trophies} more 🏆 to ${roadLabel(ROAD[i])}`; }
+function roadPct() { const i = ROAD.findIndex(m => m.t > S.trophies); if (i < 0) return 100; const p = ROAD[i - 1] ? ROAD[i - 1].t : 0; return Math.round((S.trophies - p) / (ROAD[i].t - p) * 100); }
+function roadLabel(m) { return m.k === "hero" ? `unlock ${HBY[m.id].say} (${HBY[m.id].en})` : m.k === "box" ? `a ${BOXES[m.b].n}` : m.k === "coins" ? `${m.n} coins` : `the title "${m.n}"`; }
+
+/* ----- Map ----- */
+function renderMap(ai = null) {
+  if (ai === null) {
+    show(`<h1 class="t title">Arenas</h1><p class="sub">Beat each arena's boss to open the next one.</p>
+    ${ARENAS.map((a, i) => { const un = arenaUnlocked(i), st = arenaStars(a), mx = a.levels.length * 3;
+      return `<button class="arena-card ${un ? "" : "locked"}" style="--a1:${a.a1};--a2:${a.a2}" data-act="arena" data-a="${i}">
+        <span class="ai">${un ? a.icon : "🔒"}</span>
+        <span><span class="t an" style="display:block">${a.name}</span><span class="ak">${a.words.length} words · ${a.levels.length} levels · boss ${a.boss.e}</span>${un ? "" : `<span class="lockmsg" style="display:block">Beat ${ARENAS[i - 1].boss.n} to unlock</span>`}</span>
+        <span class="t as">⭐ ${st}/${mx}</span></button>`; }).join("")}`);
+    return;
+  }
+  const a = ARENAS[ai]; CTX = {map:ai};
+  const cur = nextLevel();
+  show(`<button class="btn b-purple sm back" data-act="maphome">◀ Arenas</button>
+  <div class="arena-card" style="--a1:${a.a1};--a2:${a.a2}"><span class="ai">${a.icon}</span><span><span class="t an" style="display:block">${a.name}</span><span class="ak">${a.words.length} words · boss ${a.boss.e} ${a.boss.n}</span></span><span class="t as">⭐ ${arenaStars(a)}/${a.levels.length * 3}</span></div>
+  <div class="path">${a.levels.map((l, i) => { const un = levelUnlocked(a, i), b = S.best[l.key] || 0;
+    return `<button class="lvl ${un ? "" : "locked"} ${l === cur ? "cur" : ""} ${l.mode === "boss" ? "boss" : ""}" data-act="level" data-a="${ai}" data-l="${i}">
+      <span class="li">${un ? (l.mode === "boss" ? a.boss.e : MODES[l.mode].icon) : "🔒"}</span>
+      <span><span class="ln" style="display:block">${l.label}</span><span class="lw">${l.mode === "train" || l.mode === "battle" ? l.words.map(w => w.say).join(" · ") : MODES[l.mode].name + " · all " + l.words.length + " words"}</span></span>
+      <span class="ls">${stars(b)}</span></button>`; }).join("")}</div>`);
+}
+function openLevel(ai, li) {
+  const a = ARENAS[ai], l = a.levels[li];
+  if (!levelUnlocked(a, li)) { sfx.bad(); toast(arenaUnlocked(ai) ? "Win the level before this one first!" : `Beat ${ARENAS[ai - 1].boss.n} to unlock ${a.name}.`); return; }
+  sfx.tap();
+  const desc = {
+    train:"Learn these words. Listen, then say each one out loud.",
+    battle:"Answer fast! Every right answer fires an attack. Fill your Super bar with 3 in a row.",
+    sniper:"Only your ears can help you. Listen and hit the right picture.",
+    memory:"Flip the cards and match each picture with its Kurdish word.",
+    duel:"Say each word out loud before you check. Your voice is the weapon!",
+    boss:`The big fight against ${a.boss.n}. All question types, more HP.`
+  }[l.mode];
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-label="${l.label}">
+    <div class="si">${l.mode === "boss" ? a.boss.e : MODES[l.mode].icon}</div>
+    <h2 class="t title">${l.label}</h2>
+    <p class="sub">${desc}</p>
+    <div class="chips">${l.words.slice(0, 16).map(w => `<span class="chip">${w.say} · ${kuSpan(w.ku, "")}</span>`).join("")}${l.words.length > 16 ? `<span class="chip">+${l.words.length - 16} more</span>` : ""}</div>
+    <div class="row"><button class="btn b-purple" data-act="close">Back</button><button class="btn b-gold" data-act="start" data-a="${ai}" data-l="${li}">${l.mode === "train" ? "START" : "FIGHT!"}</button></div>
+  </div>`;
+  bg.addEventListener("click", e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg);
+}
+const closeSheet = () => document.querySelectorAll(".sheet-bg").forEach(s => s.remove());
+function startLevel(ai, li) {
+  closeSheet();
+  const l = ARENAS[ai].levels[li];
+  if (l.mode === "train") return renderTrain(l, 0);
+  if (l.mode === "memory") return startMemory(l);
+  startFight(l);
+}
+
+/* ----- Training ----- */
+function renderTrain(l, k) {
+  stopTimer();
+  const w = l.words[k]; CTX = {train:l, k};
+  show(`<div class="bhead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="modetag">🎧 ${l.label.toUpperCase()}</span><div class="dots" style="flex:1;justify-content:flex-end">${l.words.map((_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("")}</div></div>
+  <article class="card">
+    <div class="picbig">${w.pic}</div>
+    <div class="big-say">${w.say}</div>
+    ${kuSpan(w.ku)}
+    <div class="en">= ${w.en}</div>
+    <button class="speak" data-act="speak" aria-label="Hear it">🔊<span>HEAR IT</span></button>
+    <span class="vtag">${vtag(w)}</span>
+    <button class="btn b-purple sm saidbtn ${S.said[w.id] ? "done" : ""}" data-act="said">${S.said[w.id] ? "✓ You said it!" : "🗣️ I said it out loud · +3 🪙"}</button>
+  </article>
+  <p class="sub">Listen, then say it out loud 3 times. Your voice is your superpower.</p>
+  <div class="row"><button class="btn b-purple" data-act="tprev" ${k ? "" : "disabled"}>◀</button><button class="btn b-gold" data-act="tnext">${k === l.words.length - 1 ? "DONE ✓" : "NEXT ▶"}</button></div>`, true);
+  if (!S.seen[w.id]) { S.seen[w.id] = 1; bump("newWords"); save(); }
+  setTimeout(() => speak(w, $(".speak")), 250);
+}
+function finishTrain(l) {
+  const prev = S.best[l.key] || 0;
+  S.best[l.key] = 3;
+  const coins = prev ? 5 : 20;
+  S.coins += coins; save();
+  showResult({win:true, title:"TRAINING DONE!", sub:"Now beat the Quiz Battle with these words.", stars:3, lines:[["Training reward", `+${coins} 🪙`]], l});
+}
+
+/* ----- Fights (battle, sniper, duel, boss) ----- */
+let B = null, timerId = null;
+function stopTimer() { clearInterval(timerId); timerId = null; }
+function pool(l) { const ws = l.arena.words; return ws.length >= 4 ? ws : W; }
+function makeQ(w, l, type) {
+  const others = shuffle(pool(l).filter(x => x.id !== w.id && x.en !== w.en && x.pic !== w.pic)).slice(0, 3);
+  return { w, opts: shuffle([w, ...others]), type };
+}
+function qType(mode) {
+  if (mode === "sniper") return "hear";
+  if (mode === "duel") return "speak";
+  if (mode === "boss") return pick(["see", "hear", "read", "speak"]);
+  return pick(["see", "hear", "hear", "read", "see", "speak"]);
+}
+function startFight(l) {
+  const n = {battle:6, sniper:8, duel:6, boss:10}[l.mode];
+  const h = hero();
+  const list = shuffle(l.words); while (list.length < n + 4) list.push(...shuffle(l.words));
+  B = { l, h, target:n, hp:n, maxHearts:heartsFor(h.id), hearts:heartsFor(h.id), time:{battle:75, sniper:80, duel:150, boss:130}[l.mode],
+        queue:list.slice(0, n).map(w => makeQ(w, l, qType(l.mode))), extra:list.slice(n), q:0, combo:0, bestCombo:0, sup:0, supArmed:0, fifty:false,
+        correct:0, wrong:0, misses:0, busy:false, wonIds:[], coinsEarned:0, hints:S.boosts.hint || 0 };
+  if (S.boosts.heart > 0) { S.boosts.heart--; B.maxHearts++; B.hearts++; }
+  if (S.boosts.time > 0) { S.boosts.time--; B.time += 15; }
+  save();
+  renderQ();
+  stopTimer();
+  timerId = setInterval(() => {
+    if (!B || B.busy || document.hidden) return;
+    B.time = Math.max(0, B.time - .1);
+    const el = $("#timer"); if (el) { el.textContent = fmtTime(B.time); el.classList.toggle("low", B.time <= 10); }
+    if (B.time <= 0) endFight(false, "time");
+  }, 100);
+}
+const fmtTime = t => { const s = Math.ceil(t); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function renderQ() {
+  const l = B.l, a = l.arena, Q = B.queue[B.q], w = Q.w, h = B.h;
+  const supPct = Math.min(100, B.sup / 3 * 100);
+  const foe = l.mode === "boss" ? a.boss : l.mode === "sniper" ? {n:"Robo Drone", e:"🛸"} : l.mode === "duel" ? {n:"Echo Bot", e:"🦜"} : {n:"Mute Bot", e:"🤖"};
+  let prompt = "", opts = "", extra = "";
+  const fifty = B.fifty ? new Set(shuffle(Q.opts.filter(o => o.id !== w.id)).slice(0, 2).map(o => o.id)) : new Set();
+  if (Q.type === "speak") {
+    prompt = `<div class="picbig">${w.pic}</div><h2>Say “${w.en}” in Kurdish!</h2><p class="hint">Say it out loud first. Then check.</p>`;
+    extra = `<div class="saybox" id="saybox"><button class="btn b-green" data-act="sayreveal">🗣️ I SAID IT! CHECK ME</button></div>`;
+  } else if (Q.type === "see") {
+    prompt = `<div class="picbig">${w.pic}</div><h2>How do you say “${w.en}”?</h2>`;
+    opts = Q.opts.map((o, j) => `<button class="opt ${fifty.has(o.id) ? "gone" : ""}" data-act="ans" data-j="${j}" data-id="${o.id}"><span class="o-big">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join("");
+  } else if (Q.type === "hear") {
+    prompt = `<h2>${l.mode === "sniper" ? "🎯 Listen and hit the target!" : "Listen! Which one did you hear?"}</h2><button class="speak" data-act="qspeak" aria-label="Hear it again">🔊<span>AGAIN</span></button>`;
+    opts = Q.opts.map((o, j) => `<button class="opt ${fifty.has(o.id) ? "gone" : ""}" data-act="ans" data-j="${j}" data-id="${o.id}"><span class="o-pic">${o.pic}</span><span class="o-sm">${o.en}</span></button>`).join("");
+  } else {
+    prompt = `<div class="big-say">${w.say}</div>${kuSpan(w.ku)}<h2>What does it mean?</h2><button class="speak" data-act="qspeak" aria-label="Hear it">🔊<span>HEAR</span></button>`;
+    opts = Q.opts.map((o, j) => `<button class="opt ${fifty.has(o.id) ? "gone" : ""}" data-act="ans" data-j="${j}" data-id="${o.id}"><span class="o-pic" style="font-size:30px">${o.pic}</span><span class="o-en">${o.en}</span></button>`).join("");
+  }
+  B.fifty = false;
+  show(`<div class="bhead"><button class="x" data-act="quit" aria-label="Leave fight">✕</button><span class="modetag">${MODES[l.mode].icon} ${MODES[l.mode].name.toUpperCase()}</span><span class="timer ${B.time <= 10 ? "low" : ""}" id="timer">${fmtTime(B.time)}</span><button class="x" data-act="emotes" aria-label="Emotes">💬</button></div>
+  ${emoteBar()}
+  <section class="stage" id="stage" style="--a1:${a.a1};--a2:${a.a2}">
+    <div class="fighter me" id="mefighter"><span class="fn">${h.say}</span><div class="hpb"><i style="width:${B.hearts / B.maxHearts * 100}%"></i></div><span class="hearts">${Array.from({length:B.maxHearts}, (_, i) => `<span class="${i < B.hearts ? "" : "off"}">❤️</span>`).join("")}</span><span class="body" id="mebody">${h.e}${skinOf(h).acc ? `<span class="acc">${skinOf(h).acc}</span>` : ""}</span><div class="supbar ${B.sup >= 3 ? "full" : ""}"><i style="width:${supPct}%"></i></div></div>
+    <div class="fighter foe"><span class="fn">${foe.n}</span><div class="hpb"><i id="foehp" style="width:${B.hp / B.target * 100}%"></i></div><span class="hearts" id="foenum">${B.hp} HP</span><span class="body" id="foebody">${foe.e}</span><span class="fn" style="font-size:12px">${B.combo >= 2 ? "COMBO x" + B.combo + " 🔥" : "&nbsp;"}</span></div>
+    ${B.sup >= 3 ? `<button class="btn b-gold sm superbtn" data-act="super">⚡ SUPER: ${h.sn}</button>` : ""}
+  </section>
+  <section class="prompt" data-q="${w.id}">${prompt}</section>
+  <div class="feedback" id="fb">${B.supArmed ? `⚡ ${h.sn} is ready!` : ""}</div>
+  ${opts && B.hints > 0 && !fifty.size ? `<button class="btn b-blue sm hintbtn" data-act="hint">🎯 Use hint (${B.hints})</button>` : ""}
+  ${opts ? `<div class="opts">${opts}</div>` : ""}${extra}`, true);
+  B.busy = false;
+  if (Q.type === "hear" || Q.type === "read") setTimeout(() => speak(w, $(".speak")), 300);
+}
+function shoot(fromMe, emoji) {
+  const st = $("#stage"); if (!st) return;
+  const p = document.createElement("span"); p.className = "proj " + (fromMe ? "r" : "l"); p.textContent = emoji; st.appendChild(p);
+  setTimeout(() => { p.remove(); const tgt = $(fromMe ? "#foebody" : "#mebody"); if (tgt) { tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake"); } }, 430);
+}
+function popDmg(text, right) { const st = $("#stage"); if (!st) return; const d = document.createElement("span"); d.className = "dmg"; d.style[right ? "right" : "left"] = "22%"; d.textContent = text; st.appendChild(d); setTimeout(() => d.remove(), 800); }
+function hit() {
+  const Q = B.queue[B.q];
+  let dmg = 1; if (B.supArmed) { dmg = B.supArmed; B.supArmed = 0; }
+  B.hp = Math.max(0, B.hp - dmg); B.correct++; B.combo++; B.bestCombo = Math.max(B.bestCombo, B.combo);
+  if (B.sup < 3) B.sup++;
+  if (!B.wonIds.includes(Q.w.id)) B.wonIds.push(Q.w.id);
+  bump("correct");
+  const fb = $("#fb"); fb.className = "feedback good"; fb.textContent = pick(["POW!", "BOOM!", "ZAP!", "WHAM!", "KA-BLAM!"]) + (dmg > 1 ? ` ×${dmg} DAMAGE!` : "");
+  sfx.shoot(); shoot(true, shotOf(B.h)); setTimeout(() => sfx.good(), 380);
+  setTimeout(() => { popDmg("-" + dmg, true); const hp = $("#foehp"); if (hp) hp.style.width = (B.hp / B.target * 100) + "%"; const nn = $("#foenum"); if (nn) nn.textContent = B.hp + " HP"; }, 420);
+}
+function answer(j) {
+  if (!B || B.busy) return; B.busy = true;
+  const Q = B.queue[B.q], o = Q.opts[j], ok = o.id === Q.w.id;
+  const btns = document.querySelectorAll(".opt");
+  const ri = Q.opts.findIndex(x => x.id === Q.w.id);
+  if (ok) { btns[j].classList.add("right"); hit(); setTimeout(() => speak(Q.w), 250); setTimeout(next, 1350); }
+  else {
+    btns[j].classList.add("wrong"); btns[ri].classList.add("right");
+    B.hearts--; B.combo = 0; B.wrong++;
+    const fb = $("#fb"); fb.className = "feedback bad"; fb.textContent = `It was “${Q.w.say}” (${Q.w.ku}) = ${Q.w.en}`;
+    sfx.bad(); shoot(false, "⚡");
+    setTimeout(() => speak(Q.w), 400);
+    B.queue.push(makeQ(Q.w, B.l, Q.type === "speak" ? "see" : Q.type));
+    setTimeout(() => { if (B.hearts <= 0) endFight(false, "ko"); else next(); }, 2300);
+  }
+}
+function revealSay() {
+  if (!B || B.busy) return; B.busy = true;
+  const w = B.queue[B.q].w;
+  $("#saybox").innerHTML = `<div class="big-say">${w.say}</div>${kuSpan(w.ku)}
+    <button class="speak" data-act="qspeak" aria-label="Hear it again">🔊<span>AGAIN</span></button>
+    <p class="hint">Did you say it like that?</p>
+    <div class="row" style="width:100%"><button class="btn b-purple" data-act="sayno">NOT YET</button><button class="btn b-green" data-act="sayok">✅ I GOT IT!</button></div>`;
+  setTimeout(() => speak(w, $("#saybox .speak")), 150);
+}
+function sayResult(ok) {
+  if (!B) return;
+  const Q = B.queue[B.q];
+  B.busy = true;
+  if (ok) { bump("said"); S.said[Q.w.id] = 1; hit(); setTimeout(next, 1250); }
+  else {
+    B.combo = 0; B.misses++;
+    const fb = $("#fb"); fb.className = "feedback"; fb.textContent = "No problem! Listen once more. It comes back later.";
+    speak(Q.w);
+    if (B.l.mode !== "duel") B.queue.push(makeQ(Q.w, B.l, "speak"));
+    else B.queue.push(makeQ(Q.w, B.l, "speak"));
+    setTimeout(next, 1900);
+  }
+}
+function useSuper() {
+  if (!B || B.sup < 3 || B.busy) return;
+  B.sup = 0; sfx.sup();
+  const h = B.h;
+  if (h.sup === "dmg2") B.supArmed = 2;
+  else if (h.sup === "dmg3") B.supArmed = 3;
+  else if (h.sup === "heal") B.hearts = Math.min(B.maxHearts, B.hearts + 1);
+  else if (h.sup === "time") B.time += 10;
+  else if (h.sup === "fifty") B.fifty = true;
+  toast(`⚡ ${h.sn}! ${h.sd}.`);
+  renderQ();
+}
+function next() {
+  if (!B) return;
+  if (B.hp <= 0) return endFight(true);
+  B.q++;
+  if (B.q >= B.queue.length) { const w = B.extra.shift() || pick(B.l.words); B.queue.push(makeQ(w, B.l, qType(B.l.mode))); }
+  renderQ();
+}
+function endFight(win, why) {
+  stopTimer(); stopAudio();
+  const l = B.l, h = B.h;
+  let st = 0;
+  if (win) {
+    if (l.mode === "duel") st = B.misses === 0 ? 3 : B.misses <= 2 ? 2 : 1;
+    else { const lost = B.maxHearts - B.hearts; st = lost === 0 ? 3 : lost === 1 ? 2 : 1; }
+  }
+  const prev = S.best[l.key] || 0;
+  const d = dayState();
+  let troph = win ? 6 + st * 2 + (l.mode === "boss" ? 6 : 0) : -2;
+  if (!win && S.trophies + troph < 0) troph = -S.trophies;
+  const coinBase = win ? (l.mode === "boss" ? 40 : 15) + st * 3 : 3;
+  const coins = Math.round(coinBase * (1 + (powerOf(h.id) - 1) * .1));
+  const gems = win && l.mode === "boss" ? (prev ? 5 : 10) : 0;
+  S.trophies += troph; S.coins += coins; S.gems += gems; S.plays++;
+  if (st > prev) S.best[l.key] = st;
+  if (win) {
+    bump("wins"); if (st === 3) bump("stars3");
+    if (S.lastDay !== today()) { S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = today(); }
+  }
+  bump("m_" + l.mode);
+  B.wonIds.forEach(id => S.won[id] = 1);
+  save();
+  const arenaCleared = win && l.mode === "boss" && prev === 0;
+  const ai = ARENAS.indexOf(l.arena);
+  showResult({ win, title: win ? (l.mode === "boss" ? "BOSS DEFEATED!" : "VICTORY!") : (why === "time" ? "TIME'S UP!" : "DEFEAT"),
+    sub: win ? (st === 3 ? "Perfect fight!" : "Great fight! Lose fewer hearts for 3 stars.") : "So close! Train a bit, then try again.",
+    stars: st, l, lines: [
+      ["Trophies", `${troph >= 0 ? "+" : ""}${troph} 🏆`], ["Coins", `+${coins} 🪙`], ...(gems ? [["Gems", `+${gems} 💎`]] : []),
+      ...(B.bestCombo >= 3 ? [["Best combo", "x" + B.bestCombo]] : []),
+      ...(win && S.lastDay === today() ? [["Day streak", "🔥 " + S.streak]] : [])
+    ], unlocked: arenaCleared && ai + 1 < ARENAS.length ? ARENAS[ai + 1] : null });
+  if (win) { sfx.win(); confetti(l.mode === "boss" ? 220 : 120); } else sfx.lose();
+}
+
+/* ----- Memory Match ----- */
+let M = null;
+function startMemory(l) {
+  const ws = shuffle(l.words).slice(0, 6);
+  const cards = shuffle(ws.flatMap(w => [{w, side:"pic"}, {w, side:"word"}]));
+  M = { l, cards, open:[], done:new Set(), moves:0, busy:false, t0:Date.now() };
+  renderMemory();
+}
+function renderMemory() {
+  show(`<div class="bhead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="modetag">🃏 MEMORY MATCH</span><span class="timer">${M.moves} moves</span></div>
+  <p class="sub">Match each picture with its Kurdish word. You hear the word when you find a pair.</p>
+  <div class="mgrid">${M.cards.map((c, i) => { const up = M.open.includes(i) || M.done.has(c.w.id);
+    return `<button class="mcard ${up ? "up" : ""} ${M.done.has(c.w.id) ? "done" : ""}" data-act="flip" data-i="${i}" aria-label="Card ${i + 1}">${up ? (c.side === "pic" ? `<span>${c.w.pic}</span><span class="me2">${c.w.en}</span>` : `<span class="mb">${c.w.say}</span>${kuSpan(c.w.ku, "mk")}`) : `<span class="q">?</span>`}</button>`; }).join("")}</div>`, true);
+}
+function flip(i) {
+  if (!M || M.busy) return;
+  const c = M.cards[i]; if (M.open.includes(i) || M.done.has(c.w.id)) return;
+  sfx.tap(); M.open.push(i);
+  if (c.side === "word") speak(c.w);
+  if (M.open.length === 2) {
+    M.moves++;
+    const [a, b] = M.open.map(k => M.cards[k]);
+    if (a.w.id === b.w.id) { M.done.add(a.w.id); M.open = []; renderMemory(); sfx.good(); speak(a.w); bump("correct"); S.won[a.w.id] = 1;
+      if (M.done.size === 6) setTimeout(endMemory, 900); }
+    else { M.busy = true; renderMemory(); setTimeout(() => { M.open = []; M.busy = false; renderMemory(); }, 1000); }
+  } else renderMemory();
+}
+function endMemory() {
+  const l = M.l, st = M.moves <= 9 ? 3 : M.moves <= 13 ? 2 : 1, prev = S.best[l.key] || 0;
+  const troph = 6 + st * 2, coins = 12 + st * 3;
+  S.trophies += troph; S.coins += coins; S.plays++;
+  if (st > prev) S.best[l.key] = st;
+  bump("wins"); bump("m_memory"); if (st === 3) bump("stars3");
+  if (S.lastDay !== today()) { S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = today(); }
+  save();
+  showResult({win:true, title:"ALL MATCHED!", sub:`${M.moves} moves. ${st < 3 ? "Fewer moves = more stars." : "Amazing memory!"}`, stars:st, l, lines:[["Trophies", `+${troph} 🏆`], ["Coins", `+${coins} 🪙`]]});
+  sfx.win(); confetti();
+}
+
+/* ----- Result ----- */
+function showResult(o) {
+  const ai = ARENAS.indexOf(o.l.arena), li = o.l.i;
+  const nx = li + 1 < o.l.arena.levels.length ? li + 1 : -1;
+  const canNext = nx > -1 && levelUnlocked(o.l.arena, nx);
+  show(`<section class="result">
+    <div class="banner ${o.win ? "win" : "lose"}">${o.title}</div>
+    <p class="sub">${o.sub}</p>
+    <div class="bigstars">${stars(o.stars)}</div>
+    <div class="panel loot">${o.lines.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+    ${o.unlocked ? `<div class="panel" style="width:100%;border-color:var(--gold)"><div class="t" style="font-size:22px">NEW ARENA UNLOCKED!</div><div style="font-size:40px">${o.unlocked.icon}</div><div class="t" style="font-size:20px">${o.unlocked.name}</div></div>` : ""}
+    ${roadReady() ? `<button class="btn b-gold" style="width:100%" data-tab="road">🏆 Trophy Road reward ready!</button>` : ""}
+    <div class="row" style="width:100%">
+      <button class="btn b-purple" data-act="start" data-a="${ai}" data-l="${li}">↻ AGAIN</button>
+      ${o.win && canNext ? `<button class="btn b-gold" data-act="level" data-a="${ai}" data-l="${nx}">NEXT ▶</button>` : `<button class="btn b-gold" data-act="arena" data-a="${o.unlocked ? ai + 1 : ai}">MAP</button>`}
+    </div>
+    <button class="btn b-blue sm" data-tab="lobby">🏠 Home</button>
+  </section>`, true);
+}
+
+/* ----- Boxes ----- */
+let BX = null;
+function openBox(kind, after) {
+  stopTimer();
+  const b = BOXES[kind];
+  BX = { kind, taps:0, after };
+  show(`<section class="result">
+    <div class="banner win">${b.n.toUpperCase()}</div>
+    <p class="sub">Tap the box to open it!</p>
+    <button class="box" id="box" data-act="boxtap" aria-label="Open box">${b.e}</button>
+    <div id="rewards" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
+  </section>`, true);
+}
+function boxTap() {
+  if (!BX || BX.opened) return;
+  const el = $("#box"); el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); sfx.tap();
+  if (++BX.taps < 3) return;
+  BX.opened = true;
+  const b = BOXES[BX.kind], out = [];
+  const coins = rnd(b.c[0], b.c[1]); S.coins += coins; out.push(["🪙", `${coins} coins`]);
+  const gm = BX.kind === "mega" ? rnd(5, 15) : BX.kind === "big" ? rnd(0, 3) : 0; if (gm) { S.gems += gm; out.push(["💎", `${gm} gems`]); }
+  const locked = HEROES.filter(h => !S.owned[h.id]);
+  if (locked.length && Math.random() < b.hero) {
+    const weights = {Common:5, Rare:3, Epic:2, Mythic:1, Legendary:.5};
+    let tot = locked.reduce((n, h) => n + (weights[h.r] || 1), 0), r = Math.random() * tot, got = locked[0];
+    for (const h of locked) { r -= weights[h.r] || 1; if (r <= 0) { got = h; break; } }
+    S.owned[got.id] = 1; S.power[got.id] = 1;
+    out.push([got.e, `NEW HERO: ${got.say} (${got.en})!`]);
+  } else {
+    const owned = HEROES.filter(h => S.owned[h.id]); const h = pick(owned); const bonus = rnd(10, 25); S.coins += bonus;
+    out.push([h.e, `${h.say} bonus: ${bonus} coins`]);
+  }
+  save();
+  $("#box").textContent = "✨"; sfx.win(); confetti(140);
+  $("#rewards").innerHTML = out.map(([i, t], k) => `<div class="reward" style="animation-delay:${k * .25}s"><span class="ri">${i}</span><span class="rt">${t}</span></div>`).join("") + `<button class="btn b-gold" data-act="boxdone">COLLECT</button>`;
+  renderTop();
+}
+
+/* ----- Heroes ----- */
+function renderHeroes(sel = null) {
+  if (sel) {
+    const h = HBY[sel], own = !!S.owned[h.id], p = powerOf(h.id), cost = UPCOST[p];
+    const mi = ROAD.findIndex(m => m.k === "hero" && m.id === h.id);
+    show(`<button class="btn b-purple sm back" data-act="heroback">◀ Heroes</button>
+    <section class="panel hdetail">
+      <span class="rar r-${h.r}">${h.r.toUpperCase()}</span>
+      ${avatar(h)}
+      <span class="t" style="font-size:36px">${h.say}</span>${kuSpan(h.ku)}<span class="en">= ${h.en}</span>
+      <button class="speak" data-act="hspeak" data-h="${h.id}" aria-label="Hear name">🔊<span>HEAR</span></button>
+      <div class="statrow"><span class="stat">❤️ Hearts <b>${heartsFor(h.id)}</b></span><span class="stat">⚡ Power <b>${own ? p : "-"}/5</b></span><span class="stat">🪙 Bonus <b>+${(p - 1) * 10}%</b></span></div>
+      <div class="panel" style="width:100%;background:var(--panel-3)"><div class="t" style="font-size:18px">SUPER: ${h.sn}</div><p class="sub">${h.sd}. Charge it with 3 right answers in a row.</p></div>
+      ${own ? `<div class="row" style="width:100%">${S.hero === h.id ? `<button class="btn b-green" disabled>SELECTED</button>` : `<button class="btn b-green" data-act="select" data-h="${h.id}">SELECT</button>`}
+        ${p < 5 ? `<button class="btn b-gold" data-act="upgrade" data-h="${h.id}" ${S.coins >= cost ? "" : "disabled"}>UPGRADE ${cost} 🪙</button>` : `<button class="btn b-gold" disabled>MAX POWER</button>`}</div>
+        <p class="sub">Power 3 and Power 5 each add a heart. Buy skins in the Shop.</p>`
+      : `<p class="sub">Unlock at ${ROAD[mi] ? ROAD[mi].t + " 🏆 on the Trophy Road" : "the Trophy Road"}, find it in a box, or buy it in the Shop.</p><button class="btn b-gold" data-act="buyhero" data-h="${h.id}">BUY ${HERO_PRICE[h.r]} 🪙</button>`}
+    </section>`);
+    return;
+  }
+  show(`<h1 class="t title">Heroes</h1><p class="sub">${HEROES.filter(h => S.owned[h.id]).length} of ${HEROES.length} unlocked. Every hero's name is a Kurdish animal word!</p>
+  <div class="hgrid">${HEROES.map(h => { const own = !!S.owned[h.id];
+    return `<button class="hcard ${own ? "" : "locked"} ${S.hero === h.id ? "sel" : ""}" data-act="hero" data-h="${h.id}">
+      <span class="rar r-${h.r}">${h.r.toUpperCase()}</span>
+      ${avatar(h, "sm")}
+      <span class="t hn">${h.say}</span>${kuSpan(h.ku, "hk")}<span class="he">${h.en}${own ? " · ⚡" + powerOf(h.id) : " · 🔒"}</span></button>`; }).join("")}</div>`);
+}
+
+/* ----- Road ----- */
+function renderRoad() {
+  show(`<h1 class="t title">Trophy Road</h1>
+  <div class="panel roadbar"><div style="display:flex;justify-content:space-between"><b>🏆 ${S.trophies}</b><small style="color:var(--dim)">${nextRoadText()}</small></div><div class="prog"><i style="width:${roadPct()}%"></i></div></div>
+  <div class="road">${ROAD.map((m, i) => { const got = !!S.claimed[i], ready = S.trophies >= m.t && !got;
+    const ic = m.k === "hero" ? HBY[m.id].e : m.k === "box" ? BOXES[m.b].e : m.k === "coins" ? "🪙" : "👑";
+    const tx = m.k === "hero" ? `Hero: ${HBY[m.id].say} <small style="color:var(--dim)">(${HBY[m.id].en})</small>` : m.k === "box" ? BOXES[m.b].n : m.k === "coins" ? `${m.n} coins` : `Title: ${m.n}`;
+    return `<div class="ms ${got ? "done" : ready ? "ready" : "future"}"><span class="mt">🏆${m.t}</span><span class="mi"><span>${ic}</span><span>${tx}</span></span>
+      ${got ? "✓" : ready ? `<button class="btn b-green sm" data-act="claim" data-i="${i}">CLAIM</button>` : "🔒"}</div>`; }).join("")}</div>`);
+}
+function claim(i) {
+  const m = ROAD[i]; if (S.claimed[i] || S.trophies < m.t) return;
+  S.claimed[i] = 1;
+  if (m.k === "hero") {
+    if (S.owned[m.id]) { S.coins += 100; toast(`You already have ${HBY[m.id].say}, so you get 100 coins!`); }
+    else { S.owned[m.id] = 1; S.power[m.id] = 1; toast(`New hero: ${HBY[m.id].say} (${HBY[m.id].en})!`); confetti(160); }
+    sfx.win(); save(); renderRoad();
+  } else if (m.k === "box") { save(); openBox(m.b, "road"); }
+  else if (m.k === "coins") { S.coins += m.n; sfx.coin(); save(); renderRoad(); toast(`+${m.n} coins!`); }
+  else { S.title = m.n; S.coins += 500; save(); confetti(250); sfx.win(); renderRoad(); toast(`You are the ${m.n}! +500 coins`); }
+}
+
+/* ----- Quests ----- */
+function renderQuests() {
+  const d = dayState();
+  show(`<h1 class="t title">Daily Quests</h1><p class="sub">New quests every day. Your streak: 🔥 ${streakNow()} days</p>
+  ${d.q.map(id => { const q = QUESTS.find(x => x.id === id), n = Math.min(q.goal, d.n[q.key] || 0), ok = n >= q.goal;
+    return `<div class="panel quest"><div><div class="t qt">${q.txt}</div><small>${n}/${q.goal} · reward ${q.rw} 🪙</small><div class="prog"><i style="width:${n / q.goal * 100}%"></i></div></div>
+      ${d.done[id] ? "✓" : ok ? `<button class="btn b-green sm" data-act="qclaim" data-q="${id}">CLAIM</button>` : ""}</div>`; }).join("")}
+  <div class="panel quest" style="border-color:var(--gold)"><div><div class="t qt">🧰 All 3 quests done</div><small>Reward: Big Box + 10 💎</small></div>
+    ${d.bonus ? "✓" : allQuestsDone() ? `<button class="btn b-gold sm" data-act="qbonus">OPEN</button>` : "🔒"}</div>
+  <div class="panel quest"><div><div class="t qt">🎁 Daily box</div><small>Win 1 fight today</small></div>
+    ${d.dailyBox ? "✓" : (d.n.wins || 0) >= 1 ? `<button class="btn b-gold sm" data-act="dailybox">OPEN</button>` : "🔒"}</div>`);
+}
+
+/* ----- Parent HQ ----- */
+let recTarget = null, resetArmed = false;
+function renderParent() {
+  stopTimer(); TAB = "parent";
+  const count = W.filter(w => voices[w.id]).length;
+  const where = !capsReady ? "Checking storage…" : DB ? "Recordings are saved in the game, so they play on any phone or tablet where you open it with your Claude account." : "Recordings are saved on this device. Use Export and Import below to copy them to another device.";
+  show(`<button class="btn b-purple sm back" data-tab="lobby">◀ Back to game</button>
+  <div class="parent">
+    <h1 class="t title">Parent HQ</h1>
+    <section class="panel"><h2 class="t" style="font-size:20px">Your voice is the best teacher</h2>
+      <p>No phone has a proper Sorani voice yet, so the game uses a robot voice reading the English-style spelling. Every word you record replaces the robot.</p>
+      <div class="prog"><i style="width:${count / W.length * 100}%"></i></div><p><b style="color:#fff">${count} of ${W.length}</b> words recorded. ${where}</p></section>
+    <section class="panel"><h2 class="t" style="font-size:20px">How to record</h2><ol>
+      <li>Open your phone's voice recorder (Voice Memos on iPhone, Recorder on Android).</li>
+      <li>Say one word clearly, 1 to 3 seconds. Save it.</li>
+      <li>Tap <b>Add voice</b> next to that word below and pick the recording.</li></ol>
+      <p>Tip: start with the first arena, Hello Harbor. Keep each clip under 10 seconds. M4A, MP3 and WAV all work.</p></section>
+    ${MIC_OK ? `<section class="panel" style="border-color:var(--gold)"><h2 class="t" style="font-size:20px">🎙️ Record with the microphone</h2>
+      <p>The fastest way. Pick an arena, then tap Record, say the word and tap Stop. It jumps to the next word by itself.</p>
+      <div class="chips" style="margin-top:6px">${ARENAS.map((a, i) => { const c = a.words.filter(w => voices[w.id]).length; return `<button class="btn ${c === a.words.length ? "b-purple" : "b-red"} sm" data-act="guided" data-a="${i}">${a.icon} ${a.name} ${c}/${a.words.length}</button>`; }).join("")}</div></section>` : ""}
+    ${STANDALONE ? `<section class="panel"><h2 class="t" style="font-size:20px">📲 Move recordings to another device</h2>
+      <p>Export makes one file with all your recordings. Send it to the other phone or tablet (AirDrop, WhatsApp, email), open the game there and tap Import.</p>
+      <div class="row" style="margin-top:8px"><button class="btn b-blue sm" data-act="vexport">⬆️ Export</button><button class="btn b-blue sm" data-act="vimport">⬇️ Import</button></div></section>` : ""}
+    <section class="panel" style="border-color:var(--gold)"><h2 class="t" style="font-size:20px">⚡ Quick record: a whole arena at once</h2>
+      <p>Read all the words of one arena in a single voice memo, with a 2-second pause between words. Upload it once and the game cuts it into words. About 1 minute per arena.</p>
+      <div class="chips" style="margin-top:6px">${ARENAS.map((a, i) => { const c = a.words.filter(w => voices[w.id]).length; return `<button class="btn ${c === a.words.length ? "b-purple" : "b-green"} sm" data-act="recarena" data-a="${i}">${a.icon} ${a.name} ${c}/${a.words.length}</button>`; }).join("")}</div></section>
+    ${ARENAS.map(a => { const c = a.words.filter(w => voices[w.id]).length;
+      return `<details><summary>${a.icon} ${a.name} · ${c}/${a.words.length}</summary>${a.words.map(w => `<div class="wrow"><div><div class="wk" lang="ckb">${w.ku}</div><div class="ws"><b style="color:#fff">${w.say}</b> · ${w.en}<span class="tag ${voices[w.id] ? "ok" : "no"}">${voices[w.id] ? "DAD" : "ROBOT"}</span></div></div>
+        <div class="wa"><button class="btn b-blue sm" data-act="pplay" data-w="${w.id}" aria-label="Play">▶</button>${MIC_OK ? `<button class="btn b-red sm" data-act="mic" data-w="${w.id}">🎙️</button>` : ""}<button class="btn ${voices[w.id] ? "b-purple" : "b-green"} sm" data-act="prec" data-w="${w.id}">${voices[w.id] ? "Replace" : MIC_OK ? "File" : "Add voice"}</button>${voices[w.id] ? `<button class="btn b-red sm" data-act="pdel" data-w="${w.id}" aria-label="Remove">🗑</button>` : ""}</div></div>`).join("")}</details>`; }).join("")}
+    <section class="panel"><h2 class="t" style="font-size:20px">Adam's progress</h2>
+      <p>🏆 ${S.trophies} trophies · 🪙 ${S.coins} coins · ${Object.keys(S.best).filter(k => S.best[k] >= 1).length}/${TOTAL_LEVELS} levels · ${Object.keys(S.won).length}/${W.length} words answered right · ${Object.keys(S.said).length} words said out loud · ${S.plays} games · 🔥 ${streakNow()} day streak</p>
+      <div class="switch"><p>Open every arena and level (for picking a topic yourself)</p><button class="btn ${S.unlockAll ? "b-green" : "b-purple"} sm" data-act="unlockall">${S.unlockAll ? "ON" : "OFF"}</button></div>
+      <button class="btn b-red sm" data-act="reset">${resetArmed ? "Tap again to erase everything" : "Reset progress"}</button></section>
+  </div>`);
+}
+async function storeVoice(id, url) {
+  voices[id] = url;
+  if (DB) return DB.collection("voices").doc(id).set({data:url, at:Date.now()});
+  try { await IDB.put(id, url); } catch (e) { localStorage.setItem("sher.voice." + id, url); }
+}
+async function removeVoice(id) {
+  delete voices[id];
+  if (DB) return DB.collection("voices").doc(id).delete();
+  try { await IDB.del(id); } catch (e) {} try { localStorage.removeItem("sher.voice." + id); } catch (e) {}
+}
+/* ----- Microphone recording (standalone web app) ----- */
+let MIC = null;
+async function micStart(btn, id) {
+  if (MIC) return micStop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const rec = new MediaRecorder(stream); const chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    MIC = {rec, stream, id, btn, t:setTimeout(() => micStop(), 6000)};
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, {type:rec.mimeType || "audio/webm"});
+      const m = MIC; MIC = null; clearTimeout(m.t);
+      if (blob.size < 800) { toast("That was too short. Try again."); refreshAfterMic(); return; }
+      let url = await blobUrl(blob); url = url.replace(/^data:[^;,]*/, "data:" + (blob.type.split(";")[0] || "audio/webm"));
+      try { await storeVoice(m.id, url); sfx.good(); new Audio(url).play().catch(() => {}); } catch (e) { toast("Could not save it. Try again."); }
+      refreshAfterMic(true);
+    };
+    rec.start(); btn.classList.add("recording"); btn.textContent = "■ STOP"; sfx.tap();
+  } catch (e) { toast("The microphone is blocked. Allow it in your browser settings, or use Add file."); }
+}
+function micStop() { if (MIC && MIC.rec.state !== "inactive") MIC.rec.stop(); }
+function refreshAfterMic(saved) { if (GR) { if (saved) setTimeout(() => { GR.k = Math.min(GR.list.length - 1, GR.k + (GR.auto ? 1 : 0)); renderGuided(); }, GR.auto ? 900 : 0); else renderGuided(); } else if (TAB === "parent") renderParent(); }
+/* Guided mic recording: one word at a time */
+let GR = null;
+function startGuided(ai) { const a = ARENAS[ai]; GR = {ai, list:a.words, k:Math.max(0, a.words.findIndex(w => !voices[w.id])), auto:true}; renderGuided(); }
+function renderGuided() {
+  const a = ARENAS[GR.ai], w = GR.list[GR.k], done = GR.list.filter(x => voices[x.id]).length;
+  show(`<button class="btn b-purple sm back" data-act="grback">◀ Parent HQ</button>
+  <div class="parent">
+    <h1 class="t title">${a.icon} ${a.name}</h1>
+    <div class="prog"><i style="width:${done / GR.list.length * 100}%"></i></div><p style="text-align:center">${done} of ${GR.list.length} recorded · word ${GR.k + 1}</p>
+    <article class="card"><div class="picbig">${w.pic}</div><div class="ku" style="font-size:44px">${w.ku}</div><div class="big-say" style="font-size:30px">${w.say}</div><div class="en">= ${w.en}</div>
+      <span class="tag ${voices[w.id] ? "ok" : "no"}">${voices[w.id] ? "RECORDED" : "NOT YET"}</span>
+      <button class="btn b-red micbig" data-act="mic" data-w="${w.id}">🎙️ TAP TO RECORD</button>
+      <p class="hint">Tap, say the word clearly, tap Stop. It moves to the next word by itself.</p>
+      ${voices[w.id] ? `<button class="btn b-blue sm" data-act="pplay" data-w="${w.id}">▶ Listen</button>` : ""}
+    </article>
+    <div class="row"><button class="btn b-purple" data-act="grprev" ${GR.k ? "" : "disabled"}>◀</button><button class="btn b-gold" data-act="grnext">${GR.k < GR.list.length - 1 ? "SKIP ▶" : "DONE ✓"}</button></div>
+  </div>`);
+}
+/* Export / import recordings */
+async function exportVoices() {
+  const data = JSON.stringify({app:"shayr-hero-brawl", kind:"voices", v:1, at:new Date().toISOString(), voices});
+  const blob = new Blob([data], {type:"application/json"}), name = "adam-kurdish-voices.json";
+  try {
+    const file = new File([blob], name, {type:"application/json"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:"Kurdish voices"}); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  toast("Saved adam-kurdish-voices.json");
+}
+const importInput = document.createElement("input"); importInput.type = "file"; importInput.accept = ".json,application/json"; importInput.hidden = true; document.body.appendChild(importInput);
+importInput.addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); const vs = j && j.voices; if (!vs || typeof vs !== "object") throw 0;
+    let n = 0; for (const [id, url] of Object.entries(vs)) { if (WBY[id] && typeof url === "string" && /^data:(audio|video)\/[\w.+-]+;base64,/.test(url)) { await storeVoice(id, url); n++; } }
+    toast(`Imported ${n} recordings!`); sfx.win(); renderParent();
+  } catch (err) { toast("That file is not a voices export from this game."); }
+});
+$("#voice-file").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f || !recTarget) return;
+  if (f.size > 180000) { toast("That recording is too long. Keep it under 10 seconds."); return; }
+  const r = new FileReader();
+  r.onload = async () => {
+    let url = String(r.result); if (!/^data:(audio|video)\//.test(url)) url = url.replace(/^data:[^;,]*/, "data:audio/mp4");
+    const id = recTarget;
+    try { await storeVoice(id, url); toast("Saved! Adam will hear your voice for this word."); } catch (err) { delete voices[id]; toast("Could not save it. Check your connection and try again."); }
+    if (TAB === "parent") renderParent();
+    new Audio(url).play().catch(() => {});
+  };
+  r.onerror = () => toast("Could not read that file. Try another recording.");
+  r.readAsDataURL(f);
+});
+
+/* ===== Shop data ===== */
+const SKINS = [
+  {id:"classic", n:"Classic", acc:"", g:0},
+  {id:"party", n:"Party", c:"#ff6fd0", acc:"🥳", g:20},
+  {id:"gold", n:"Golden", c:"#ffd700", acc:"👑", g:25},
+  {id:"neon", n:"Neon", c:"#3ee8ff", acc:"🕶️", g:30},
+  {id:"shadow", n:"Shadow", c:"#4a4466", acc:"🎩", g:40},
+  {id:"galaxy", n:"Galaxy", c:"#8a5cff", acc:"✨", g:60}
+];
+const EFFECTS = [
+  {id:"", n:"Hero's own", e:""}, {id:"love", n:"Hearts", e:"💖", g:15}, {id:"rainbow", n:"Rainbow", e:"🌈", g:20},
+  {id:"ice", n:"Ice", e:"❄️", g:20}, {id:"bolt", n:"Lightning", e:"⚡", g:25}, {id:"fire", n:"Fireworks", e:"🎆", g:30}
+];
+const EMOTES = ["w001", "p017", "p016", "w007", "p018", "p019", "w002", "p020", "w098", "p012", "w100", "p011"].filter(id => WBY[id]);
+const BOOSTS = {
+  heart:{n:"Extra Heart", e:"❤️", c:40, d:"+1 heart in your next fight"},
+  time:{n:"Time Boost", e:"⏱️", c:30, d:"+15 seconds in your next fight"},
+  hint:{n:"Hint", e:"🎯", c:30, d:"Removes 2 wrong answers, once"}
+};
+const HERO_PRICE = {Common:300, Rare:600, Epic:1000, Mythic:1600, Legendary:2500};
+const skinOf = h => SKINS.find(s => s.id === (S.skin[h.id] || "classic")) || SKINS[0];
+const colorOf = h => skinOf(h).c || h.c;
+const shotOf = h => { const ef = EFFECTS.find(x => x.id === S.effect); return ef && ef.e ? ef.e : h.shot; };
+function avatar(h, cls = "") { const sk = skinOf(h); return `<div class="avatar ${cls}" style="--hc:${colorOf(h)}">${h.e}${sk.acc ? `<span class="acc">${sk.acc}</span>` : ""}</div>`; }
+
+/* ----- Shop ----- */
+function dealOfDay() {
+  const d = today(), seed = [...d].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5);
+  const items = [];
+  HEROES.forEach(h => { if (!S.owned[h.id] && h.r !== "Starter") items.push({k:"hero", id:h.id}); });
+  SKINS.slice(1).forEach(s => { if (!S.ownedSkins[S.hero + ":" + s.id]) items.push({k:"skin", id:s.id}); });
+  EFFECTS.slice(1).forEach(e => { if (!S.effects[e.id]) items.push({k:"fx", id:e.id}); });
+  return items.length ? items[seed % items.length] : null;
+}
+function priceOf(it) {
+  if (it.k === "hero") return {coins:HERO_PRICE[HBY[it.id].r]};
+  if (it.k === "skin") return {gems:SKINS.find(s => s.id === it.id).g};
+  if (it.k === "fx") return {gems:EFFECTS.find(e => e.id === it.id).g};
+  return {};
+}
+const priceTxt = p => p.coins ? `${p.coins} 🪙` : `${p.gems} 💎`;
+const canPay = p => p.coins ? S.coins >= p.coins : S.gems >= p.gems;
+function pay(p) { if (!canPay(p)) { sfx.bad(); toast(p.coins ? "Not enough coins yet. Win fights to earn more!" : "Not enough gems yet. Beat bosses and 3v3 fights!"); return false; } if (p.coins) S.coins -= p.coins; else S.gems -= p.gems; sfx.coin(); return true; }
+function renderShop() {
+  const h = hero(), deal = dealOfDay(), giftDone = S.giftDay === today();
+  const dealP = deal ? priceOf(deal) : null, half = dealP ? (dealP.coins ? {coins:Math.round(dealP.coins / 2)} : {gems:Math.round(dealP.gems / 2)}) : null;
+  const dealName = deal ? (deal.k === "hero" ? `${HBY[deal.id].e} ${HBY[deal.id].say} (${HBY[deal.id].en})` : deal.k === "skin" ? `${SKINS.find(s => s.id === deal.id).acc} ${SKINS.find(s => s.id === deal.id).n} skin for ${h.say}` : `${EFFECTS.find(e => e.id === deal.id).e} ${EFFECTS.find(e => e.id === deal.id).n} attacks`) : "";
+  show(`<h1 class="t title">Shop</h1>
+  <section class="panel shoprow" style="border-color:var(--gold)"><span class="ic">🎁</span><span class="tx"><b>Free daily gift</b><small>20 coins + 3 gems, every day</small></span>
+    ${giftDone ? `<span class="btn b-purple sm" aria-disabled="true">✓ Tomorrow</span>` : `<button class="btn b-green sm" data-act="gift">FREE</button>`}</section>
+  ${deal ? `<section class="panel shoprow"><span class="ic">🔥</span><span class="tx"><b>Deal of the day · 50% off</b><small>${dealName}</small><small><s>${priceTxt(dealP)}</s></small></span><button class="btn b-gold sm" data-act="buydeal">${priceTxt(half)}</button></section>` : ""}
+
+  <h2 class="t shoph">📦 Boxes</h2>
+  <div class="sgrid">
+    <button class="sitem" data-act="buybox" data-b="big"><span class="se">🧰</span><b>Big Box</b><small>Coins, maybe a hero</small><span class="btn b-gold sm">150 🪙</span></button>
+    <button class="sitem" data-act="buybox" data-b="mega"><span class="se">💎</span><b>Mega Box</b><small>Lots of coins, gems, big hero chance</small><span class="btn b-gold sm">30 💎</span></button>
+  </div>
+
+  <h2 class="t shoph">⚡ Power-ups</h2>
+  <div class="sgrid">${Object.entries(BOOSTS).map(([id, b]) => `<button class="sitem" data-act="buyboost" data-id="${id}"><span class="se">${b.e}</span><b>${b.n}</b><small>${b.d}</small><small>You have: ${S.boosts[id] || 0}</small><span class="btn b-gold sm">${b.c} 🪙</span></button>`).join("")}</div>
+
+  <h2 class="t shoph">🦸 Heroes</h2>
+  <div class="sgrid">${HEROES.filter(x => x.r !== "Starter").map(x => `<button class="sitem ${S.owned[x.id] ? "owned" : ""}" data-act="${S.owned[x.id] ? "hero" : "buyhero"}" data-h="${x.id}">${avatar(x, "sm")}<b>${x.say}</b>${kuSpan(x.ku, "sk")}<small>${x.en} · ${x.r}</small>${S.owned[x.id] ? `<span class="btn b-purple sm">OWNED</span>` : `<span class="btn b-gold sm">${HERO_PRICE[x.r]} 🪙</span>`}</button>`).join("")}</div>
+
+  <h2 class="t shoph">👕 Skins for ${h.say}</h2>
+  <p class="sub">Change hero on the Heroes tab to shop skins for another hero.</p>
+  <div class="sgrid">${SKINS.map(s => { const key = h.id + ":" + s.id, own = s.id === "classic" || S.ownedSkins[key], on = (S.skin[h.id] || "classic") === s.id;
+    return `<button class="sitem ${on ? "on" : ""}" data-act="skin" data-s="${s.id}"><div class="avatar sm" style="--hc:${s.c || h.c}">${h.e}${s.acc ? `<span class="acc">${s.acc}</span>` : ""}</div><b>${s.n}</b>${on ? `<span class="btn b-green sm">WEARING</span>` : own ? `<span class="btn b-blue sm">WEAR</span>` : `<span class="btn b-gold sm">${s.g} 💎</span>`}</button>`; }).join("")}</div>
+
+  <h2 class="t shoph">✨ Attack effects</h2>
+  <div class="sgrid">${EFFECTS.map(e => { const own = !e.id || S.effects[e.id], on = (S.effect || "") === e.id;
+    return `<button class="sitem ${on ? "on" : ""}" data-act="effect" data-e="${e.id}"><span class="se">${e.e || h.shot}</span><b>${e.n}</b>${on ? `<span class="btn b-green sm">ON</span>` : own ? `<span class="btn b-blue sm">USE</span>` : `<span class="btn b-gold sm">${e.g} 💎</span>`}</button>`; }).join("")}</div>
+
+  <h2 class="t shoph">💬 Kurdish emotes</h2>
+  <p class="sub">Use them in fights. Your hero says the word out loud!</p>
+  <div class="sgrid">${EMOTES.map((id, i) => { const w = WBY[id], own = i === 0 || S.emotes[id];
+    return `<button class="sitem ${own ? "owned" : ""}" data-act="${own ? "emoplay" : "buyemote"}" data-w="${id}"><span class="se">${w.pic}</span><b>${w.say}</b>${kuSpan(w.ku, "sk")}<small>${w.en}</small>${own ? `<span class="btn b-blue sm">🔊 HEAR</span>` : `<span class="btn b-gold sm">60 🪙</span>`}</button>`; }).join("")}</div>`);
+}
+function shopAction(act, b) {
+  const h = hero();
+  if (act === "gift") { if (S.giftDay !== today()) { S.giftDay = today(); S.coins += 20; S.gems += 3; save(); sfx.coin(); confetti(60); toast("+20 coins and +3 gems!"); renderShop(); } }
+  else if (act === "buydeal") {
+    const deal = dealOfDay(); if (!deal) return;
+    const p = priceOf(deal), half = p.coins ? {coins:Math.round(p.coins / 2)} : {gems:Math.round(p.gems / 2)};
+    if (!pay(half)) return;
+    if (deal.k === "hero") { S.owned[deal.id] = 1; S.power[deal.id] = 1; toast(`New hero: ${HBY[deal.id].say}!`); }
+    else if (deal.k === "skin") { S.ownedSkins[S.hero + ":" + deal.id] = 1; S.skin[S.hero] = deal.id; toast("New skin on!"); }
+    else { S.effects[deal.id] = 1; S.effect = deal.id; toast("New attack effect on!"); }
+    confetti(100); save(); renderShop();
+  }
+  else if (act === "buybox") { const k = b.dataset.b, p = k === "big" ? {coins:150} : {gems:30}; if (pay(p)) { save(); openBox(k, "shop"); } }
+  else if (act === "buyboost") { const id = b.dataset.id; if (pay({coins:BOOSTS[id].c})) { S.boosts[id] = (S.boosts[id] || 0) + 1; save(); toast(`${BOOSTS[id].n} ready for your next fight!`); renderShop(); } }
+  else if (act === "buyhero") { const x = HBY[b.dataset.h]; if (S.owned[x.id]) return; if (pay({coins:HERO_PRICE[x.r]})) { S.owned[x.id] = 1; S.power[x.id] = 1; save(); confetti(160); sfx.win(); toast(`New hero: ${x.say} (${x.en})!`); renderShop(); } }
+  else if (act === "skin") { const s = SKINS.find(x => x.id === b.dataset.s), key = h.id + ":" + s.id; if (s.id !== "classic" && !S.ownedSkins[key]) { if (!pay({gems:s.g})) return; S.ownedSkins[key] = 1; confetti(80); } S.skin[h.id] = s.id; save(); renderShop(); }
+  else if (act === "effect") { const e = EFFECTS.find(x => x.id === b.dataset.e); if (e.id && !S.effects[e.id]) { if (!pay({gems:e.g})) return; S.effects[e.id] = 1; confetti(80); } S.effect = e.id; save(); renderShop(); }
+  else if (act === "buyemote") { const id = b.dataset.w; if (pay({coins:60})) { S.emotes[id] = 1; save(); speak(WBY[id]); toast(`New emote: ${WBY[id].say}!`); renderShop(); } }
+  else if (act === "emoplay") speak(WBY[b.dataset.w], b.querySelector(".btn"));
+}
+const ownedEmotes = () => EMOTES.filter((id, i) => i === 0 || S.emotes[id]);
+function emoteBar() { return `<div class="emobar" id="emobar" hidden>${ownedEmotes().map(id => `<button class="emo" data-act="emote" data-w="${id}">${WBY[id].pic}<small>${WBY[id].say}</small></button>`).join("")}</div>`; }
+function showEmote(id, anchorSel) {
+  const w = WBY[id]; speak(w);
+  const host = $(anchorSel); if (!host) return;
+  const bub = document.createElement("div"); bub.className = "bubble"; bub.innerHTML = `${w.pic} <b>${w.say}</b> ${kuSpan(w.ku, "")}`;
+  host.appendChild(bub); setTimeout(() => bub.remove(), 2600);
+  const eb = $("#emobar"); if (eb) eb.hidden = true;
+}
+
+/* ===== 3v3 Team Brawl ===== */
+const WORLD = {w:400, h:340};
+const ROCKS = [{x:110, y:48, w:42, h:42}, {x:248, y:250, w:42, h:42}, {x:180, y:148, w:40, h:44}, {x:96, y:250, w:34, h:34}, {x:270, y:56, w:34, h:34}];
+const BUSHES = [{x:30, y:20, r:22}, {x:370, y:320, r:22}, {x:205, y:40, r:18}, {x:195, y:300, r:18}];
+let BR = null;
+function brawlWords() { const ws = W.filter(w => S.seen[w.id] || S.won[w.id]); return ws.length >= 8 ? ws : ARENAS[0].words.concat(ARENAS[1].words); }
+function startBrawl() {
+  stopTimer(); stopAudio(); closeSheet();
+  const h = hero();
+  const allies = shuffle(HEROES.filter(x => x.id !== h.id)).slice(0, 2);
+  const foes = shuffle([{n:"Mute Bot", e:"🤖"}, {n:"Glitch", e:"👾"}, {n:"Grumpus", e:"👹"}, {n:"Ghosty", e:"👻"}, {n:"Zom", e:"🧟"}, {n:"Rex", e:"🦖"}]).slice(0, 3);
+  const mk = (team, x, y, look, me) => ({team, me, x, y, sx:x, sy:y, max:me ? 8 + (powerOf(h.id) - 1) : 6, hp:0, e:look.e, n:me ? look.say : (look.say || look.n), c:team === 0 ? (me ? colorOf(h) : look.c) : "#ff4f5e", acc:me ? skinOf(h).acc : "", cd:1.5 + Math.random(), tx:x, ty:y, dead:0, str:Math.random() < .5 ? 1 : -1, strT:0, bubble:null});
+  const units = [mk(0, 50, 170, h, true), mk(0, 50, 90, allies[0], false), mk(0, 50, 250, allies[1], false), mk(1, 350, 90, foes[0], false), mk(1, 350, 170, foes[1], false), mk(1, 350, 250, foes[2], false)];
+  units.forEach(u => u.hp = u.max);
+  BR = {h, units, bullets:[], fx:[], score:[0, 0], goal:6, time:120, ammo:3, sup:0, words:brawlWords(), q:null, qn:0, lock:0, over:false, last:performance.now(), raf:0, correct:0, wonIds:[]};
+  const boostT = S.boosts.time > 0; if (boostT) { S.boosts.time--; BR.time += 15; }
+  if (S.boosts.heart > 0) { S.boosts.heart--; units[0].max += 2; units[0].hp = units[0].max; }
+  save();
+  show(`<div class="bhead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="score"><span class="blue">${BR.score[0]}</span> : <span class="red">${BR.score[1]}</span></span><span class="timer" id="timer">${fmtTime(BR.time)}</span><button class="x" data-act="emotes" aria-label="Emotes">💬</button></div>
+  <p class="hint" style="text-align:center">First team to ${BR.goal} knockouts wins. Tap the arena to move. Answer Kurdish questions to load ammo!</p>
+  <div class="arenawrap" id="arenawrap"><canvas id="arena" aria-label="3v3 arena"></canvas>${emoteBar()}</div>
+  <div class="ctrl"><span class="ammo" id="ammo"></span><button class="btn b-red" data-act="fire">🎯 ATTACK</button><button class="btn b-gold" id="supbtn" data-act="brsuper" disabled>⚡ SUPER</button></div>
+  <div class="panel bq" id="bq"></div>`, true);
+  const cvA = $("#arena"); sizeArena(cvA);
+  cvA.addEventListener("pointerdown", arenaPoint); cvA.addEventListener("pointermove", e => { if (e.buttons) arenaPoint(e); });
+  nextBQ(); updCtrl();
+  setTimeout(() => { const ally = BR && BR.units[1]; if (ally) { ally.bubble = {w:WBY.w001, t:2.2}; } }, 600);
+  BR.raf = requestAnimationFrame(brLoop);
+}
+function sizeArena(c) { const wrap = $("#arenawrap"); const w = Math.min(wrap.clientWidth, 540); const dpr = devicePixelRatio || 1; c.style.width = w + "px"; c.style.height = (w * WORLD.h / WORLD.w) + "px"; c.width = w * dpr; c.height = w * WORLD.h / WORLD.w * dpr; BR.scale = c.width / WORLD.w; }
+function arenaPoint(e) { if (!BR) return; const r = e.currentTarget.getBoundingClientRect(); const me = BR.units[0]; me.tx = (e.clientX - r.left) / r.width * WORLD.w; me.ty = (e.clientY - r.top) / r.height * WORLD.h; }
+function collide(u) {
+  u.x = Math.max(14, Math.min(WORLD.w - 14, u.x)); u.y = Math.max(14, Math.min(WORLD.h - 14, u.y));
+  ROCKS.forEach(r => { const cx = Math.max(r.x, Math.min(u.x, r.x + r.w)), cy = Math.max(r.y, Math.min(u.y, r.y + r.h)); const dx = u.x - cx, dy = u.y - cy, d = Math.hypot(dx, dy); if (d < 15) { if (d === 0) { u.x += 15; return; } u.x = cx + dx / d * 15; u.y = cy + dy / d * 15; } });
+}
+const inRock = (x, y) => ROCKS.some(r => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h);
+const alive = u => u.dead <= 0;
+function nearestFoe(u, maxD = 1e9) { let best = null, bd = maxD; BR.units.forEach(v => { if (v.team !== u.team && alive(v)) { const d = Math.hypot(v.x - u.x, v.y - u.y); if (d < bd) { bd = d; best = v; } } }); return best; }
+function fireAt(u, t, dmg, jitter, emoji) {
+  const a = Math.atan2(t.y - u.y, t.x - u.x) + (Math.random() - .5) * jitter;
+  BR.bullets.push({x:u.x, y:u.y, vx:Math.cos(a) * (u.me ? 310 : 240), vy:Math.sin(a) * (u.me ? 310 : 240), team:u.team, dmg, life:.85, e:emoji, me:u.me});
+}
+function brLoop(t) {
+  if (!BR || BR.over) return;
+  const dt = Math.min(.05, (t - BR.last) / 1000); BR.last = t;
+  if (!document.hidden) { brStep(dt); brDraw(); }
+  BR.raf = requestAnimationFrame(brLoop);
+}
+function brStep(dt) {
+  BR.time -= dt; BR.lock = Math.max(0, BR.lock - dt);
+  const tm = $("#timer"); if (tm) { tm.textContent = fmtTime(Math.max(0, BR.time)); tm.classList.toggle("low", BR.time <= 15); }
+  if (BR.time <= 0) return endBrawl();
+  BR.units.forEach(u => {
+    if (u.bubble) { u.bubble.t -= dt; if (u.bubble.t <= 0) u.bubble = null; }
+    if (!alive(u)) { u.dead -= dt; if (u.dead <= 0) { u.hp = u.max; u.x = u.sx; u.y = u.sy; u.tx = u.sx; u.ty = u.sy; } return; }
+    if (u.me) {
+      const dx = u.tx - u.x, dy = u.ty - u.y, d = Math.hypot(dx, dy);
+      if (d > 3) { const sp = 100 * dt; u.x += dx / d * Math.min(sp, d); u.y += dy / d * Math.min(sp, d); }
+    } else {
+      const tg = nearestFoe(u);
+      if (tg) {
+        const dx = tg.x - u.x, dy = tg.y - u.y, d = Math.hypot(dx, dy) || 1;
+        u.strT -= dt; if (u.strT <= 0) { u.strT = 1 + Math.random() * 1.5; u.str = -u.str; }
+        let mx = 0, my = 0;
+        if (d > 150) { mx = dx / d; my = dy / d; } else if (d < 95) { mx = -dx / d; my = -dy / d; } else { mx = -dy / d * u.str; my = dx / d * u.str; }
+        const sp = (u.team === 1 ? 62 : 70) * dt; u.x += mx * sp; u.y += my * sp;
+        u.cd -= dt;
+        if (u.cd <= 0 && d < 210) { fireAt(u, tg, 1, u.team === 1 ? .35 : .25, null); u.cd = u.team === 1 ? 1.5 + Math.random() * .9 : 1.7 + Math.random() * .9; }
+      }
+    }
+    collide(u);
+  });
+  BR.bullets.forEach(b => {
+    b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+    if (inRock(b.x, b.y) || b.x < 0 || b.x > WORLD.w || b.y < 0 || b.y > WORLD.h) b.life = 0;
+    if (b.life <= 0) return;
+    for (const u of BR.units) {
+      if (u.team === b.team || !alive(u)) continue;
+      if (Math.hypot(u.x - b.x, u.y - b.y) < 17) { b.life = 0; damage(u, b.dmg, b.team); break; }
+    }
+  });
+  BR.bullets = BR.bullets.filter(b => b.life > 0);
+  BR.fx.forEach(f => f.t -= dt); BR.fx = BR.fx.filter(f => f.t > 0);
+}
+function damage(u, dmg, byTeam) {
+  u.hp -= dmg; BR.fx.push({x:u.x, y:u.y - 20, t:.7, txt:"-" + dmg, c:byTeam === 0 ? "#ffd23f" : "#ff8f99"});
+  if (u.me) sfx.bad(); else if (byTeam === 0) tone(300, .06, "square", .03);
+  if (u.hp <= 0) {
+    u.dead = 3; u.hp = 0; BR.score[byTeam]++;
+    BR.fx.push({x:u.x, y:u.y, t:.6, boom:1});
+    tone(120, .35, "sawtooth", .05);
+    const sc = document.querySelector(".score"); if (sc) sc.innerHTML = `<span class="blue">${BR.score[0]}</span> : <span class="red">${BR.score[1]}</span>`;
+    if (byTeam === 0 && Math.random() < .6) { const ally = BR.units.find(v => v.team === 0 && !v.me && alive(v)); if (ally) ally.bubble = {w:WBY[pick(["p017", "p016", "w007"].filter(i => WBY[i]))], t:2}; }
+    if (BR.score[byTeam] >= BR.goal) setTimeout(endBrawl, 400);
+  }
+}
+function brDraw() {
+  const c = $("#arena"); if (!c) return; const g = c.getContext("2d"), s = BR.scale;
+  g.setTransform(s, 0, 0, s, 0, 0);
+  for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "#4cc94a" : "#58d655"; g.fillRect(0, i * 34, WORLD.w, 34); }
+  g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, 0, 70, WORLD.h); g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(WORLD.w - 70, 0, 70, WORLD.h);
+  BUSHES.forEach(b => { g.fillStyle = "#2e9e3a"; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; g.stroke(); });
+  ROCKS.forEach(r => { g.fillStyle = "#c98b4b"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3; roundRect(g, r.x, r.y, r.w, r.h, 6); g.fill(); g.stroke(); g.strokeStyle = "rgba(26,15,61,.35)"; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x + 4, r.y + 4); g.lineTo(r.x + r.w - 4, r.y + r.h - 4); g.moveTo(r.x + r.w - 4, r.y + 4); g.lineTo(r.x + 4, r.y + r.h - 4); g.stroke(); });
+  const me = BR.units[0];
+  if (alive(me) && Math.hypot(me.tx - me.x, me.ty - me.y) > 4) { g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 2; g.beginPath(); g.arc(me.tx, me.ty, 7, 0, 7); g.stroke(); }
+  g.textAlign = "center"; g.textBaseline = "middle";
+  BR.units.forEach(u => {
+    if (!alive(u)) { g.globalAlpha = .5; g.font = "12px Lilita One, sans-serif"; g.fillStyle = "#fff"; g.fillText("💤 " + Math.ceil(u.dead), u.sx, u.sy); g.globalAlpha = 1; return; }
+    g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(u.x, u.y + 14, 14, 5, 0, 0, 7); g.fill();
+    g.fillStyle = u.team === 0 ? (u.me ? u.c : "#38a7ff") : "#ff4f5e"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3;
+    g.beginPath(); g.arc(u.x, u.y, 15, 0, 7); g.fill(); g.stroke();
+    if (u.me) { g.strokeStyle = "#ffd23f"; g.lineWidth = 3; g.beginPath(); g.arc(u.x, u.y, 19, 0, 7); g.stroke(); }
+    g.font = "20px serif"; g.fillText(u.e, u.x, u.y + 1);
+    if (u.acc) { g.font = "11px serif"; g.fillText(u.acc, u.x + 11, u.y - 13); }
+    const bw = 30; g.fillStyle = "#0e0726"; g.fillRect(u.x - bw / 2, u.y - 27, bw, 5); g.fillStyle = u.team === 0 ? "#5ee05a" : "#ff4f5e"; g.fillRect(u.x - bw / 2, u.y - 27, bw * u.hp / u.max, 5);
+    if (u.bubble) { const txt = u.bubble.w.say.replace(/‑/g, "-"); g.font = "bold 11px Nunito, sans-serif"; const tw = g.measureText(txt).width + 26; g.fillStyle = "#fff"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; roundRect(g, u.x - tw / 2, u.y - 50, tw, 18, 8); g.fill(); g.stroke(); g.fillStyle = "#1a0f3d"; g.fillText(u.bubble.w.pic + " " + txt, u.x, u.y - 41); }
+  });
+  BR.bullets.forEach(b => { if (b.e) { g.font = "16px serif"; g.fillText(b.e, b.x, b.y); } else { g.fillStyle = b.team === 0 ? "#bfe6ff" : "#ffb3ba"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 1.5; g.beginPath(); g.arc(b.x, b.y, 4, 0, 7); g.fill(); g.stroke(); } });
+  BR.fx.forEach(f => { if (f.boom) { g.globalAlpha = f.t / .6; g.strokeStyle = "#ffd23f"; g.lineWidth = 4; g.beginPath(); g.arc(f.x, f.y, (1 - f.t / .6) * 34 + 6, 0, 7); g.stroke(); g.globalAlpha = 1; } else if (f.ring) { g.globalAlpha = f.t / .8; g.strokeStyle = "#fff27a"; g.lineWidth = 6; g.beginPath(); g.arc(f.x, f.y, (1 - f.t / .8) * 160, 0, 7); g.stroke(); g.globalAlpha = 1; } else { g.font = "16px Lilita One, sans-serif"; g.fillStyle = f.c; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3; const yy = f.y - (1 - f.t / .7) * 18; g.strokeText(f.txt, f.x, yy); g.fillText(f.txt, f.x, yy); } });
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function updCtrl() {
+  if (!BR) return;
+  const a = $("#ammo"); if (a) a.innerHTML = [0, 1, 2].map(i => `<i class="${i < BR.ammo ? "on" : ""}"></i>`).join("") + `<small>AMMO</small>`;
+  const sb = $("#supbtn"); if (sb) { sb.disabled = BR.sup < 3; sb.textContent = BR.sup >= 3 ? `⚡ ${BR.h.sn}` : `⚡ SUPER ${BR.sup}/3`; }
+}
+function brFire() {
+  if (!BR || BR.over) return; const me = BR.units[0];
+  if (!alive(me)) { toast("Wait for your hero to come back!"); return; }
+  if (BR.ammo <= 0) { sfx.bad(); toast("No ammo! Answer a Kurdish question to reload."); return; }
+  const t = nearestFoe(me, 230); if (!t) { toast("Get closer to an enemy!"); return; }
+  BR.ammo--; fireAt(me, t, 2, .08, shotOf(BR.h)); sfx.shoot(); updCtrl();
+}
+function brSuper() {
+  if (!BR || BR.sup < 3) return; const me = BR.units[0]; if (!alive(me)) return;
+  BR.sup = 0; sfx.sup();
+  const dmg = BR.h.sup === "dmg3" ? 5 : BR.h.sup === "dmg2" ? 4 : 3;
+  BR.fx.push({x:me.x, y:me.y, t:.8, ring:1});
+  BR.units.forEach(u => { if (u.team === 1 && alive(u) && Math.hypot(u.x - me.x, u.y - me.y) < 165) damage(u, dmg, 0); });
+  if (BR.h.sup === "heal") BR.units.forEach(u => { if (u.team === 0 && alive(u)) u.hp = u.max; });
+  if (BR.h.sup === "time" || BR.h.sup === "fifty") BR.ammo = 3;
+  toast(`⚡ ${BR.h.sn}!`); updCtrl();
+}
+function nextBQ() {
+  if (!BR) return;
+  BR.qn++;
+  const w = pick(BR.words), type = BR.qn % 4 === 0 ? "speak" : pick(["see", "hear", "see"]);
+  const others = shuffle(BR.words.filter(x => x.id !== w.id && x.en !== w.en && x.pic !== w.pic)).slice(0, 3);
+  BR.q = {w, type, opts:shuffle([w, ...others])};
+  const el = $("#bq"); if (!el) return;
+  if (type === "speak") {
+    el.innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><b>Say “${w.en}” out loud!</b></div><button class="btn b-green" style="width:100%" data-act="bqsay">🗣️ I SAID IT! (+Super)</button>`;
+  } else if (type === "see") {
+    el.innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><b>How do you say “${w.en}”?</b></div><div class="bqo">${BR.q.opts.map((o, j) => `<button class="opt" data-act="bqans" data-j="${j}" data-id="${o.id}"><span class="o-big" style="font-size:17px">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join("")}</div>`;
+  } else {
+    el.innerHTML = `<div class="bqp"><button class="speak mini" data-act="bqspeak" aria-label="Hear it">🔊</button><b>Which one did you hear?</b></div><div class="bqo">${BR.q.opts.map((o, j) => `<button class="opt" data-act="bqans" data-j="${j}" data-id="${o.id}"><span class="o-pic" style="font-size:30px">${o.pic}</span><span class="o-sm">${o.en}</span></button>`).join("")}</div>`;
+    setTimeout(() => BR && BR.q && BR.q.w === w && speak(w), 200);
+  }
+}
+function bqAnswer(j) {
+  if (!BR || BR.lock > 0 || BR.over) return;
+  const Q = BR.q, o = Q.opts[j], btns = document.querySelectorAll("#bq .opt");
+  if (o.id === Q.w.id) {
+    btns[j].classList.add("right"); sfx.good(); BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 1); BR.correct++; bump("correct");
+    if (!BR.wonIds.includes(Q.w.id)) BR.wonIds.push(Q.w.id);
+    speak(Q.w); updCtrl(); BR.lock = .5; setTimeout(nextBQ, 600);
+  } else {
+    btns[j].classList.add("wrong"); const ri = Q.opts.findIndex(x => x.id === Q.w.id); btns[ri].classList.add("right"); sfx.bad();
+    BR.lock = 2; speak(Q.w);
+    const el = $("#bq"); el.insertAdjacentHTML("afterbegin", `<div class="jam">Jammed! It was “${Q.w.say}” (${Q.w.ku})</div>`);
+    setTimeout(nextBQ, 2100);
+  }
+}
+function bqSay() {
+  if (!BR || BR.lock > 0) return; const w = BR.q.w; BR.lock = 1.2;
+  speak(w); S.said[w.id] = 1; bump("said");
+  $("#bq").innerHTML = `<div class="bqp"><span class="bqpic">${w.pic}</span><span><b class="o-big" style="font-size:24px;color:var(--gold)">${w.say}</b> ${kuSpan(w.ku, "o-ku")}</span></div><p class="hint" style="text-align:center">That's how it sounds! +1 ammo, +2 Super</p>`;
+  BR.ammo = Math.min(3, BR.ammo + 1); BR.sup = Math.min(3, BR.sup + 2); updCtrl(); sfx.good();
+  setTimeout(nextBQ, 1800);
+}
+function stopBrawl() { if (BR) { BR.over = true; cancelAnimationFrame(BR.raf); } }
+function endBrawl() {
+  if (!BR || BR.over) return; stopBrawl(); stopAudio();
+  const [a, b] = BR.score, res = a > b ? "win" : a < b ? "lose" : "draw";
+  let troph = res === "win" ? 10 : res === "draw" ? 2 : -3; if (S.trophies + troph < 0) troph = -S.trophies;
+  const coins = res === "win" ? 25 : res === "draw" ? 10 : 5, gems = res === "win" ? 3 : 0;
+  S.trophies += troph; S.coins += coins; S.gems += gems; S.plays++;
+  bump("m_3v3"); if (res === "win") { bump("wins"); bump("brawlwins"); if (S.lastDay !== today()) { S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = today(); } }
+  BR.wonIds.forEach(id => S.won[id] = 1);
+  save();
+  show(`<section class="result">
+    <div class="banner ${res === "lose" ? "lose" : "win"}">${res === "win" ? "VICTORY!" : res === "draw" ? "DRAW!" : "DEFEAT"}</div>
+    <p class="sub">Blue ${a} : ${b} Red · ${BR.correct} Kurdish answers right</p>
+    <div style="font-size:60px">${res === "win" ? "🏆" : res === "draw" ? "🤝" : "💨"}</div>
+    <div class="panel loot"><div><span>Trophies</span><b>${troph >= 0 ? "+" : ""}${troph} 🏆</b></div><div><span>Coins</span><b>+${coins} 🪙</b></div>${gems ? `<div><span>Gems</span><b>+${gems} 💎</b></div>` : ""}</div>
+    ${roadReady() ? `<button class="btn b-gold" style="width:100%" data-tab="road">🏆 Trophy Road reward ready!</button>` : ""}
+    <div class="row" style="width:100%"><button class="btn b-purple" data-tab="lobby">🏠 HOME</button><button class="btn b-gold" data-act="brawl">PLAY AGAIN</button></div>
+  </section>`, true);
+  if (res === "win") { sfx.win(); confetti(180); } else if (res === "lose") sfx.lose();
+}
+
+/* ===== Quick record (Parent HQ) ===== */
+let REC = null;
+function renderRecArena(ai) {
+  stopTimer(); TAB = "parent";
+  const a = ARENAS[ai]; REC = {ai, words:a.words, segs:null, gap:.45, data:null, sr:0, use:[]};
+  show(`<button class="btn b-purple sm back" data-act="recback">◀ Parent HQ</button>
+  <div class="parent">
+    <h1 class="t title">${a.icon} Record ${a.name}</h1>
+    <section class="panel"><h2 class="t" style="font-size:19px">1. Record one voice memo</h2>
+      <p>Open your voice recorder and read these ${a.words.length} words in this order. <b style="color:#fff">Wait about 2 seconds between words.</b> It takes about a minute.</p></section>
+    <section class="panel"><ol class="readlist">${a.words.map(w => `<li><span class="wk" lang="ckb">${w.ku}</span> <small>${w.say} · ${w.en}</small></li>`).join("")}</ol></section>
+    <section class="panel"><h2 class="t" style="font-size:19px">2. Upload it</h2><p>The game cuts it into words for you. You can listen to each one before saving.</p>
+      <button class="btn b-green" data-act="recpick">🎙️ Choose the recording</button><div id="recout"></div></section>
+  </div>`);
+}
+const longInput = document.createElement("input"); longInput.type = "file"; longInput.accept = "audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm"; longInput.hidden = true; document.body.appendChild(longInput);
+longInput.addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !REC) return;
+  const out = $("#recout"); out.innerHTML = `<p>Reading the recording…</p>`;
+  try {
+    const AC2 = window.AudioContext || window.webkitAudioContext; const ac = new AC2();
+    const ab = await ac.decodeAudioData(await f.arrayBuffer());
+    const ch = ab.getChannelData(0); let data = ch;
+    if (ab.numberOfChannels > 1) { const c2 = ab.getChannelData(1); data = new Float32Array(ch.length); for (let i = 0; i < ch.length; i++) data[i] = (ch[i] + c2[i]) / 2; }
+    REC.data = data; REC.sr = ab.sampleRate; ac.close && ac.close();
+    splitRec();
+  } catch (err) { out.innerHTML = `<p>Could not read that file. Try saving it as M4A, MP3 or WAV and upload again.</p>`; }
+});
+function segmentAudio(data, sr, gap) {
+  const fl = Math.floor(sr * .02), n = Math.floor(data.length / fl), rms = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let k = i * fl; k < (i + 1) * fl; k++) s += data[k] * data[k]; rms[i] = Math.sqrt(s / fl); }
+  const sorted = Array.from(rms).sort((a, b) => a - b), floor = sorted[Math.floor(n * .1)] || 0, peak = sorted[Math.floor(n * .98)] || 0;
+  const thr = Math.max(floor * 2.5, floor + (peak - floor) * .12, .004);
+  const segs = []; let on = false, st = 0, lastV = 0;
+  for (let i = 0; i < n; i++) { if (rms[i] > thr) { if (!on) { on = true; st = i; } lastV = i; } else if (on && (i - lastV) * .02 > gap) { segs.push([st, lastV]); on = false; } }
+  if (on) segs.push([st, lastV]);
+  return segs.filter(([a, b]) => (b - a + 1) * .02 >= .18).map(([a, b]) => [Math.max(0, (a - 6) * fl), Math.min(data.length, (b + 9) * fl)]);
+}
+function wavBlob(data, sr, a, b) {
+  const out = 16000, len = Math.floor((b - a) * out / sr); let peak = 0;
+  for (let i = a; i < b; i++) peak = Math.max(peak, Math.abs(data[i]));
+  const gain = Math.min(4, .9 / (peak || 1)), pcm = new Int16Array(len);
+  for (let i = 0; i < len; i++) { const s = data[a + Math.floor(i * sr / out)] * gain; pcm[i] = Math.max(-1, Math.min(1, s)) * 32767; }
+  const buf = new ArrayBuffer(44), v = new DataView(buf), ws = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  ws(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, out, true); v.setUint32(28, out * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, "data"); v.setUint32(40, len * 2, true);
+  return new Blob([buf, pcm], {type:"audio/wav"});
+}
+const blobUrl = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(b); });
+function splitRec() {
+  REC.segs = segmentAudio(REC.data, REC.sr, REC.gap);
+  const n = REC.segs.length, m = REC.words.length;
+  REC.use = REC.words.map((_, i) => i < n);
+  $("#recout").innerHTML = `
+    <p style="margin-top:10px">${n === m ? `✅ Found <b style="color:#fff">${n} words</b>, a perfect match. Listen to a few, then save.` : `⚠️ Found <b style="color:#fff">${n} clips</b> for <b style="color:#fff">${m} words</b>. Try the buttons below until it says ${m}, or record again with longer pauses.`}</p>
+    ${n !== m ? `<div class="row" style="margin:8px 0"><button class="btn b-blue sm" data-act="recgap" data-d="-1">Split more</button><button class="btn b-blue sm" data-act="recgap" data-d="1">Split less</button></div>` : ""}
+    ${REC.words.map((w, i) => `<div class="wrow"><div><div class="wk" lang="ckb">${w.ku}</div><div class="ws">${i + 1}. ${w.say} · ${w.en}</div></div>
+      <div class="wa">${i < n ? `<button class="btn b-blue sm" data-act="recplay" data-i="${i}">▶</button><button class="btn ${REC.use[i] ? "b-green" : "b-purple"} sm" data-act="recuse" data-i="${i}">${REC.use[i] ? "✓ Keep" : "Skip"}</button>` : `<span class="tag no">NO CLIP</span>`}</div></div>`).join("")}
+    <button class="btn b-gold" style="width:100%;margin-top:10px" data-act="recsave">SAVE ${REC.use.filter(Boolean).length} WORDS</button>`;
+}
+function recAction(act, b) {
+  if (act === "recpick") longInput.click();
+  else if (act === "recback") { REC = null; renderParent(); }
+  else if (act === "recgap") { const gaps = [.25, .35, .45, .6, .8, 1.1]; let i = gaps.indexOf(REC.gap); i = Math.max(0, Math.min(gaps.length - 1, i + (+b.dataset.d))); REC.gap = gaps[i]; splitRec(); }
+  else if (act === "recplay") { const [a, c] = REC.segs[+b.dataset.i]; stopAudio(); curAudio = new Audio(URL.createObjectURL(wavBlob(REC.data, REC.sr, a, c))); curAudio.play().catch(() => {}); }
+  else if (act === "recuse") { const i = +b.dataset.i; REC.use[i] = !REC.use[i]; splitRec2(); }
+  else if (act === "recsave") saveRec();
+}
+function splitRec2() { const keep = REC.use.slice(); REC.segs = segmentAudio(REC.data, REC.sr, REC.gap); splitRec(); REC.use = keep; document.querySelectorAll('[data-act="recuse"]').forEach(btn => { const i = +btn.dataset.i; btn.className = "btn " + (REC.use[i] ? "b-green" : "b-purple") + " sm"; btn.textContent = REC.use[i] ? "✓ Keep" : "Skip"; }); const sv = document.querySelector('[data-act="recsave"]'); if (sv) sv.textContent = `SAVE ${REC.use.filter(Boolean).length} WORDS`; }
+async function saveRec() {
+  const out = $("#recout"); const todo = REC.words.map((w, i) => ({w, i})).filter(x => REC.use[x.i] && REC.segs[x.i]);
+  let ok = 0;
+  for (const {w, i} of todo) {
+    out.querySelector('[data-act="recsave"]').textContent = `Saving ${ok + 1} of ${todo.length}…`;
+    try { const [a, c] = REC.segs[i]; const url = await blobUrl(wavBlob(REC.data, REC.sr, a, c)); if (url.length > 250000) continue; await storeVoice(w.id, url); ok++; } catch (e) {}
+  }
+  toast(`Saved ${ok} words in your voice!`); sfx.win(); REC = null; renderParent();
+}
+
+/* ===== Events ===== */
+const gear = $("#gear");
+gear.addEventListener("pointerdown", () => { gear.classList.add("on"); holdTimer = setTimeout(() => { gear.classList.remove("on"); resetArmed = false; renderParent(); }, 1400); });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => gear.addEventListener(ev, () => { gear.classList.remove("on"); clearTimeout(holdTimer); }));
+gear.addEventListener("click", () => { if (TAB !== "parent") toast("Parents: press and hold ⚙️ to open Parent HQ."); });
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]");
+  if (t && !e.target.closest("[data-act]")) { sfx.tap(); closeSheet(); go(t.dataset.tab); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, ai = +b.dataset.a, li = +b.dataset.l;
+  switch (act) {
+    case "level": closeSheet(); openLevel(ai, li); break;
+    case "start": sfx.tap(); startLevel(ai, li); break;
+    case "close": closeSheet(); break;
+    case "arena": sfx.tap(); if (!arenaUnlocked(ai)) { sfx.bad(); toast(`Beat ${ARENAS[ai - 1].boss.n} to unlock ${ARENAS[ai].name}.`); break; } TAB = "map"; renderMap(ai); break;
+    case "maphome": sfx.tap(); renderMap(); break;
+    case "quit": stopTimer(); stopAudio(); if (BR) { stopBrawl(); BR = null; go("lobby"); break; } B = null; M = null; if (CTX && CTX.train) renderMap(ARENAS.indexOf(CTX.train.arena)); else go(TAB === "parent" ? "lobby" : TAB); break;
+    case "speak": speak(CTX.train.words[CTX.k], b); break;
+    case "said": { const w = CTX.train.words[CTX.k]; if (!S.said[w.id]) { S.said[w.id] = 1; S.coins += 3; bump("said"); save(); sfx.coin(); b.classList.add("done"); b.textContent = "✓ You said it! +3 🪙"; renderTop(); } break; }
+    case "tprev": sfx.tap(); renderTrain(CTX.train, CTX.k - 1); break;
+    case "tnext": sfx.tap(); if (CTX.k < CTX.train.words.length - 1) renderTrain(CTX.train, CTX.k + 1); else finishTrain(CTX.train); break;
+    case "qspeak": if (B) speak(B.queue[B.q].w, b); break;
+    case "ans": answer(+b.dataset.j); break;
+    case "sayreveal": revealSay(); break;
+    case "sayok": sayResult(true); break;
+    case "sayno": sayResult(false); break;
+    case "super": useSuper(); break;
+    case "flip": flip(+b.dataset.i); break;
+    case "boxtap": boxTap(); break;
+    case "boxdone": { const after = BX && BX.after; BX = null; go(["road", "quests", "shop"].includes(after) ? after : "lobby"); break; }
+    case "dailybox": { const d = dayState(); if (!d.dailyBox && (d.n.wins || 0) >= 1) { d.dailyBox = true; save(); openBox("box", TAB === "quests" ? "quests" : "lobby"); } break; }
+    case "qclaim": { const d = dayState(), q = QUESTS.find(x => x.id === b.dataset.q); if (q && !d.done[q.id] && (d.n[q.key] || 0) >= q.goal) { d.done[q.id] = true; S.coins += q.rw; save(); sfx.coin(); toast(`+${q.rw} coins!`); renderQuests(); } break; }
+    case "qbonus": { const d = dayState(); if (!d.bonus && allQuestsDone()) { d.bonus = true; S.gems += 10; save(); toast("+10 gems!"); openBox("big", "quests"); } break; }
+    case "claim": claim(+b.dataset.i); break;
+    case "gift": case "buydeal": case "buybox": case "buyboost": case "buyhero": case "skin": case "effect": case "buyemote": case "emoplay": shopAction(act, b); if (act === "buyhero" && TAB === "heroes") renderHeroes(b.dataset.h); break;
+    case "emotes": { const eb = $("#emobar"); if (eb) eb.hidden = !eb.hidden; break; }
+    case "emote": showEmote(b.dataset.w, BR ? "#arenawrap" : "#mefighter"); if (BR) { const me = BR.units[0]; me.bubble = {w:WBY[b.dataset.w], t:2.5}; document.querySelectorAll(".bubble").forEach(x => x.remove()); } break;
+    case "hint": if (B && B.hints > 0 && !B.busy) { B.hints--; S.boosts.hint = Math.max(0, (S.boosts.hint || 0) - 1); save(); const Q = B.queue[B.q]; shuffle(Q.opts.filter(o => o.id !== Q.w.id)).slice(0, 2).forEach(o => { const el = document.querySelector(`.opt[data-id="${o.id}"]`); if (el) el.classList.add("gone"); }); b.remove(); } break;
+    case "brawl": sfx.tap(); startBrawl(); break;
+    case "fire": brFire(); break;
+    case "brsuper": brSuper(); break;
+    case "bqans": bqAnswer(+b.dataset.j); break;
+    case "bqsay": bqSay(); break;
+    case "bqspeak": if (BR && BR.q) speak(BR.q.w, b); break;
+    case "recarena": renderRecArena(+b.dataset.a); break;
+    case "mic": micStart(b, b.dataset.w); break;
+    case "guided": startGuided(+b.dataset.a); break;
+    case "grback": micStop(); GR = null; renderParent(); break;
+    case "grprev": micStop(); GR.k = Math.max(0, GR.k - 1); renderGuided(); break;
+    case "grnext": micStop(); if (GR.k < GR.list.length - 1) { GR.k++; renderGuided(); } else { GR = null; toast("Arena done!"); renderParent(); } break;
+    case "vexport": exportVoices(); break;
+    case "vimport": importInput.click(); break;
+    case "recpick": case "recback": case "recgap": case "recplay": case "recuse": case "recsave": recAction(act, b); break;
+    case "hero": sfx.tap(); renderHeroes(b.dataset.h); break;
+    case "heroback": sfx.tap(); renderHeroes(); break;
+    case "hspeak": { const h = HBY[b.dataset.h]; speak({id:"hero_" + h.id, ku:h.ku, tts:h.say.replace(/‑/g, " ")}, b); break; }
+    case "select": S.hero = b.dataset.h; save(); sfx.good(); toast(`${HBY[S.hero].say} is ready to fight!`); renderHeroes(S.hero); break;
+    case "upgrade": { const id = b.dataset.h, p = powerOf(id), c = UPCOST[p]; if (p < 5 && S.coins >= c) { S.coins -= c; S.power[id] = p + 1; save(); sfx.sup(); confetti(80); toast(`${HBY[id].say} is now Power ${p + 1}!`); renderHeroes(id); } break; }
+    case "sfx": sfxOn = !sfxOn; renderLobby(); break;
+    case "pplay": speak(WBY[b.dataset.w]); break;
+    case "prec": recTarget = b.dataset.w; $("#voice-file").click(); break;
+    case "pdel": removeVoice(b.dataset.w).catch(() => toast("Could not remove it. Try again.")).finally(renderParent); break;
+    case "unlockall": S.unlockAll = !S.unlockAll; save(); renderParent(); break;
+    case "reset":
+      if (!resetArmed) { resetArmed = true; renderParent(); setTimeout(() => { if (resetArmed) { resetArmed = false; if (TAB === "parent") renderParent(); } }, 4000); }
+      else { resetArmed = false; S = blank(); save(); toast("Progress erased."); renderParent(); }
+      break;
+  }
+});
+
+/* ===== Boot ===== */
+dayState();
+go("lobby");
+(async () => {
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const [db, user, tts] = await Promise.all([use("db"), use("user"), use("tts")]);
+  DB = db; T = tts;
+  if (T && T.languages) { try { const l = await T.languages(); kurdishTTS = Array.isArray(l) && l.some(x => /^ckb/i.test(x)); } catch (e) {} }
+  if (user) { try { UID = await user.id(); } catch (e) {} }
+  if (DB) {
+    DB.collection("voices").onSnapshot(snap => {
+      const nv = {}; snap.docs.forEach(d => { const x = d.data(); if (x && typeof x.data === "string" && /^data:(audio|video)\/[\w.+-]+;base64,/.test(x.data)) nv[d.id] = x.data; });
+      voices = nv; if (TAB === "parent") renderParent();
+    }, () => {});
+    if (UID) {
+      try {
+        const snap = await DB.collection("data/users/" + UID).doc("brawl").get();
+        const r = snap.exists ? snap.data() : null;
+        const score = x => (x.trophies || 0) + Object.keys(x.best || {}).length * 5;
+        if (r && score(r) > score(S)) { S = Object.assign(blank(), r); delete S.at; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (TAB === "lobby" && !B) renderLobby(); }
+        else if (S.plays > 0) save();
+      } catch (e) {}
+    }
+  } else {
+    W.forEach(w => { try { const v = localStorage.getItem("sher.voice." + w.id); if (v) voices[w.id] = v; } catch (e) {} });
+    try { Object.assign(voices, await IDB.all()); } catch (e) {}
+  }
+  capsReady = true;
+  if (TAB === "parent") renderParent();
+})();
+})();
+</script>
+
+<script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }</script>
+</body></html>
