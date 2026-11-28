@@ -380,10 +380,10 @@ const ARENAS = [
 ];
 const NBH = "‑";
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:r.s.replace(/-/g, NBH), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬" }));
+const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:r.s.replace(/-/g, ""), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬" }));
 const WBY = {}; W.forEach(w => WBY[w.id] = w);
 ARENAS.forEach(a => { a.words = W.filter(w => w.t === a.id); });
-const findSay = (ku, fb) => { const w = W.find(x => x.ku === ku); return w ? w.say : fb.replace(/-/g, NBH); };
+const findSay = (ku, fb) => { const w = W.find(x => x.ku === ku); return w ? w.say : fb.replace(/-/g, ""); };
 
 /* Levels per arena: packs of ~5 words (train + battle each), then Sniper, Memory, Duel, Boss */
 const MODES = {
