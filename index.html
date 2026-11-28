@@ -362,7 +362,7 @@ h1,h2,h3{margin:0}
 @media (min-width:700px){.joy{width:160px;height:160px}.joy .knob{width:72px;height:72px;margin:-36px 0 0 -36px}.joyS{width:84px;height:84px;right:calc(max(20px,env(safe-area-inset-right,0px)) + 140px);bottom:calc(160px + env(safe-area-inset-bottom,0px))}}
 .bfull .bemo .emobar{bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
 /* game modes */
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .mcard{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;border:var(--line);box-shadow:0 5px 0 var(--ink);background:linear-gradient(180deg,var(--m1),var(--m2));color:#fff;font-family:inherit}
 .mcard .mi{font-size:34px}.mcard b{font-family:var(--f-display);font-weight:400;font-size:16px;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}.mcard small{font-size:11px;font-weight:800}
 .lr{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px}
@@ -377,6 +377,25 @@ h1,h2,h3{margin:0}
 .drop.good{background:#8ff08a;transform-origin:center}.drop.bad{background:#ff8f99}
 .rainbg .bqtop{z-index:3}.rainbg .bhead{z-index:3}
 .grabhear{right:max(24px,env(safe-area-inset-right,0px))!important;bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;width:90px!important;height:90px!important;background:linear-gradient(180deg,#8fd1ff,#38a7ff)!important}
+/* settings / maker / sentences / weapons */
+.r-Custom{background:linear-gradient(90deg,#3fcf8e,#38a7ff);color:var(--ink)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--panel-3);border-radius:14px;padding:10px 12px;margin:6px 0;text-align:left}
+.setrow span{display:flex;flex-direction:column}.setrow small{color:var(--dim);font-size:12px}
+.cgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.cpick{aspect-ratio:1;border-radius:12px;border:3px solid var(--ink);background:var(--panel);font-size:24px;display:grid;place-items:center;padding:0}
+.cpick.on{outline:4px solid var(--gold);outline-offset:1px}
+.cnames{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:4px}
+.cname.on{background:var(--gold);color:var(--ink)}
+.sline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:44px;align-items:center;margin-top:6px}
+.sku{font-family:var(--f-ku);font-size:26px;font-weight:800;color:#d9c6ff;direction:rtl;min-height:36px}
+.stiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.stile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:14px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:linear-gradient(180deg,#fff,#e6e0ff);color:var(--ink);font-family:inherit}
+.stile b{font-size:19px;font-weight:900}.stile.gone{opacity:.25}
+.stile.in{padding:4px 10px;font-weight:900;font-size:18px;box-shadow:0 2px 0 var(--ink)}
+.lockreq{color:#ffb3ba!important;font-weight:800}
+.moonbtn{position:absolute;left:calc(max(20px,env(safe-area-inset-left,0px)) + 140px);bottom:calc(34px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#5a48c8,#2b1d7a);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:24px;line-height:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.moonbtn small{font-size:11px;font-weight:900}
+@media (min-width:700px){.moonbtn{left:calc(max(20px,env(safe-area-inset-left,0px)) + 176px);width:66px;height:66px}}
 @media (max-width:430px){.name{display:none}.pill{font-size:15px;padding:2px 8px 2px 5px}.pill b{font-size:15px}.res{flex-wrap:nowrap;gap:4px}}
 @media (max-width:380px){.big-say{font-size:36px}.opt .o-big{font-size:19px}.hs-name{font-size:25px}.avatar{width:80px;height:80px;font-size:48px}.tab{font-size:11px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -520,14 +539,15 @@ const QUESTS = [
   {id:"brawl1", txt:"Win a 3v3 Team Brawl", goal:1, key:"brawlwins", rw:50},
   {id:"grab1", txt:"Win a Word Grab", goal:1, key:"grabwins", rw:50},
   {id:"rain10", txt:"Catch 10 words in Word Rain", goal:10, key:"raincatch", rw:40},
-  {id:"light15", txt:"Get 15 right in Lightning Round", goal:15, key:"lightright", rw:40}
+  {id:"light15", txt:"Get 15 right in Lightning Round", goal:15, key:"lightright", rw:40},
+  {id:"sent3", txt:"Build 3 Kurdish sentences", goal:3, key:"sentences", rw:50}
 ];
 
 /* ===== State ===== */
 const KEY = "shayr.brawl.v2";
 const today = (d = new Date()) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return today(d); };
-const blank = () => ({ trophies:0, coins:0, best:{}, seen:{}, said:{}, won:{}, streak:0, lastDay:"", hero:"shayr", owned:{shayr:1}, power:{shayr:1}, claimed:{0:1}, plays:0, day:null, unlockAll:false, title:"", gems:0, skin:{}, ownedSkins:{}, emotes:{}, boosts:{heart:0, time:0, hint:0}, effects:{}, effect:"", giftDay:"" });
+const blank = () => ({ trophies:0, coins:0, best:{}, seen:{}, said:{}, won:{}, streak:0, lastDay:"", hero:"shayr", owned:{shayr:1}, power:{shayr:1}, claimed:{0:1}, plays:0, day:null, unlockAll:false, title:"", gems:0, skin:{}, ownedSkins:{}, emotes:{}, boosts:{heart:0, time:0, hint:0}, effects:{}, effect:"", giftDay:"", moons:0, weapon:"sling", weapons:{sling:1}, cam:"all", custom:null });
 let S = blank();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
 let DB = null, UID = null, T = null, kurdishTTS = false, capsReady = false;
@@ -564,7 +584,7 @@ function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove(
 function show(html, battle = false) { screen.innerHTML = html; document.body.classList.toggle("hide-tabs", battle); window.scrollTo(0, 0); renderTop(); }
 function streakNow() { return (S.lastDay === today() || S.lastDay === yesterday()) ? S.streak : 0; }
 function renderTop() {
-  $("#res").innerHTML = `<span class="pill"><b>🏆</b>${S.trophies}</span><span class="pill"><b>🪙</b>${S.coins}</span><span class="pill"><b>💎</b>${S.gems}</span><span class="pill"><b>🔥</b>${streakNow()}</span>`;
+  $("#res").innerHTML = `<span class="pill"><b>🏆</b>${S.trophies}</span><span class="pill"><b>🪙</b>${S.coins}</span><span class="pill"><b>💎</b>${S.gems}</span><span class="pill"><b>🌙</b>${S.moons || 0}</span><span class="pill"><b>🔥</b>${streakNow()}</span>`;
   const rb = roadReady(), qb = questReady();
   document.querySelectorAll(".tab").forEach(t => {
     t.classList.toggle("on", t.dataset.tab === TAB);
@@ -684,6 +704,7 @@ function renderLobby() {
     <button class="mcard" style="--m1:#38a7ff;--m2:#1b5fe0" data-act="grab"><span class="mi">💎</span><b>Word Grab</b><small>Race the bots</small></button>
     <button class="mcard" style="--m1:#5ec8ff;--m2:#7a5cff" data-act="rain"><span class="mi">🌧️</span><b>Word Rain</b><small>Catch & listen</small></button>
     <button class="mcard" style="--m1:#ffd23f;--m2:#ff8a3d" data-act="light"><span class="mi">⚡</span><b>Lightning</b><small>Yes or no, fast!</small></button>
+    <button class="mcard" style="--m1:#3fcf8e;--m2:#1f9a6a" data-act="sent"><span class="mi">📝</span><b>Sentences</b><small>Bonus 🌙 Moons</small></button>
   </div>
   ${(d.n.wins || 0) >= 1 && !d.dailyBox ? `<button class="panel mini" data-act="dailybox" style="text-align:left;width:100%;border-color:var(--gold)"><span class="ic">🎁</span><span class="tx"><b>Daily box ready!</b><small>You won today. Tap to open it.</small></span><span class="btn b-green sm">OPEN</span></button>` : ""}
   <button class="panel mini" data-tab="quests" style="text-align:left;width:100%"><span class="ic">📜</span><span class="tx"><b>Daily quests ${qDone}/3</b><small>Finish all 3 for a Big Box</small><div class="prog"><i style="width:${qDone / 3 * 100}%"></i></div></span><span>▶</span></button>
@@ -1071,7 +1092,8 @@ function renderHeroes(sel = null) {
     </section>`);
     return;
   }
-  show(`<h1 class="t title">Heroes</h1><p class="sub">${HEROES.filter(h => S.owned[h.id]).length} of ${HEROES.length} unlocked. Every hero's name is a Kurdish animal word!</p>
+  show(`<h1 class="t title">Heroes</h1><p class="sub">${HEROES.filter(h => S.owned[h.id]).length} of ${HEROES.length} unlocked. Every hero's name is a Kurdish word!</p>
+  <button class="panel mini" data-act="maker" style="text-align:left;width:100%;border-color:var(--gold)"><span class="ic">🛠️</span><span class="tx"><b>Hero Maker</b><small>${wonCount() >= CUSTOM_NEED ? (S.custom ? "Change your own hero" : "Make your own hero!") : `Win ${CUSTOM_NEED} Kurdish words to unlock (${wonCount()}/${CUSTOM_NEED})`}</small><div class="prog"><i style="width:${Math.min(100, wonCount() / CUSTOM_NEED * 100)}%"></i></div></span><span>▶</span></button>
   <div class="hgrid">${HEROES.map(h => { const own = !!S.owned[h.id];
     return `<button class="hcard ${own ? "" : "locked"} ${S.hero === h.id ? "sel" : ""}" data-act="hero" data-h="${h.id}">
       <span class="rar r-${h.r}">${h.r.toUpperCase()}</span>
@@ -1251,9 +1273,9 @@ const EFFECTS = [
 ];
 const EMOTES = ["w001", "p017", "p016", "w007", "p018", "p019", "w002", "p020", "w098", "p012", "w100", "p011"].filter(id => WBY[id]);
 const BOOSTS = {
-  heart:{n:"Extra Heart", e:"❤️", c:40, d:"+1 heart in your next fight"},
-  time:{n:"Time Boost", e:"⏱️", c:30, d:"+15 seconds in your next fight"},
-  hint:{n:"Hint", e:"🎯", c:30, d:"Removes 2 wrong answers, once"}
+  heart:{n:"Extra Heart", e:"❤️", m:2, d:"+1 heart in your next fight"},
+  time:{n:"Time Boost", e:"⏱️", m:1, d:"+15 seconds in your next fight"},
+  hint:{n:"Hint", e:"🎯", m:1, d:"Removes 2 wrong answers, once"}
 };
 const HERO_PRICE = {Common:300, Rare:600, Epic:1000, Mythic:1600, Legendary:2500, Ultra:6000};
 const skinOf = h => SKINS.find(s => s.id === (S.skin[h.id] || "classic")) || SKINS[0];
@@ -1276,15 +1298,15 @@ function priceOf(it) {
   if (it.k === "fx") return {gems:EFFECTS.find(e => e.id === it.id).g};
   return {};
 }
-const priceTxt = p => p.coins ? `${p.coins} 🪙` : `${p.gems} 💎`;
-const canPay = p => p.coins ? S.coins >= p.coins : S.gems >= p.gems;
-function pay(p) { if (!canPay(p)) { sfx.bad(); toast(p.coins ? "Not enough coins yet. Win fights to earn more!" : "Not enough gems yet. Beat bosses and 3v3 fights!"); return false; } if (p.coins) S.coins -= p.coins; else S.gems -= p.gems; sfx.coin(); return true; }
+const priceTxt = p => [p.coins ? `${p.coins} 🪙` : "", p.gems ? `${p.gems} 💎` : "", p.moons ? `${p.moons} 🌙` : ""].filter(Boolean).join(" + ");
+const canPay = p => S.coins >= (p.coins || 0) && S.gems >= (p.gems || 0) && (S.moons || 0) >= (p.moons || 0);
+function pay(p) { if (!canPay(p)) { sfx.bad(); toast(S.coins < (p.coins || 0) ? "Not enough coins yet. Win fights to earn more!" : S.gems < (p.gems || 0) ? "Not enough gems yet. Beat bosses and 3v3 fights!" : "Not enough 🌙 Moons. Build Kurdish sentences to earn them!"); return false; } S.coins -= p.coins || 0; S.gems -= p.gems || 0; S.moons = (S.moons || 0) - (p.moons || 0); sfx.coin(); return true; }
 function renderShop() {
   const h = hero(), deal = dealOfDay(), giftDone = S.giftDay === today();
   const dealP = deal ? priceOf(deal) : null, half = dealP ? (dealP.coins ? {coins:Math.round(dealP.coins / 2)} : {gems:Math.round(dealP.gems / 2)}) : null;
   const dealName = deal ? (deal.k === "hero" ? `${HBY[deal.id].e} ${HBY[deal.id].say} (${HBY[deal.id].en})` : deal.k === "skin" ? `${SKINS.find(s => s.id === deal.id).acc} ${SKINS.find(s => s.id === deal.id).n} skin for ${h.say}` : `${EFFECTS.find(e => e.id === deal.id).e} ${EFFECTS.find(e => e.id === deal.id).n} attacks`) : "";
   show(`<h1 class="t title">Shop</h1>
-  <section class="panel shoprow" style="border-color:var(--gold)"><span class="ic">🎁</span><span class="tx"><b>Free daily gift</b><small>20 coins + 3 gems, every day</small></span>
+  <section class="panel shoprow" style="border-color:var(--gold)"><span class="ic">🎁</span><span class="tx"><b>Free daily gift</b><small>20 coins + 3 gems + 1 🌙, every day</small></span>
     ${giftDone ? `<span class="btn b-purple sm" aria-disabled="true">✓ Tomorrow</span>` : `<button class="btn b-green sm" data-act="gift">FREE</button>`}</section>
   ${deal ? `<section class="panel shoprow"><span class="ic">🔥</span><span class="tx"><b>Deal of the day · 50% off</b><small>${dealName}</small><small><s>${priceTxt(dealP)}</s></small></span><button class="btn b-gold sm" data-act="buydeal">${priceTxt(half)}</button></section>` : ""}
 
@@ -1294,11 +1316,17 @@ function renderShop() {
     <button class="sitem" data-act="buybox" data-b="mega"><span class="se">💎</span><b>Mega Box</b><small>Lots of coins, gems, big hero chance</small><span class="btn b-gold sm">30 💎</span></button>
   </div>
 
-  <h2 class="t shoph">⚡ Power-ups</h2>
-  <div class="sgrid">${Object.entries(BOOSTS).map(([id, b]) => `<button class="sitem" data-act="buyboost" data-id="${id}"><span class="se">${b.e}</span><b>${b.n}</b><small>${b.d}</small><small>You have: ${S.boosts[id] || 0}</small><span class="btn b-gold sm">${b.c} 🪙</span></button>`).join("")}</div>
+  <h2 class="t shoph">🔫 Weapons</h2>
+  <p class="sub">Weapons change how you shoot in 3v3. The best ones need lots of Kurdish words!</p>
+  <div class="sgrid">${WEAPONS.map(x => { const own = S.weapons && S.weapons[x.id], on = weapon().id === x.id, ok = wpReqOk(x);
+    return `<button class="sitem ${own ? "owned" : ""}" data-act="${own ? "equipweapon" : "buyweapon"}" data-w="${x.id}"><span class="se">${x.e}</span><b>${x.n}</b><small>${x.d}</small><small>Damage ${x.dmg}${x.k > 1 ? " × " + x.k : ""} · Reload ${x.rl}s</small>${own ? `<span class="btn ${on ? "b-green" : "b-purple"} sm">${on ? "EQUIPPED" : "EQUIP"}</span>` : ok ? `<span class="btn b-gold sm">${priceTxt(x.c)}</span>` : `<small class="lockreq">🔒 Needs ${wpReqTxt(x)}</small><span class="btn b-purple sm">${priceTxt(x.c)}</span>`}</button>`; }).join("")}</div>
+
+  <h2 class="t shoph">⚡ Power-ups <small style="font-size:14px">(paid with 🌙 Moons)</small></h2>
+  <p class="sub">Earn 🌙 Moons by building Kurdish sentences.</p>
+  <div class="sgrid">${Object.entries(BOOSTS).map(([id, b]) => `<button class="sitem" data-act="buyboost" data-id="${id}"><span class="se">${b.e}</span><b>${b.n}</b><small>${b.d}</small><small>You have: ${S.boosts[id] || 0}</small><span class="btn b-gold sm">${b.m} 🌙</span></button>`).join("")}</div>
 
   <h2 class="t shoph">🦸 Heroes</h2>
-  <div class="sgrid">${HEROES.filter(x => x.r !== "Starter").map(x => `<button class="sitem ${S.owned[x.id] ? "owned" : ""}" data-act="${S.owned[x.id] ? "hero" : "buyhero"}" data-h="${x.id}">${avatar(x, "sm")}<b>${x.say}</b>${kuSpan(x.ku, "sk")}<small>${x.en} · ${x.r}</small>${S.owned[x.id] ? `<span class="btn b-purple sm">OWNED</span>` : !reqOk(x) ? `<span class="btn b-purple sm">🔒 ${x.req} words</span>` : `<span class="btn b-gold sm">${heroPrice(x)} 🪙</span>`}</button>`).join("")}</div>
+  <div class="sgrid">${HEROES.filter(x => x.r !== "Starter" && x.id !== "custom").map(x => `<button class="sitem ${S.owned[x.id] ? "owned" : ""}" data-act="${S.owned[x.id] ? "hero" : "buyhero"}" data-h="${x.id}">${avatar(x, "sm")}<b>${x.say}</b>${kuSpan(x.ku, "sk")}<small>${x.en} · ${x.r}</small>${S.owned[x.id] ? `<span class="btn b-purple sm">OWNED</span>` : !reqOk(x) ? `<span class="btn b-purple sm">🔒 ${x.req} words</span>` : `<span class="btn b-gold sm">${heroPrice(x)} 🪙</span>`}</button>`).join("")}</div>
 
   <h2 class="t shoph">👕 Skins for ${h.say}</h2>
   <p class="sub">Change hero on the Heroes tab to shop skins for another hero.</p>
@@ -1316,7 +1344,7 @@ function renderShop() {
 }
 function shopAction(act, b) {
   const h = hero();
-  if (act === "gift") { if (S.giftDay !== today()) { S.giftDay = today(); S.coins += 20; S.gems += 3; save(); sfx.coin(); confetti(60); toast("+20 coins and +3 gems!"); renderShop(); } }
+  if (act === "gift") { if (S.giftDay !== today()) { S.giftDay = today(); S.coins += 20; S.gems += 3; S.moons = (S.moons || 0) + 1; save(); sfx.coin(); confetti(60); toast("+20 coins, +3 gems and +1 🌙!"); renderShop(); } }
   else if (act === "buydeal") {
     const deal = dealOfDay(); if (!deal) return;
     const p = priceOf(deal), half = p.coins ? {coins:Math.round(p.coins / 2)} : {gems:Math.round(p.gems / 2)};
@@ -1327,7 +1355,7 @@ function shopAction(act, b) {
     confetti(100); save(); renderShop();
   }
   else if (act === "buybox") { const k = b.dataset.b, p = k === "big" ? {coins:150} : {gems:30}; if (pay(p)) { save(); openBox(k, "shop"); } }
-  else if (act === "buyboost") { const id = b.dataset.id; if (pay({coins:BOOSTS[id].c})) { S.boosts[id] = (S.boosts[id] || 0) + 1; save(); toast(`${BOOSTS[id].n} ready for your next fight!`); renderShop(); } }
+  else if (act === "buyboost") { const id = b.dataset.id; if (pay({moons:BOOSTS[id].m})) { S.boosts[id] = (S.boosts[id] || 0) + 1; save(); toast(`${BOOSTS[id].n} ready for your next fight!`); renderShop(); } }
   else if (act === "buyhero") { const x = HBY[b.dataset.h]; if (S.owned[x.id]) return; if (!reqOk(x)) { sfx.bad(); toast(`Win ${x.req} Kurdish words first! You have ${wonCount()}.`); return; } if (pay({coins:heroPrice(x)})) { S.owned[x.id] = 1; S.power[x.id] = 1; save(); confetti(160); sfx.win(); toast(`New hero: ${x.say} (${x.en})!`); renderShop(); } }
   else if (act === "skin") { const s = SKINS.find(x => x.id === b.dataset.s), key = h.id + ":" + s.id; if (s.id !== "classic" && !S.ownedSkins[key]) { if (!pay({gems:s.g})) return; S.ownedSkins[key] = 1; confetti(80); } S.skin[h.id] = s.id; save(); renderShop(); }
   else if (act === "effect") { const e = EFFECTS.find(x => x.id === b.dataset.e); if (e.id && !S.effects[e.id]) { if (!pay({gems:e.g})) return; S.effects[e.id] = 1; confetti(80); } S.effect = e.id; save(); renderShop(); }
@@ -1380,7 +1408,8 @@ function startBrawl() {
   <div class="bemo">${emoteBar()}</div>
   <div class="joy L" id="joyL" aria-label="Move"><div class="knob"></div></div>
   <div class="joy A" id="joyA" aria-label="Aim and shoot"><div class="knob">🎯</div></div>
-  <button class="joyS" id="supbtn" data-act="brsuper" aria-label="Super">⚡<small id="supn">0/3</small></button></div>`, true);
+  <button class="joyS" id="supbtn" data-act="brsuper" aria-label="Super">⚡<small id="supn">0/3</small></button>
+  <button class="moonbtn" id="moonbtn" data-act="moon" aria-label="Moon power">🌙<small>${S.moons || 0}</small></button></div>`, true);
   toast(`Left stick: move · Right stick: aim & shoot!`);
   const cvA = $("#arena"); sizeArena(cvA);
   initSticks();
@@ -1424,16 +1453,17 @@ function brLoop(t) {
   BR.raf = requestAnimationFrame(brLoop);
 }
 function brStep(dt) {
-  BR.time -= dt; BR.lock = Math.max(0, BR.lock - dt);
-  if (BR.ammo < 3) { BR.reload += dt; if (BR.reload >= 2.4) { BR.reload = 0; BR.ammo++; updCtrl(); } } else BR.reload = 0;
+  BR.time -= dt; BR.lock = Math.max(0, BR.lock - dt); if (BR.fast) BR.fast = Math.max(0, BR.fast - dt);
+  if (BR.ammo < 3) { BR.reload += dt; if (BR.reload >= weapon().rl) { BR.reload = 0; BR.ammo++; updCtrl(); } } else BR.reload = 0;
   const tm = $("#timer"); if (tm) { tm.textContent = fmtTime(Math.max(0, BR.time)); tm.classList.toggle("low", BR.time <= 15); }
   if (BR.time <= 0) return endBrawl();
   BR.units.forEach(u => {
     if (u.bubble) { u.bubble.t -= dt; if (u.bubble.t <= 0) u.bubble = null; }
+    if (u.slow) u.slow = Math.max(0, u.slow - dt);
     if (!alive(u)) { u.dead -= dt; if (u.dead <= 0) { u.hp = u.max; u.x = u.sx; u.y = u.sy; u.tx = u.sx; u.ty = u.sy; } return; }
     if (u.me) {
       let vx = BR.mv.x / BR.sx, vy = BR.mv.y / BR.sy; const m = Math.min(1, Math.hypot(BR.mv.x, BR.mv.y)), vd = Math.hypot(vx, vy);
-      if (m > .12 && vd > 0) { const sp = 105 * dt * m; u.x += vx / vd * sp; u.y += vy / vd * sp; }
+      if (m > .12 && vd > 0) { const sp = 105 * dt * m * (BR.fast > 0 ? 1.5 : 1); u.x += vx / vd * sp; u.y += vy / vd * sp; }
     } else {
       const tg = nearestFoe(u);
       if (tg) {
@@ -1441,7 +1471,7 @@ function brStep(dt) {
         u.strT -= dt; if (u.strT <= 0) { u.strT = 1 + Math.random() * 1.5; u.str = -u.str; }
         let mx = 0, my = 0;
         if (d > 150) { mx = dx / d; my = dy / d; } else if (d < 95) { mx = -dx / d; my = -dy / d; } else { mx = -dy / d * u.str; my = dx / d * u.str; }
-        const sp = (u.team === 1 ? 62 : 70) * dt; u.x += mx * sp; u.y += my * sp;
+        const sp = (u.team === 1 ? 62 : 70) * dt * (u.slow > 0 ? .45 : 1); u.x += mx * sp; u.y += my * sp;
         u.cd -= dt;
         if (u.cd <= 0 && d < 210) { fireAt(u, tg, 1, u.team === 1 ? .35 : .25, null); u.cd = u.team === 1 ? 1.5 + Math.random() * .9 : 1.7 + Math.random() * .9; }
       }
@@ -1454,7 +1484,11 @@ function brStep(dt) {
     if (b.life <= 0) return;
     for (const u of BR.units) {
       if (u.team === b.team || !alive(u)) continue;
-      if (Math.hypot(u.x - b.x, u.y - b.y) < 17) { b.life = 0; damage(u, b.dmg, b.team); break; }
+      if (b.hit && b.hit.includes(u)) continue;
+      if (Math.hypot(u.x - b.x, u.y - b.y) < 17) {
+        if (b.splash) { BR.fx.push({x:b.x, y:b.y, t:.6, boom:1}); BR.units.forEach(v => { if (v.team !== b.team && alive(v) && Math.hypot(v.x - b.x, v.y - b.y) < b.splash) damage(v, b.dmg, b.team); }); b.life = 0; break; }
+        if (b.slow) u.slow = b.slow;
+        damage(u, b.dmg, b.team); if (b.pierce) { b.hit.push(u); continue; } b.life = 0; break; }
     }
   });
   BR.bullets = BR.bullets.filter(b => b.life > 0);
@@ -1474,14 +1508,17 @@ function damage(u, dmg, byTeam) {
 }
 function brDraw() {
   const c = $("#arena"); if (!c) return; const g = c.getContext("2d");
-  g.setTransform(BR.sx, 0, 0, BR.sy, 0, 0);
+  let z = 1, ox = 0, oy = 0;
+  if (S.cam === "follow") { z = 1.75; const m0 = BR.units[0], vw = WORLD.w / z, vh = WORLD.h / z, px = alive(m0) ? m0.x : m0.sx, py = alive(m0) ? m0.y : m0.sy;
+    ox = -(Math.max(vw / 2, Math.min(WORLD.w - vw / 2, px)) - vw / 2); oy = -(Math.max(vh / 2, Math.min(WORLD.h - vh / 2, py)) - vh / 2); }
+  g.setTransform(BR.sx * z, 0, 0, BR.sy * z, ox * BR.sx * z, oy * BR.sy * z);
   for (let i = 0; i * 34 < WORLD.h; i++) { g.fillStyle = i % 2 ? "#4cc94a" : "#58d655"; g.fillRect(0, i * 34, WORLD.w, 34); }
   if (BR.port) { g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(0, 0, WORLD.w, 80); g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, WORLD.h - 80, WORLD.w, 80); }
   else { g.fillStyle = "rgba(56,167,255,.18)"; g.fillRect(0, 0, 70, WORLD.h); g.fillStyle = "rgba(255,79,94,.16)"; g.fillRect(WORLD.w - 70, 0, 70, WORLD.h); }
   BUSHES.forEach(b => { g.fillStyle = "#2e9e3a"; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; g.stroke(); });
   ROCKS.forEach(r => { g.fillStyle = "#c98b4b"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 3; roundRect(g, r.x, r.y, r.w, r.h, 6); g.fill(); g.stroke(); g.strokeStyle = "rgba(26,15,61,.35)"; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x + 4, r.y + 4); g.lineTo(r.x + r.w - 4, r.y + r.h - 4); g.moveTo(r.x + r.w - 4, r.y + 4); g.lineTo(r.x + 4, r.y + r.h - 4); g.stroke(); });
   const me = BR.units[0];
-  if (alive(me) && BR.aim !== null) { const L = 230, ex = me.x + Math.cos(BR.aim) * L, ey = me.y + Math.sin(BR.aim) * L; g.strokeStyle = BR.ammo > 0 ? "rgba(255,255,255,.55)" : "rgba(255,80,80,.5)"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(me.x, me.y); g.lineTo(ex, ey); g.stroke(); g.lineCap = "butt"; }
+  if (alive(me) && BR.aim !== null) { const L = weapon().spd * weapon().life, ex = me.x + Math.cos(BR.aim) * L, ey = me.y + Math.sin(BR.aim) * L; g.strokeStyle = BR.ammo > 0 ? "rgba(255,255,255,.55)" : "rgba(255,80,80,.5)"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(me.x, me.y); g.lineTo(ex, ey); g.stroke(); g.lineCap = "butt"; }
   g.textAlign = "center"; g.textBaseline = "middle";
   BR.units.forEach(u => {
     if (!alive(u)) { g.globalAlpha = .5; g.font = "12px Lilita One, sans-serif"; g.fillStyle = "#fff"; g.fillText("💤 " + Math.ceil(u.dead), u.sx, u.sy); g.globalAlpha = 1; return; }
@@ -1491,8 +1528,9 @@ function brDraw() {
     if (u.me) { g.strokeStyle = "#ffd23f"; g.lineWidth = 3; g.beginPath(); g.arc(u.x, u.y, 19, 0, 7); g.stroke(); }
     g.font = "20px serif"; g.fillText(u.e, u.x, u.y + 1);
     if (u.acc) { g.font = "11px serif"; g.fillText(u.acc, u.x + 11, u.y - 13); }
+    if (u.slow > 0) { g.font = "12px serif"; g.fillText("❄️", u.x - 13, u.y - 13); }
     const bw = 30; g.fillStyle = "#0e0726"; g.fillRect(u.x - bw / 2, u.y - 27, bw, 5); g.fillStyle = u.team === 0 ? "#5ee05a" : "#ff4f5e"; g.fillRect(u.x - bw / 2, u.y - 27, bw * u.hp / u.max, 5);
-    if (u.me) { for (let i = 0; i < 3; i++) { const x0 = u.x - 15 + i * 10.3; g.fillStyle = "#0e0726"; g.fillRect(x0, u.y + 20, 9, 4); const f = i < BR.ammo ? 1 : i === BR.ammo ? BR.reload / 2.4 : 0; g.fillStyle = "#ff9a1f"; g.fillRect(x0, u.y + 20, 9 * f, 4); } }
+    if (u.me) { for (let i = 0; i < 3; i++) { const x0 = u.x - 15 + i * 10.3; g.fillStyle = "#0e0726"; g.fillRect(x0, u.y + 20, 9, 4); const f = i < BR.ammo ? 1 : i === BR.ammo ? BR.reload / weapon().rl : 0; g.fillStyle = "#ff9a1f"; g.fillRect(x0, u.y + 20, 9 * f, 4); } }
     if (u.bubble) { const txt = u.bubble.w.say.replace(/‑/g, "-"); g.font = "bold 11px Nunito, sans-serif"; const tw = g.measureText(txt).width + 26; g.fillStyle = "#fff"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 2; roundRect(g, u.x - tw / 2, u.y - 50, tw, 18, 8); g.fill(); g.stroke(); g.fillStyle = "#1a0f3d"; g.fillText(u.bubble.w.pic + " " + txt, u.x, u.y - 41); }
   });
   BR.bullets.forEach(b => { if (b.e) { g.font = "16px serif"; g.fillText(b.e, b.x, b.y); } else { g.fillStyle = b.team === 0 ? "#bfe6ff" : "#ffb3ba"; g.strokeStyle = "#1a0f3d"; g.lineWidth = 1.5; g.beginPath(); g.arc(b.x, b.y, 4, 0, 7); g.fill(); g.stroke(); } });
@@ -1510,7 +1548,7 @@ function brFire(ang) {
   let t;
   if (typeof ang === "number") t = {x:me.x + Math.cos(ang) * 100, y:me.y + Math.sin(ang) * 100};
   else { t = nearestFoe(me, 240); if (!t) { toast("No enemy close. Drag the right stick to aim!"); return; } }
-  BR.ammo--; fireAt(me, t, 2, .05, shotOf(BR.h)); sfx.shoot(); updCtrl();
+  BR.ammo--; fireW(me, Math.atan2(t.y - me.y, t.x - me.x)); sfx.shoot(); updCtrl();
 }
 function brSuper() {
   if (!BR || BR.sup < 3) return; const me = BR.units[0]; if (!alive(me)) return;
@@ -1594,7 +1632,7 @@ function mgOther(w, pool) { return shuffle(pool.filter(x => x.id !== w.id && x.e
 function mgEnd(o) {
   stopMG(); stopAudio();
   let troph = o.troph; if (S.trophies + troph < 0) troph = -S.trophies;
-  S.trophies += troph; S.coins += o.coins; S.gems += o.gems || 0; S.plays++;
+  S.trophies += troph; S.coins += o.coins; S.gems += o.gems || 0; S.moons = (S.moons || 0) + (o.moons || 0); S.plays++;
   (o.won || []).forEach(id => S.won[id] = 1);
   if (o.win) { bump("wins"); if (S.lastDay !== today()) { S.streak = S.lastDay === yesterday() ? S.streak + 1 : 1; S.lastDay = today(); } }
   save();
@@ -1602,7 +1640,7 @@ function mgEnd(o) {
     <div class="banner ${o.win ? "win" : "lose"}">${o.title}</div>
     <p class="sub">${o.line}</p>
     <div style="font-size:60px">${o.icon}</div>
-    <div class="panel loot"><div><span>Trophies</span><b>${troph >= 0 ? "+" : ""}${troph} 🏆</b></div><div><span>Coins</span><b>+${o.coins} 🪙</b></div>${o.gems ? `<div><span>Gems</span><b>+${o.gems} 💎</b></div>` : ""}</div>
+    <div class="panel loot"><div><span>Trophies</span><b>${troph >= 0 ? "+" : ""}${troph} 🏆</b></div><div><span>Coins</span><b>+${o.coins} 🪙</b></div>${o.gems ? `<div><span>Gems</span><b>+${o.gems} 💎</b></div>` : ""}${o.moons ? `<div><span>Moons</span><b>+${o.moons} 🌙</b></div>` : ""}</div>
     ${roadReady() ? `<button class="btn b-gold" style="width:100%" data-tab="road">🏆 Trophy Road reward ready!</button>` : ""}
     <div class="row" style="width:100%"><button class="btn b-purple" data-tab="lobby">🏠 HOME</button><button class="btn b-gold" data-act="${o.again}">PLAY AGAIN</button></div>
   </section>`, true);
@@ -1643,7 +1681,7 @@ function lightAnswer(yes) {
 function lightEnd() {
   if (!MG || MG.over) return; const sc = MG.score;
   const troph = sc >= 25 ? 10 : sc >= 15 ? 6 : sc >= 8 ? 3 : -2;
-  mgEnd({win:sc >= 8, title:sc >= 15 ? "LIGHTNING!" : sc >= 8 ? "NICE!" : "TOO SLOW!", line:`${MG.right} right · best combo ${MG.best}`, icon:"⚡", troph, coins:sc * 2, gems:sc >= 25 ? 3 : 0, won:MG.won, again:"light"});
+  mgEnd({win:sc >= 8, title:sc >= 15 ? "LIGHTNING!" : sc >= 8 ? "NICE!" : "TOO SLOW!", line:`${MG.right} right · best combo ${MG.best}`, icon:"⚡", troph, coins:sc * 2, gems:sc >= 25 ? 3 : 0, moons:sc >= 15 ? 1 : 0, won:MG.won, again:"light"});
 }
 
 /* ---- Word Rain: tap the falling picture that matches the Kurdish word ---- */
@@ -1703,7 +1741,7 @@ function rainLoop(t) {
 function rainEnd() {
   if (!MG || MG.over) return; const sc = MG.score;
   const troph = sc >= 20 ? 10 : sc >= 12 ? 6 : sc >= 6 ? 3 : -2;
-  mgEnd({win:sc >= 6, title:sc >= 12 ? "STORM CHAMP!" : sc >= 6 ? "NICE CATCH!" : "GAME OVER", line:`You caught ${sc} words`, icon:"🌧️", troph, coins:sc * 3, gems:sc >= 20 ? 3 : 0, won:MG.won, again:"rain"});
+  mgEnd({win:sc >= 6, title:sc >= 12 ? "STORM CHAMP!" : sc >= 6 ? "NICE CATCH!" : "GAME OVER", line:`You caught ${sc} words`, icon:"🌧️", troph, coins:sc * 3, gems:sc >= 20 ? 3 : 0, moons:sc >= 10 ? 1 : 0, won:MG.won, again:"rain"});
 }
 
 /* ---- Word Grab: race the bots to the right word gem ---- */
@@ -1780,10 +1818,148 @@ function grabDraw() {
 function grabEnd() {
   if (!MG || MG.over) return; const [a, b] = MG.score, win = a > b;
   if (win) bump("grabwins");
-  mgEnd({win, title:win ? "VICTORY!" : a === b ? "DRAW!" : "DEFEAT", line:`You ${a} : ${b} Bots · ${a} words grabbed`, icon:win ? "💎" : "💨", troph:win ? 9 : a === b ? 1 : -3, coins:win ? 25 : 8, gems:win ? 2 : 0, won:MG.won, again:"grab"});
+  mgEnd({win, title:win ? "VICTORY!" : a === b ? "DRAW!" : "DEFEAT", line:`You ${a} : ${b} Bots · ${a} words grabbed`, icon:win ? "💎" : "💨", troph:win ? 9 : a === b ? 1 : -3, coins:win ? 25 : 8, gems:win ? 2 : 0, moons:win ? 1 : 0, won:MG.won, again:"grab"});
 }
 addEventListener("resize", () => { if (MG && MG.k === "grab") grabSize($("#arena")); });
 
+
+/* ===== Weapons ===== */
+const WEAPONS = [
+  {id:"sling", n:"Slingshot", e:"🎯", d:"Your starter blaster.", dmg:2, spd:310, life:.85, k:1, sp:.05, rl:2.4},
+  {id:"bubble", n:"Bubble Blaster", e:"🫧", pe:"🫧", d:"Reloads super fast.", dmg:1, spd:300, life:.8, k:1, sp:.06, rl:1.1, req:15, c:{coins:900}},
+  {id:"triple", n:"Triple Shot", e:"🔱", pe:"💫", d:"Fires 3 shots in a fan.", dmg:1, spd:300, life:.75, k:3, sp:.32, rl:2.6, req:30, c:{coins:1800}},
+  {id:"ice", n:"Ice Cannon", e:"❄️", pe:"❄️", d:"Freezes enemies so they move slowly.", dmg:2, spd:280, life:.85, k:1, sp:.04, rl:2.6, slow:2.2, req:45, c:{gems:60}},
+  {id:"laser", n:"Laser Beam", e:"🔦", pe:"✨", d:"Very fast, long range, goes through enemies.", dmg:2, spd:560, life:.7, k:1, sp:0, rl:2.4, pierce:1, req:60, c:{coins:3000}},
+  {id:"hammer", n:"Thunder Hammer", e:"🔨", pe:"⚡", d:"Short range, huge damage.", dmg:4, spd:260, life:.42, k:1, sp:0, rl:2.8, req:80, c:{gems:150}},
+  {id:"rocket", n:"Rocket Launcher", e:"🚀", pe:"🚀", d:"Explodes and hits everyone nearby.", dmg:3, spd:260, life:.95, k:1, sp:.03, rl:3.2, splash:48, req:100, tr:1500, c:{coins:5000, gems:150}},
+  {id:"galaxy", n:"Galaxy Blaster", e:"🌌", pe:"⭐", d:"5 star shots. The ultimate weapon!", dmg:2, spd:340, life:.85, k:5, sp:.5, rl:2.8, req:130, tr:3000, c:{gems:400}}
+];
+const WPBY = {}; WEAPONS.forEach(x => WPBY[x.id] = x);
+const weapon = () => (S.weapons && S.weapons[S.weapon] && WPBY[S.weapon]) || WEAPONS[0];
+const wpReqOk = x => wonCount() >= (x.req || 0) && S.trophies >= (x.tr || 0);
+const wpReqTxt = x => [x.req ? `${x.req} words won (you have ${wonCount()})` : "", x.tr ? `${x.tr} 🏆` : ""].filter(Boolean).join(" + ");
+function fireW(me, ang) {
+  const wp = weapon(), pe = wp.pe || shotOf(BR.h);
+  for (let i = 0; i < wp.k; i++) {
+    const off = wp.k > 1 ? (i / (wp.k - 1) - .5) * wp.sp * 2 : (Math.random() - .5) * wp.sp;
+    const a = ang + off;
+    BR.bullets.push({x:me.x, y:me.y, vx:Math.cos(a) * wp.spd, vy:Math.sin(a) * wp.spd, team:0, dmg:wp.dmg, life:wp.life, e:pe, me:true, pierce:wp.pierce, splash:wp.splash, slow:wp.slow, hit:[]});
+  }
+}
+
+/* ===== Custom hero ===== */
+const CBODIES = ["🦁", "🐯", "🐺", "🦊", "🐻", "🐼", "🐨", "🐸", "🐲", "🦖", "🦄", "🐙", "🦈", "🐧", "🤖", "👽"];
+const CCOLORS = ["#ffc53d", "#ff5a5a", "#ff9be0", "#b26cff", "#38a7ff", "#3fcf8e", "#6be36b", "#ff8a3d"];
+const CSUPS = [{sup:"dmg2", sn:"Power Punch", sd:"Next hit does double damage"}, {sup:"heal", sn:"Healing Light", sd:"Gives you 1 heart back"}, {sup:"time", sn:"Time Warp", sd:"Adds 10 seconds to the clock"}, {sup:"fifty", sn:"Mind Trick", sd:"Removes 2 wrong answers"}];
+const CUSTOM_NEED = 20;
+function regCustom() {
+  const i = HEROES.findIndex(h => h.id === "custom"); if (i >= 0) HEROES.splice(i, 1); delete HBY.custom;
+  const c = S.custom, w = c && WBY[c.wid]; if (!w) return;
+  const sp = CSUPS.find(x => x.sup === c.sup) || CSUPS[0];
+  const h = {id:"custom", ku:w.ku, s:w.say, say:cap(w.say), en:"My hero (" + w.en + ")", e:c.e, c:c.c, r:"Custom", sup:sp.sup, sn:sp.sn, sd:sp.sd, shot:"✨"};
+  HEROES.unshift(h); HBY.custom = h;
+}
+let CR = null;
+function renderCreator() {
+  if (wonCount() < CUSTOM_NEED) {
+    show(`<button class="btn b-purple sm back" data-tab="heroes">◀ Heroes</button><section class="panel hdetail"><div style="font-size:70px">🛠️</div><span class="t" style="font-size:30px">Hero Maker</span>
+    <p class="sub">Win <b>${CUSTOM_NEED} Kurdish words</b> to unlock the Hero Maker. You have won <b>${wonCount()}</b>.</p><div class="prog" style="width:100%"><i style="width:${Math.min(100, wonCount() / CUSTOM_NEED * 100)}%"></i></div>
+    <button class="btn b-gold" data-tab="lobby">PLAY TO WIN WORDS</button></section>`);
+    return;
+  }
+  const c = S.custom || {};
+  CR = CR || {e:c.e || "🦁", c:c.c || "#38a7ff", wid:c.wid || "", sup:c.sup || "dmg2"};
+  const won = W.filter(w => S.won[w.id]);
+  const nw = WBY[CR.wid];
+  show(`<button class="btn b-purple sm back" data-tab="heroes">◀ Heroes</button>
+  <h1 class="t title">Hero Maker</h1>
+  <section class="panel hdetail"><span class="rar r-Custom">CUSTOM</span><div class="avatar" style="--hc:${CR.c}">${CR.e}</div>
+    <span class="t" style="font-size:30px">${nw ? cap(nw.say) : "Pick a name"}</span>${nw ? kuSpan(nw.ku) + `<span class="en">= ${nw.en}</span>` : `<span class="en">Choose a Kurdish word below</span>`}</section>
+  <h2 class="t shoph">1. Body</h2><div class="cgrid">${CBODIES.map(e => `<button class="cpick ${CR.e === e ? "on" : ""}" data-act="cr" data-k="e" data-v="${e}">${e}</button>`).join("")}</div>
+  <h2 class="t shoph">2. Color</h2><div class="cgrid">${CCOLORS.map(x => `<button class="cpick ${CR.c === x ? "on" : ""}" data-act="cr" data-k="c" data-v="${x}" style="background:${x}" aria-label="color"></button>`).join("")}</div>
+  <h2 class="t shoph">3. Kurdish name</h2><p class="sub">Pick one of the ${won.length} words you have won.</p>
+  <div class="cnames">${won.map(w => `<button class="chip cname ${CR.wid === w.id ? "on" : ""}" data-act="cr" data-k="wid" data-v="${w.id}">${w.pic} ${w.say} · ${kuSpan(w.ku, "")}</button>`).join("")}</div>
+  <h2 class="t shoph">4. Super</h2><div class="sgrid">${CSUPS.map(x => `<button class="sitem ${CR.sup === x.sup ? "owned" : ""}" data-act="cr" data-k="sup" data-v="${x.sup}"><b>${x.sn}</b><small>${x.sd}</small></button>`).join("")}</div>
+  <button class="btn b-green" style="width:100%;margin-top:12px" data-act="crsave" ${nw ? "" : "disabled"}>✅ SAVE MY HERO</button>`);
+}
+function crSave() {
+  if (!CR || !WBY[CR.wid]) return;
+  S.custom = {e:CR.e, c:CR.c, wid:CR.wid, sup:CR.sup}; S.owned.custom = 1; S.power.custom = S.power.custom || 1; S.hero = "custom";
+  save(); regCustom(); CR = null; confetti(160); sfx.win(); toast(`Your hero ${HBY.custom.say} is ready!`); renderHeroes("custom");
+}
+
+/* ===== Settings ===== */
+function openSettings() {
+  closeSheet();
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  const cust = wonCount() >= CUSTOM_NEED;
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-label="Settings">
+    <div class="si">⚙️</div><h2 class="t title">Settings</h2>
+    <div class="setrow"><span><b>🔊 Sound</b></span><button class="btn ${sfxOn ? "b-green" : "b-purple"} sm" data-act="setsfx">${sfxOn ? "ON" : "OFF"}</button></div>
+    <div class="setrow"><span><b>🎥 Battle camera</b><small>${S.cam === "follow" ? "Close-up: the camera follows your hero" : "Whole arena: see everything"}</small></span><button class="btn b-blue sm" data-act="setcam">${S.cam === "follow" ? "MY HERO" : "WHOLE"}</button></div>
+    <div class="setrow"><span><b>🛠️ Hero Maker</b><small>${cust ? "Make your own hero!" : `Win ${CUSTOM_NEED} Kurdish words to unlock (${wonCount()}/${CUSTOM_NEED})`}</small></span><button class="btn b-gold sm" data-act="maker">${cust ? "OPEN" : "🔒"}</button></div>
+    <p class="sub">Parents: press and hold ⚙️ for Parent HQ.</p>
+    <button class="btn b-purple" data-act="close" style="width:100%">Close</button></div>`;
+  bg.addEventListener("click", e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg);
+}
+
+/* ===== Sentence Builder ===== */
+const SENTS = [{"en": "I love you", "e": "❤️", "t": [["من", "min"], ["تۆم", "tom"], ["خۆش", "khosh"], ["دەوێت", "dewayt"]]}, {"en": "My name is Adam", "e": "🙋‍♂️", "t": [["ناوم", "naawim"], ["ئادەمە", "Aademeh"]]}, {"en": "I am Kurdish", "e": "🌞", "t": [["من", "min"], ["کوردم", "kurdim"]]}, {"en": "I eat bread", "e": "🍞", "t": [["من", "min"], ["نان", "naan"], ["دەخۆم", "dekhom"]]}, {"en": "I drink water", "e": "💧", "t": [["من", "min"], ["ئاو", "aaw"], ["دەخۆمەوە", "dekhomeweh"]]}, {"en": "This is a dog", "e": "🐶", "t": [["ئەمە", "emeh"], ["سەگە", "segeh"]]}, {"en": "The cat is small", "e": "🐱", "t": [["پشیلەکە", "pisheelekeh"], ["بچووکە", "bichookeh"]]}, {"en": "My father is at home", "e": "🏠", "t": [["باوکم", "baawkim"], ["لە", "leh"], ["ماڵە", "maaleh"]]}, {"en": "I go to school", "e": "🏫", "t": [["من", "min"], ["دەچم", "dechim"], ["بۆ", "boh"], ["قوتابخانە", "kutaabkhaaneh"]]}, {"en": "I am playing", "e": "🎮", "t": [["من", "min"], ["یاری", "yaaree"], ["دەکەم", "dekem"]]}, {"en": "My sister is beautiful", "e": "👧", "t": [["خوشکم", "khushkim"], ["جوانە", "jwaaneh"]]}, {"en": "Good morning, mum", "e": "☀️", "t": [["بەیانیت", "beyaaneet"], ["باش", "baash"], ["دایکە", "daaykeh"]]}, {"en": "I am hungry", "e": "😋", "t": [["من", "min"], ["برسیمە", "birseemeh"]]}, {"en": "Where is my ball?", "e": "⚽", "t": [["تۆپەکەم", "topekem"], ["لە", "leh"], ["کوێیە؟", "kwayyeh"]]}, {"en": "I am happy", "e": "😊", "t": [["من", "min"], ["دڵخۆشم", "dilkhoshim"]]}];
+function startSent() {
+  stopTimer(); stopAudio(); closeSheet(); stopMG();
+  MG = {k:"sent", list:shuffle(SENTS).slice(0, 5), i:0, built:[], tries:0, perfect:0, ok:0, moons:0, coins:0};
+  sentRender();
+}
+function sentRender() {
+  const s = MG.list[MG.i]; if (!s) return sentEnd();
+  if (!MG.tiles) { const extra = s.t.length <= 3 ? [pick(W.filter(w => !s.t.some(t => t[0] === w.ku)))].map(w => [w.ku, w.say]) : []; MG.tiles = shuffle(s.t.map((t, j) => ({ku:t[0], say:t[1], j})).concat(extra.map(t => ({ku:t[0], say:t[1], j:-1})))).map((t, n) => ({...t, n})); }
+  const used = new Set(MG.built);
+  show(`${mgHead("🌙 " + (S.moons || 0))}
+  <p class="hint" style="text-align:center">Sentence ${MG.i + 1} of ${MG.list.length} · Build it in Kurdish for bonus 🌙 Moons!</p>
+  <section class="panel lr"><div class="lrpic">${s.e}</div><div class="lren">“${s.en}”</div>
+    <div class="sline">${MG.built.length ? MG.built.map(n => `<span class="stile in">${MG.tiles[n].say}</span>`).join("") : `<span class="sub">Tap the words in order…</span>`}</div>
+    <div class="sku" lang="ckb">${MG.built.map(n => MG.tiles[n].ku).join(" ")}</div>
+  </section>
+  <div class="stiles">${MG.tiles.map(t => `<button class="stile ${used.has(t.n) ? "gone" : ""}" data-act="stile" data-n="${t.n}" ${used.has(t.n) ? "disabled" : ""}><b>${t.say}</b>${kuSpan(t.ku, "o-ku")}</button>`).join("")}</div>
+  <div class="row" style="width:100%"><button class="btn b-purple" data-act="sundo">↩️ UNDO</button><button class="btn b-green" data-act="scheck" ${MG.built.length ? "" : "disabled"}>✅ CHECK</button></div>`, true);
+}
+function sentTap(n) { if (!MG || MG.k !== "sent") return; if (!MG.built.includes(n)) { MG.built.push(n); sfx.tap(); sentRender(); } }
+function sentUndo() { if (!MG || MG.k !== "sent") return; MG.built.pop(); sentRender(); }
+function sentCheck() {
+  if (!MG || MG.k !== "sent") return; const s = MG.list[MG.i];
+  const got = MG.built.map(n => MG.tiles[n].ku).join(" "), want = s.t.map(t => t[0]).join(" ");
+  const sayAll = {id:"sent_" + MG.i, ku:want, tts:s.t.map(t => t[1]).join(" ")};
+  if (got === want) {
+    const first = MG.tries === 0, m = first ? 2 : 1, c = first ? 15 : 8;
+    MG.ok++; if (first) MG.perfect++; MG.moons += m; MG.coins += c; S.moons = (S.moons || 0) + m; S.coins += c; bump("sentences"); bump("correct"); save();
+    sfx.good(); confetti(60); speak(sayAll); toast(`${first ? "PERFECT! " : ""}+${m} 🌙  +${c} 🪙`);
+    MG.i++; MG.built = []; MG.tries = 0; MG.tiles = null; setTimeout(sentRender, 1300);
+  } else {
+    MG.tries++; sfx.bad();
+    if (MG.tries >= 2) { toast(`It's: ${s.t.map(t => t[1]).join(" ")}`); speak(sayAll); MG.i++; MG.built = []; MG.tries = 0; MG.tiles = null; setTimeout(sentRender, 2200); }
+    else { toast("Not quite! Try again."); MG.built = []; sentRender(); }
+  }
+}
+function sentEnd() {
+  const ok = MG.ok, pf = MG.perfect, mo = MG.moons, co = MG.coins;
+  stopMG(); const troph = ok >= 4 ? 8 : ok >= 2 ? 4 : 0; S.trophies += troph; if (ok >= 3) bump("wins"); save();
+  show(`<section class="result"><div class="banner win">${ok >= 4 ? "WORD MASTER!" : ok >= 2 ? "GREAT JOB!" : "KEEP GOING!"}</div>
+    <p class="sub">${ok} of 5 sentences right · ${pf} perfect</p><div style="font-size:60px">📝</div>
+    <div class="panel loot"><div><span>Moons</span><b>+${mo} 🌙</b></div><div><span>Coins</span><b>+${co} 🪙</b></div><div><span>Trophies</span><b>+${troph} 🏆</b></div></div>
+    <div class="row" style="width:100%"><button class="btn b-purple" data-tab="lobby">🏠 HOME</button><button class="btn b-gold" data-act="sent">PLAY AGAIN</button></div></section>`, true);
+  if (ok >= 3) { sfx.win(); confetti(140); }
+}
+
+/* ===== Moon power in 3v3 ===== */
+function moonPower() {
+  if (!BR || BR.over) return; const me = BR.units[0];
+  if ((S.moons || 0) < 1) { sfx.bad(); toast("No 🌙 Moons! Build sentences to earn them."); return; }
+  if (!alive(me)) return;
+  S.moons--; save(); me.hp = me.max; BR.ammo = 3; BR.sup = Math.min(3, BR.sup + 1); BR.fast = 5; sfx.sup(); BR.fx.push({x:me.x, y:me.y, t:.8, ring:1}); toast("🌙 Moon Power! Full health, full ammo, speed boost!"); updCtrl();
+  const mb = $("#moonbtn"); if (mb) mb.querySelector("small").textContent = S.moons;
+}
+regCustom();
 /* ===== Quick record (Parent HQ) ===== */
 let REC = null;
 function renderRecArena(ai) {
@@ -1865,9 +2041,10 @@ async function saveRec() {
 
 /* ===== Events ===== */
 const gear = $("#gear");
-gear.addEventListener("pointerdown", () => { gear.classList.add("on"); holdTimer = setTimeout(() => { gear.classList.remove("on"); resetArmed = false; renderParent(); }, 1400); });
+gear.addEventListener("pointerdown", () => { gear.classList.add("on"); holdTimer = setTimeout(() => { gearHeld = true; gear.classList.remove("on"); resetArmed = false; renderParent(); }, 1400); });
 ["pointerup", "pointerleave", "pointercancel"].forEach(ev => gear.addEventListener(ev, () => { gear.classList.remove("on"); clearTimeout(holdTimer); }));
-gear.addEventListener("click", () => { if (TAB !== "parent") toast("Parents: press and hold ⚙️ to open Parent HQ."); });
+let gearHeld = false;
+gear.addEventListener("click", () => { if (gearHeld) { gearHeld = false; return; } if (TAB !== "parent") openSettings(); });
 
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]");
@@ -1906,6 +2083,18 @@ document.addEventListener("click", e => {
     case "grab": sfx.tap(); startGrab(); break;
     case "rain": sfx.tap(); startRain(); break;
     case "light": sfx.tap(); startLight(); break;
+    case "sent": sfx.tap(); startSent(); break;
+    case "stile": sentTap(+b.dataset.n); break;
+    case "sundo": sentUndo(); break;
+    case "scheck": sentCheck(); break;
+    case "maker": closeSheet(); CR = null; renderCreator(); break;
+    case "cr": if (CR) { CR[b.dataset.k] = b.dataset.v; sfx.tap(); const y = scrollY; renderCreator(); scrollTo(0, y); } break;
+    case "crsave": crSave(); break;
+    case "setsfx": sfxOn = !sfxOn; openSettings(); break;
+    case "setcam": S.cam = S.cam === "follow" ? "all" : "follow"; save(); openSettings(); break;
+    case "moon": moonPower(); break;
+    case "buyweapon": { const x = WPBY[b.dataset.w]; if (!wpReqOk(x)) { sfx.bad(); toast(`Locked! Needs ${wpReqTxt(x)}.`); break; } if (pay(x.c)) { S.weapons[x.id] = 1; S.weapon = x.id; save(); confetti(160); sfx.win(); toast(`New weapon: ${x.e} ${x.n}!`); renderShop(); renderTop(); } break; }
+    case "equipweapon": S.weapon = b.dataset.w; save(); sfx.tap(); toast(`${WPBY[b.dataset.w].e} ${WPBY[b.dataset.w].n} equipped!`); renderShop(); break;
     case "lryes": lightAnswer(true); break;
     case "lrno": lightAnswer(false); break;
     case "rainhear": if (MG && MG.target) speak(MG.target, b); break;
@@ -1960,7 +2149,7 @@ go("lobby");
         const snap = await DB.collection("data/users/" + UID).doc("brawl").get();
         const r = snap.exists ? snap.data() : null;
         const score = x => (x.trophies || 0) + Object.keys(x.best || {}).length * 5;
-        if (r && score(r) > score(S)) { S = Object.assign(blank(), r); delete S.at; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (TAB === "lobby" && !B) renderLobby(); }
+        if (r && score(r) > score(S)) { S = Object.assign(blank(), r); delete S.at; regCustom(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (TAB === "lobby" && !B) renderLobby(); }
         else if (S.plays > 0) save();
       } catch (e) {}
     }
@@ -1975,7 +2164,7 @@ go("lobby");
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "24e501642b"; let busy = false;
+(function(){ const V = "333cf377d7"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("adoomi.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("adoomi.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
