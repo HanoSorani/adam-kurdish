@@ -261,6 +261,50 @@ summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:point
 .readlist{margin:0;padding-left:22px}
 .readlist li{padding:3px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sentences + fun fair */
+.big-say.long{font-size:30px}
+.qbtn small.new{color:var(--pink);font-weight:700}
+.ltabs{display:flex;gap:6px;justify-content:center;margin:4px 0}
+.ltab{flex:1;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 4px;font-family:var(--f-display);font-weight:700;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.ltab.on{background:linear-gradient(180deg,#ff9ccc,var(--pink));color:#fff}
+.card.sent{padding:12px 10px;gap:6px}.card.sent .picbig{font-size:54px;line-height:1}
+.big-en{font-size:22px!important;color:var(--ink)!important;font-family:var(--f-display);font-weight:700}
+.tkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tk1{display:inline-flex;flex-direction:column;align-items:center;background:var(--soft,#fff3f9);border:2px solid var(--ink);border-radius:14px;padding:4px 9px;min-width:54px}
+.tk1 b{font-family:var(--f-display);color:var(--pink);font-size:19px}.tk1 .ku{font-size:16px}
+.tk1.gap{border-style:dashed;font-size:26px;justify-content:center;min-height:52px;background:#fff}
+.tk1.fill{background:var(--mint-2);animation:pop .3s}
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:60px}
+.slot{min-width:64px;min-height:56px;border:2px dashed var(--ink-2);border-radius:14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;color:var(--ink-2);font-size:22px;background:#fff8}
+.slot.on{border-style:solid;border-color:var(--ink);background:var(--mint-2);color:var(--ink);animation:pop .3s}
+.slot b{font-family:var(--f-display);font-size:18px;color:var(--ink)}.slot .ku{font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{background:#fff;border:var(--line);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:10px 14px;display:flex;flex-direction:column;align-items:center;min-width:84px}
+.tile b{font-family:var(--f-display);font-size:21px;color:var(--pink)}.tile .ku{font-size:18px}
+.tile.used{visibility:hidden}.tile.bad{background:#ffd5db;animation:shake .35s}
+.room-card.fair .rs{font-size:15px}
+.pill.score{font-size:18px}.pill.bump{animation:pop .3s}
+.sky{position:relative;height:min(58vh,520px);border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);overflow:hidden;background:linear-gradient(180deg,#bfe6ff,#e9f6ff 70%,#d9f7d0 70%,#b8eaa6);touch-action:none}
+.balloon{position:absolute;bottom:0;width:86px;height:104px;border:0;background:none;padding:0;transform:translate(-50%,10px)}
+.balloon::before{content:"";position:absolute;left:0;top:0;width:86px;height:100px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;background:radial-gradient(circle at 30% 28%,#fff9,transparent 30%),var(--bc);border:3px solid var(--ink)}
+.balloon i{position:absolute;left:41px;top:100px;width:2px;height:40px;background:var(--ink)}
+.balloon .bp{position:absolute;left:0;top:22px;width:86px;text-align:center;font-size:40px;line-height:1}
+.balloon.popped{animation:popb .35s forwards}.balloon.wob .bp{animation:shake .35s}
+@keyframes popb{to{opacity:0;scale:1.6}}
+.meadow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);background:linear-gradient(180deg,#d9f7d0,#a8e39a);touch-action:none}
+.hole{position:relative;height:132px;border:0;background:none;overflow:hidden;padding:0}
+.hole::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:30px;border-radius:50%;background:#7a4a2a;border:3px solid var(--ink);z-index:0}
+.bun{position:absolute;left:0;right:0;bottom:4px;display:flex;flex-direction:column;align-items:center;transform:translateY(135%);transition:transform .18s ease-out;z-index:1}
+.hole.up .bun{transform:translateY(0)}
+.bun .sign{background:#fff;border:2px solid var(--ink);border-radius:12px;font-size:30px;line-height:1.1;padding:2px 6px;margin-bottom:-6px;z-index:1}
+.bun .bface{display:block;margin-top:-4px}
+.hole.hit .sign{background:var(--mint-2)}.hole.miss .sign{background:#ffd5db;animation:shake .35s}
+.pairs{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.pairs>div{display:flex;flex-direction:column;gap:10px}
+.pairs .opt{min-height:78px}.pairs .opt.sel{background:var(--lav-2);outline:4px solid var(--lav)}.pairs .opt.ok{opacity:.45}
+.pairs .o-say{font-size:19px}.pairs .o-ku{font-size:17px}
+.wheelbox{position:relative;width:min(84vw,330px);margin:6px auto}
+.wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 var(--ink))}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:34px;color:var(--pink);z-index:2;text-shadow:0 2px 0 var(--ink)}
 </style>
 <header class="topbar"><div class="topbar-in">
   <button class="gear" id="gear" aria-label="Parent HQ: press and hold"><i></i><span>⚙️</span></button>
@@ -282,8 +326,8 @@ summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:point
 <script>
 "use strict";
 /* ===== Words (from eva_vocab.json) ===== */
-const RAW = [{"i":"w001","t":"hello","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"hello","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"hello","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"hello","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"hello","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"hello","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"hello","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"hello","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"hello","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"🚶‍♀️"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"e001","t":"colors","k":"زێڕ","s":"zayr","e":"gold","m":"🥇"},{"i":"e002","t":"colors","k":"زیو","s":"zeew","e":"silver","m":"🥈"},{"i":"w053","t":"face","k":"سەر","s":"ser","e":"head","m":"👤"},{"i":"w054","t":"face","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"face","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"face","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"face","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"face","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w062","t":"face","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"e003","t":"face","k":"دەموچاو","s":"de-mu-chaaw","e":"face","m":"😊"},{"i":"e004","t":"face","k":"لێو","s":"layw","e":"lips","m":"💋"},{"i":"e005","t":"face","k":"ڕوومەت","s":"roo-met","e":"cheek","m":"😳"},{"i":"e006","t":"face","k":"برۆ","s":"bi-roh","e":"eyebrow","m":"🤨"},{"i":"e007","t":"face","k":"برژانگ","s":"bir-zhaang","e":"eyelashes","m":"😌"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"e008","t":"body","k":"نینۆک","s":"nee-nok","e":"nail","m":"💅"},{"i":"e009","t":"body","k":"پەنجە","s":"pen-jeh","e":"finger","m":"☝️"},{"i":"e010","t":"body","k":"مل","s":"mil","e":"neck","m":"🦒"},{"i":"e011","t":"body","k":"شان","s":"shaan","e":"shoulder","m":"🤷"},{"i":"e012","t":"clothes","k":"جل","s":"jil","e":"clothes","m":"👚"},{"i":"e013","t":"clothes","k":"کراس","s":"ki-raas","e":"dress","m":"👗"},{"i":"e014","t":"clothes","k":"تەنوورە","s":"te-noo-reh","e":"skirt","m":"💃"},{"i":"e015","t":"clothes","k":"پانتۆڵ","s":"paan-tol","e":"trousers","m":"👖"},{"i":"e016","t":"clothes","k":"چاکەت","s":"chaa-ket","e":"jacket","m":"🧥"},{"i":"e017","t":"clothes","k":"پێڵاو","s":"pay-laaw","e":"shoes","m":"👠"},{"i":"e018","t":"clothes","k":"گۆرەوی","s":"go-re-wee","e":"socks","m":"🧦"},{"i":"e019","t":"clothes","k":"کڵاو","s":"ki-laaw","e":"hat","m":"👒"},{"i":"e020","t":"clothes","k":"جانتا","s":"jaan-taa","e":"bag","m":"👜"},{"i":"e021","t":"jewels","k":"تاج","s":"taaj","e":"crown","m":"👑"},{"i":"e022","t":"jewels","k":"ملوانکە","s":"mil-waan-keh","e":"necklace","m":"📿"},{"i":"e023","t":"jewels","k":"گوارە","s":"gwaa-reh","e":"earring","m":"💎"},{"i":"e024","t":"jewels","k":"ئەنگوستیلە","s":"en-gus-tee-leh","e":"ring","m":"💍"},{"i":"e025","t":"jewels","k":"بازن","s":"baa-zin","e":"bracelet","m":"⭕"},{"i":"e026","t":"jewels","k":"گوڵ","s":"gul","e":"flower","m":"🌸"},{"i":"e027","t":"jewels","k":"شازادە","s":"shaa-zaa-deh","e":"princess","m":"👸"},{"i":"e028","t":"jewels","k":"جوان","s":"ji-waan","e":"pretty / beautiful","m":"✨"},{"i":"e029","t":"beauty","k":"مکیاج","s":"mik-yaaj","e":"makeup","m":"🎨"},{"i":"e030","t":"beauty","k":"سوراو","s":"soo-raaw","e":"lipstick","m":"💄"},{"i":"e031","t":"beauty","k":"ئاوێنە","s":"aa-way-neh","e":"mirror","m":"🪞"},{"i":"e032","t":"beauty","k":"شانە","s":"shaa-neh","e":"comb","m":"💇‍♀️"},{"i":"e033","t":"beauty","k":"عەتر","s":"e-tir","e":"perfume","m":"🌺"},{"i":"e034","t":"beauty","k":"بۆیەی نینۆک","s":"bo-yey nee-nok","e":"nail polish","m":"💅"},{"i":"e035","t":"beauty","k":"سابوون","s":"saa-boon","e":"soap","m":"🧼"},{"i":"e036","t":"beauty","k":"شامپۆ","s":"shaam-poh","e":"shampoo","m":"🧴"},{"i":"w024","t":"baby","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"baby","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"w093","t":"baby","k":"چرا","s":"chi-raa","e":"lamp / light","m":"💡"},{"i":"e037","t":"baby","k":"کۆرپە","s":"kor-peh","e":"baby","m":"👶"},{"i":"e038","t":"baby","k":"بووکەڵە","s":"boo-ke-leh","e":"doll","m":"🪆"},{"i":"e039","t":"baby","k":"بێشکە","s":"baysh-keh","e":"cradle","m":"🛏️"},{"i":"e040","t":"baby","k":"شووشەی شیر","s":"shoo-shey sheer","e":"baby bottle","m":"🍼"},{"i":"e041","t":"baby","k":"پەمپەرز","s":"pem-perz","e":"diaper","m":"🩲"},{"i":"e042","t":"baby","k":"بەتانی","s":"be-taa-nee","e":"blanket","m":"🧣"},{"i":"e043","t":"baby","k":"خاولی","s":"khaaw-lee","e":"towel","m":"🧖‍♀️"},{"i":"e044","t":"baby","k":"کەوچک","s":"kew-chik","e":"spoon","m":"🥄"},{"i":"e045","t":"baby","k":"حەمام","s":"he-maam","e":"bath","m":"🛁"},{"i":"e046","t":"baby","k":"لایلایە","s":"laay-laa-yeh","e":"lullaby","m":"🎶"},{"i":"e047","t":"baby","k":"ماچ","s":"maach","e":"kiss","m":"😘"},{"i":"e048","t":"baby","k":"باوەش","s":"baa-wesh","e":"hug","m":"🤗"},{"i":"w098","t":"care","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"care","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w101","t":"care","k":"ماندوو","s":"maan-doo","e":"tired","m":"🥱"},{"i":"w102","t":"care","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"care","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w105","t":"care","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w107","t":"care","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"e049","t":"care","k":"خەو","s":"khew","e":"sleep","m":"💤"},{"i":"e050","t":"care","k":"گریان","s":"gir-yaan","e":"crying","m":"😭"},{"i":"e051","t":"care","k":"پێکەنین","s":"pay-ke-neen","e":"laughing","m":"😆"},{"i":"e052","t":"care","k":"گەرم","s":"germ","e":"warm / hot","m":"🔥"},{"i":"e053","t":"care","k":"سارد","s":"saard","e":"cold","m":"🥶"},{"i":"e054","t":"care","k":"پاک","s":"paak","e":"clean","m":"🫧"},{"i":"e055","t":"care","k":"پیس","s":"pees","e":"dirty","m":"💩"},{"i":"e056","t":"care","k":"بچووک","s":"bi-chook","e":"small","m":"🐣"},{"i":"e057","t":"care","k":"گەورە","s":"gew-reh","e":"big","m":"🐘"},{"i":"w038","t":"park","k":"پشیلە","s":"pi-shee-leh","e":"cat","m":"🐱"},{"i":"w039","t":"park","k":"سەگ","s":"seg","e":"dog","m":"🐶"},{"i":"w044","t":"park","k":"باڵندە","s":"baa-lin-deh","e":"bird","m":"🐦"},{"i":"w050","t":"park","k":"کەروێشک","s":"ker-wayshk","e":"rabbit","m":"🐰"},{"i":"w045","t":"park","k":"ماسی","s":"maa-see","e":"fish","m":"🐟"},{"i":"e064","t":"park","k":"دار","s":"daar","e":"tree","m":"🌳"},{"i":"e065","t":"park","k":"خۆر","s":"khor","e":"sun","m":"☀️"},{"i":"e066","t":"park","k":"هەور","s":"hewr","e":"cloud","m":"☁️"},{"i":"e067","t":"park","k":"باران","s":"baa-raan","e":"rain","m":"🌧️"},{"i":"e068","t":"park","k":"پەپوولە","s":"pe-poo-leh","e":"butterfly","m":"🦋"},{"i":"e069","t":"park","k":"پیاسە","s":"pee-yaa-seh","e":"a walk","m":"👣"},{"i":"e070","t":"park","k":"دەرەوە","s":"de-re-weh","e":"outside","m":"🚪"},{"i":"w086","t":"house","k":"ماڵ","s":"maal","e":"home","m":"🏠"},{"i":"w087","t":"house","k":"دەرگا","s":"der-gaa","e":"door","m":"🚪"},{"i":"w088","t":"house","k":"پەنجەرە","s":"pen-je-reh","e":"window","m":"🪟"},{"i":"w089","t":"house","k":"ژوور","s":"zhoor","e":"room","m":"🔲"},{"i":"w090","t":"house","k":"جێگا","s":"jay-gaa","e":"bed","m":"🛏️"},{"i":"w091","t":"house","k":"کورسی","s":"kur-see","e":"chair","m":"🪑"},{"i":"w092","t":"house","k":"مێز","s":"mayz","e":"table","m":"🪵"},{"i":"w094","t":"house","k":"کتێب","s":"ki-tayb","e":"book","m":"📖"},{"i":"w097","t":"house","k":"تەلەفزیۆن","s":"te-le-fiz-yon","e":"TV","m":"📺"},{"i":"e071","t":"house","k":"قەنەفە","s":"ke-ne-feh","e":"sofa","m":"🛋️"},{"i":"e072","t":"house","k":"سەلاجە","s":"se-laa-jeh","e":"fridge","m":"🧊"},{"i":"e073","t":"house","k":"فەرش","s":"fersh","e":"carpet","m":"🟫"},{"i":"e074","t":"house","k":"پەردە","s":"per-deh","e":"curtain","m":"🎐"},{"i":"e075","t":"house","k":"کاتژمێر","s":"kaat-zhi-mayr","e":"clock","m":"🕰️"},{"i":"e076","t":"house","k":"دۆڵاب","s":"do-laab","e":"wardrobe","m":"🗄️"},{"i":"e077","t":"house","k":"وێنە","s":"way-neh","e":"picture","m":"🖼️"},{"i":"e078","t":"house","k":"چێشتخانە","s":"chaysh-tkhaa-neh","e":"kitchen","m":"🍳"},{"i":"e079","t":"house","k":"ژووری نووستن","s":"zhoo-ree noos-tin","e":"bedroom","m":"🌙"},{"i":"e080","t":"house","k":"ژووری دانیشتن","s":"zhoo-ree daa-neesh-tin","e":"living room","m":"🏡"},{"i":"e081","t":"house","k":"ژووری کۆرپە","s":"zhoo-ree kor-peh","e":"baby's room","m":"👶"},{"i":"e082","t":"house","k":"ڕووەک","s":"roo-wek","e":"plant","m":"🪴"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p017","t":"chat","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"e058","t":"chat","k":"ناوم ئیڤایە.","s":"naa-wim Ee-vaa-yeh.","e":"My name is Eva.","m":"🙋‍♀️"},{"i":"e059","t":"chat","k":"تەمەنم هەشت ساڵە.","s":"te-me-nim hesht saa-leh.","e":"I am eight years old.","m":"8️⃣"},{"i":"e060","t":"chat","k":"زۆر جوانە!","s":"zor ji-waa-neh!","e":"So pretty!","m":"😍"},{"i":"e061","t":"chat","k":"کۆرپەکە برسییەتی.","s":"kor-pe-keh bir-see-ye-tee.","e":"The baby is hungry.","m":"🍼"},{"i":"e062","t":"chat","k":"کۆرپەکە دەگری.","s":"kor-pe-keh de-gi-ree.","e":"The baby is crying.","m":"😭"},{"i":"e063","t":"chat","k":"بخەوە.","s":"bi-khe-weh.","e":"Go to sleep.","m":"🌙"}];
-const THEMES = {"hello":"Hello Garden","family":"Family Home","colors":"Rainbow Room","face":"Pretty Face","body":"Body Dance","clothes":"Dress Closet","jewels":"Jewel Box","beauty":"Beauty Salon","baby":"Baby Nursery","care":"Baby Feelings","park":"Park Walk","house":"My House","numbers":"Cupcake Count","chat":"Tea Party Talk"};
+const RAW = [{"i":"w001","t":"hello","k":"سڵاو","s":"si-laaw","e":"hello","m":"👋"},{"i":"w002","t":"hello","k":"سوپاس","s":"su-paas","e":"thank you","m":"🙏"},{"i":"w003","t":"hello","k":"بەڵێ","s":"be-lay","e":"yes","m":"✅"},{"i":"w004","t":"hello","k":"نەخێر","s":"ne-khayr","e":"no","m":"❌"},{"i":"w005","t":"hello","k":"تکایە","s":"ti-kaa-yeh","e":"please","m":"🥺"},{"i":"w006","t":"hello","k":"ببورە","s":"bi-boo-reh","e":"sorry / excuse me","m":"😅"},{"i":"w007","t":"hello","k":"باشە","s":"baa-sheh","e":"okay","m":"👌"},{"i":"w008","t":"hello","k":"بەخێربێیت","s":"be-khayr-bayt","e":"welcome","m":"🤗"},{"i":"w009","t":"hello","k":"خوا حافیز","s":"khwaa haa-feez","e":"goodbye","m":"🚶‍♀️"},{"i":"w010","t":"family","k":"دایک","s":"daayk","e":"mother","m":"👩"},{"i":"w011","t":"family","k":"باوک","s":"baawk","e":"father","m":"👨"},{"i":"w012","t":"family","k":"برا","s":"bi-raa","e":"brother","m":"👦"},{"i":"w013","t":"family","k":"خوشک","s":"khushk","e":"sister","m":"👧"},{"i":"w014","t":"family","k":"باپیر","s":"baa-peer","e":"grandfather","m":"👴"},{"i":"w015","t":"family","k":"داپیر","s":"daa-peer","e":"grandmother","m":"👵"},{"i":"w019","t":"family","k":"کوڕ","s":"kur","e":"boy / son","m":"👦"},{"i":"w020","t":"family","k":"کچ","s":"kich","e":"girl / daughter","m":"👧"},{"i":"w021","t":"family","k":"منداڵ","s":"min-daal","e":"child","m":"🧒"},{"i":"w022","t":"family","k":"خێزان","s":"khay-zaan","e":"family","m":"👨‍👩‍👧‍👦"},{"i":"w066","t":"colors","k":"سوور","s":"soor","e":"red","m":"🔴"},{"i":"w067","t":"colors","k":"شین","s":"sheen","e":"blue","m":"🔵"},{"i":"w068","t":"colors","k":"سەوز","s":"sewz","e":"green","m":"🟢"},{"i":"w069","t":"colors","k":"زەرد","s":"zerd","e":"yellow","m":"🟡"},{"i":"w070","t":"colors","k":"ڕەش","s":"resh","e":"black","m":"⚫"},{"i":"w071","t":"colors","k":"سپی","s":"spee","e":"white","m":"⚪"},{"i":"w072","t":"colors","k":"پرتەقاڵی","s":"pur-te-kaa-lee","e":"orange","m":"🟠"},{"i":"w073","t":"colors","k":"مۆر","s":"mor","e":"purple","m":"🟣"},{"i":"w074","t":"colors","k":"پەمەیی","s":"pe-me-yee","e":"pink","m":"🩷"},{"i":"w075","t":"colors","k":"قاوەیی","s":"kaa-we-yee","e":"brown","m":"🟤"},{"i":"e001","t":"colors","k":"زێڕ","s":"zayr","e":"gold","m":"🥇"},{"i":"e002","t":"colors","k":"زیو","s":"zeew","e":"silver","m":"🥈"},{"i":"w053","t":"face","k":"سەر","s":"ser","e":"head","m":"👤"},{"i":"w054","t":"face","k":"چاو","s":"chaaw","e":"eye","m":"👁️"},{"i":"w055","t":"face","k":"گوێ","s":"gway","e":"ear","m":"👂"},{"i":"w056","t":"face","k":"لووت","s":"loot","e":"nose","m":"👃"},{"i":"w057","t":"face","k":"دەم","s":"dem","e":"mouth","m":"👄"},{"i":"w058","t":"face","k":"ددان","s":"di-daan","e":"tooth","m":"🦷"},{"i":"w062","t":"face","k":"قژ","s":"kizh","e":"hair","m":"💇"},{"i":"e003","t":"face","k":"دەموچاو","s":"de-mu-chaaw","e":"face","m":"😊"},{"i":"e004","t":"face","k":"لێو","s":"layw","e":"lips","m":"💋"},{"i":"e005","t":"face","k":"ڕوومەت","s":"roo-met","e":"cheek","m":"😳"},{"i":"e006","t":"face","k":"برۆ","s":"bi-roh","e":"eyebrow","m":"🤨"},{"i":"e007","t":"face","k":"برژانگ","s":"bir-zhaang","e":"eyelashes","m":"😌"},{"i":"w059","t":"body","k":"دەست","s":"dest","e":"hand","m":"✋"},{"i":"w060","t":"body","k":"پێ","s":"pay","e":"foot","m":"🦶"},{"i":"w061","t":"body","k":"قاچ","s":"kaach","e":"leg","m":"🦵"},{"i":"w063","t":"body","k":"دڵ","s":"dil","e":"heart","m":"❤️"},{"i":"w065","t":"body","k":"سک","s":"sik","e":"tummy","m":"🫃"},{"i":"e008","t":"body","k":"نینۆک","s":"nee-nok","e":"nail","m":"💅"},{"i":"e009","t":"body","k":"پەنجە","s":"pen-jeh","e":"finger","m":"☝️"},{"i":"e010","t":"body","k":"مل","s":"mil","e":"neck","m":"🦒"},{"i":"e011","t":"body","k":"شان","s":"shaan","e":"shoulder","m":"🤷"},{"i":"e012","t":"clothes","k":"جل","s":"jil","e":"clothes","m":"👚"},{"i":"e013","t":"clothes","k":"کراس","s":"ki-raas","e":"dress","m":"👗"},{"i":"e014","t":"clothes","k":"تەنوورە","s":"te-noo-reh","e":"skirt","m":"💃"},{"i":"e015","t":"clothes","k":"پانتۆڵ","s":"paan-tol","e":"trousers","m":"👖"},{"i":"e016","t":"clothes","k":"چاکەت","s":"chaa-ket","e":"jacket","m":"🧥"},{"i":"e017","t":"clothes","k":"پێڵاو","s":"pay-laaw","e":"shoes","m":"👠"},{"i":"e018","t":"clothes","k":"گۆرەوی","s":"go-re-wee","e":"socks","m":"🧦"},{"i":"e019","t":"clothes","k":"کڵاو","s":"ki-laaw","e":"hat","m":"👒"},{"i":"e020","t":"clothes","k":"جانتا","s":"jaan-taa","e":"bag","m":"👜"},{"i":"e021","t":"jewels","k":"تاج","s":"taaj","e":"crown","m":"👑"},{"i":"e022","t":"jewels","k":"ملوانکە","s":"mil-waan-keh","e":"necklace","m":"📿"},{"i":"e023","t":"jewels","k":"گوارە","s":"gwaa-reh","e":"earring","m":"💎"},{"i":"e024","t":"jewels","k":"ئەنگوستیلە","s":"en-gus-tee-leh","e":"ring","m":"💍"},{"i":"e025","t":"jewels","k":"بازن","s":"baa-zin","e":"bracelet","m":"⭕"},{"i":"e026","t":"jewels","k":"گوڵ","s":"gul","e":"flower","m":"🌸"},{"i":"e027","t":"jewels","k":"شازادە","s":"shaa-zaa-deh","e":"princess","m":"👸"},{"i":"e028","t":"jewels","k":"جوان","s":"ji-waan","e":"pretty / beautiful","m":"✨"},{"i":"e029","t":"beauty","k":"مکیاج","s":"mik-yaaj","e":"makeup","m":"🎨"},{"i":"e030","t":"beauty","k":"سوراو","s":"soo-raaw","e":"lipstick","m":"💄"},{"i":"e031","t":"beauty","k":"ئاوێنە","s":"aa-way-neh","e":"mirror","m":"🪞"},{"i":"e032","t":"beauty","k":"شانە","s":"shaa-neh","e":"comb","m":"💇‍♀️"},{"i":"e033","t":"beauty","k":"عەتر","s":"e-tir","e":"perfume","m":"🌺"},{"i":"e034","t":"beauty","k":"بۆیەی نینۆک","s":"bo-yey nee-nok","e":"nail polish","m":"💅"},{"i":"e035","t":"beauty","k":"سابوون","s":"saa-boon","e":"soap","m":"🧼"},{"i":"e036","t":"beauty","k":"شامپۆ","s":"shaam-poh","e":"shampoo","m":"🧴"},{"i":"w024","t":"baby","k":"ئاو","s":"aaw","e":"water","m":"💧"},{"i":"w025","t":"baby","k":"شیر","s":"sheer","e":"milk","m":"🥛"},{"i":"w093","t":"baby","k":"چرا","s":"chi-raa","e":"lamp / light","m":"💡"},{"i":"e037","t":"baby","k":"کۆرپە","s":"kor-peh","e":"baby","m":"👶"},{"i":"e038","t":"baby","k":"بووکەڵە","s":"boo-ke-leh","e":"doll","m":"🪆"},{"i":"e039","t":"baby","k":"بێشکە","s":"baysh-keh","e":"cradle","m":"🛏️"},{"i":"e040","t":"baby","k":"شووشەی شیر","s":"shoo-shey sheer","e":"baby bottle","m":"🍼"},{"i":"e041","t":"baby","k":"پەمپەرز","s":"pem-perz","e":"diaper","m":"🩲"},{"i":"e042","t":"baby","k":"بەتانی","s":"be-taa-nee","e":"blanket","m":"🧣"},{"i":"e043","t":"baby","k":"خاولی","s":"khaaw-lee","e":"towel","m":"🧖‍♀️"},{"i":"e044","t":"baby","k":"کەوچک","s":"kew-chik","e":"spoon","m":"🥄"},{"i":"e045","t":"baby","k":"حەمام","s":"he-maam","e":"bath","m":"🛁"},{"i":"e046","t":"baby","k":"لایلایە","s":"laay-laa-yeh","e":"lullaby","m":"🎶"},{"i":"e047","t":"baby","k":"ماچ","s":"maach","e":"kiss","m":"😘"},{"i":"e048","t":"baby","k":"باوەش","s":"baa-wesh","e":"hug","m":"🤗"},{"i":"w098","t":"care","k":"دڵخۆش","s":"dil-khosh","e":"happy","m":"😄"},{"i":"w099","t":"care","k":"خەمبار","s":"khem-baar","e":"sad","m":"😢"},{"i":"w101","t":"care","k":"ماندوو","s":"maan-doo","e":"tired","m":"🥱"},{"i":"w102","t":"care","k":"برسی","s":"bir-see","e":"hungry","m":"🤤"},{"i":"w103","t":"care","k":"تینوو","s":"tee-noo","e":"thirsty","m":"🥤"},{"i":"w105","t":"care","k":"نەخۆش","s":"ne-khosh","e":"sick","m":"🤒"},{"i":"w107","t":"care","k":"خۆشەویست","s":"kho-she-weest","e":"loved / dear","m":"🥰"},{"i":"e049","t":"care","k":"خەو","s":"khew","e":"sleep","m":"💤"},{"i":"e050","t":"care","k":"گریان","s":"gir-yaan","e":"crying","m":"😭"},{"i":"e051","t":"care","k":"پێکەنین","s":"pay-ke-neen","e":"laughing","m":"😆"},{"i":"e052","t":"care","k":"گەرم","s":"germ","e":"warm / hot","m":"🔥"},{"i":"e053","t":"care","k":"سارد","s":"saard","e":"cold","m":"🥶"},{"i":"e054","t":"care","k":"پاک","s":"paak","e":"clean","m":"🫧"},{"i":"e055","t":"care","k":"پیس","s":"pees","e":"dirty","m":"💩"},{"i":"e056","t":"care","k":"بچووک","s":"bi-chook","e":"small","m":"🐣"},{"i":"e057","t":"care","k":"گەورە","s":"gew-reh","e":"big","m":"🐘"},{"i":"w038","t":"park","k":"پشیلە","s":"pi-shee-leh","e":"cat","m":"🐱"},{"i":"w039","t":"park","k":"سەگ","s":"seg","e":"dog","m":"🐶"},{"i":"w044","t":"park","k":"باڵندە","s":"baa-lin-deh","e":"bird","m":"🐦"},{"i":"w050","t":"park","k":"کەروێشک","s":"ker-wayshk","e":"rabbit","m":"🐰"},{"i":"w045","t":"park","k":"ماسی","s":"maa-see","e":"fish","m":"🐟"},{"i":"e064","t":"park","k":"دار","s":"daar","e":"tree","m":"🌳"},{"i":"e065","t":"park","k":"خۆر","s":"khor","e":"sun","m":"☀️"},{"i":"e066","t":"park","k":"هەور","s":"hewr","e":"cloud","m":"☁️"},{"i":"e067","t":"park","k":"باران","s":"baa-raan","e":"rain","m":"🌧️"},{"i":"e068","t":"park","k":"پەپوولە","s":"pe-poo-leh","e":"butterfly","m":"🦋"},{"i":"e069","t":"park","k":"پیاسە","s":"pee-yaa-seh","e":"a walk","m":"👣"},{"i":"e070","t":"park","k":"دەرەوە","s":"de-re-weh","e":"outside","m":"🚪"},{"i":"w086","t":"house","k":"ماڵ","s":"maal","e":"home","m":"🏠"},{"i":"w087","t":"house","k":"دەرگا","s":"der-gaa","e":"door","m":"🚪"},{"i":"w088","t":"house","k":"پەنجەرە","s":"pen-je-reh","e":"window","m":"🪟"},{"i":"w089","t":"house","k":"ژوور","s":"zhoor","e":"room","m":"🔲"},{"i":"w090","t":"house","k":"جێگا","s":"jay-gaa","e":"bed","m":"🛏️"},{"i":"w091","t":"house","k":"کورسی","s":"kur-see","e":"chair","m":"🪑"},{"i":"w092","t":"house","k":"مێز","s":"mayz","e":"table","m":"🪵"},{"i":"w094","t":"house","k":"کتێب","s":"ki-tayb","e":"book","m":"📖"},{"i":"w097","t":"house","k":"تەلەفزیۆن","s":"te-le-fiz-yon","e":"TV","m":"📺"},{"i":"e071","t":"house","k":"قەنەفە","s":"ke-ne-feh","e":"sofa","m":"🛋️"},{"i":"e072","t":"house","k":"سەلاجە","s":"se-laa-jeh","e":"fridge","m":"🧊"},{"i":"e073","t":"house","k":"فەرش","s":"fersh","e":"carpet","m":"🟫"},{"i":"e074","t":"house","k":"پەردە","s":"per-deh","e":"curtain","m":"🎐"},{"i":"e075","t":"house","k":"کاتژمێر","s":"kaat-zhi-mayr","e":"clock","m":"🕰️"},{"i":"e076","t":"house","k":"دۆڵاب","s":"do-laab","e":"wardrobe","m":"🗄️"},{"i":"e077","t":"house","k":"وێنە","s":"way-neh","e":"picture","m":"🖼️"},{"i":"e078","t":"house","k":"چێشتخانە","s":"chaysh-tkhaa-neh","e":"kitchen","m":"🍳"},{"i":"e079","t":"house","k":"ژووری نووستن","s":"zhoo-ree noos-tin","e":"bedroom","m":"🌙"},{"i":"e080","t":"house","k":"ژووری دانیشتن","s":"zhoo-ree daa-neesh-tin","e":"living room","m":"🏡"},{"i":"e081","t":"house","k":"ژووری کۆرپە","s":"zhoo-ree kor-peh","e":"baby's room","m":"👶"},{"i":"e082","t":"house","k":"ڕووەک","s":"roo-wek","e":"plant","m":"🪴"},{"i":"w076","t":"numbers","k":"یەک","s":"yek","e":"one (1)","m":"1️⃣"},{"i":"w077","t":"numbers","k":"دوو","s":"doo","e":"two (2)","m":"2️⃣"},{"i":"w078","t":"numbers","k":"سێ","s":"say","e":"three (3)","m":"3️⃣"},{"i":"w079","t":"numbers","k":"چوار","s":"chwaar","e":"four (4)","m":"4️⃣"},{"i":"w080","t":"numbers","k":"پێنج","s":"paynj","e":"five (5)","m":"5️⃣"},{"i":"w081","t":"numbers","k":"شەش","s":"shesh","e":"six (6)","m":"6️⃣"},{"i":"w082","t":"numbers","k":"حەوت","s":"hewt","e":"seven (7)","m":"7️⃣"},{"i":"w083","t":"numbers","k":"هەشت","s":"hesht","e":"eight (8)","m":"8️⃣"},{"i":"w084","t":"numbers","k":"نۆ","s":"noh","e":"nine (9)","m":"9️⃣"},{"i":"w085","t":"numbers","k":"دە","s":"deh","e":"ten (10)","m":"🔟"},{"i":"p001","t":"chat","k":"چۆنی؟","s":"cho-nee?","e":"How are you?","m":"🙂"},{"i":"p002","t":"chat","k":"باشم، سوپاس.","s":"baa-shim, su-paas.","e":"I'm fine, thanks.","m":"😊"},{"i":"p003","t":"chat","k":"ناوت چییە؟","s":"naa-wit chee-yeh?","e":"What is your name?","m":"❓"},{"i":"p005","t":"chat","k":"تەمەنت چەندە؟","s":"te-me-nit chen-deh?","e":"How old are you?","m":"🎂"},{"i":"p007","t":"chat","k":"بەیانیت باش.","s":"be-yaa-neet baash.","e":"Good morning.","m":"🌅"},{"i":"p008","t":"chat","k":"شەو باش.","s":"shew baash.","e":"Good night.","m":"🌙"},{"i":"p011","t":"chat","k":"خۆشم دەوێیت.","s":"kho-shim de-wayt.","e":"I love you.","m":"❤️"},{"i":"p012","t":"chat","k":"نازانم.","s":"naa-zaa-nim.","e":"I don't know.","m":"🤷"},{"i":"p013","t":"chat","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"🔍"},{"i":"p017","t":"chat","k":"ئافەرین!","s":"aa-fe-reen!","e":"Well done!","m":"🎉"},{"i":"e058","t":"chat","k":"ناوم ئیڤایە.","s":"naa-wim Ee-vaa-yeh.","e":"My name is Eva.","m":"🙋‍♀️"},{"i":"e059","t":"chat","k":"تەمەنم هەشت ساڵە.","s":"te-me-nim hesht saa-leh.","e":"I am eight years old.","m":"8️⃣"},{"i":"e060","t":"chat","k":"زۆر جوانە!","s":"zor ji-waa-neh!","e":"So pretty!","m":"😍"},{"i":"e061","t":"chat","k":"کۆرپەکە برسییەتی.","s":"kor-pe-keh bir-see-ye-tee.","e":"The baby is hungry.","m":"🍼"},{"i":"e062","t":"chat","k":"کۆرپەکە دەگری.","s":"kor-pe-keh de-gi-ree.","e":"The baby is crying.","m":"😭"},{"i":"e063","t":"chat","k":"بخەوە.","s":"bi-khe-weh.","e":"Go to sleep.","m":"🌙"},{"i":"s001","t":"s_me","k":"من کچم","s":"min ki-chim","e":"I am a girl.","m":"👧","w":[["من","min"],["کچم","ki-chim"]]},{"i":"s002","t":"s_me","k":"من دڵخۆشم","s":"min dil-kho-shim","e":"I am happy.","m":"😊","w":[["من","min"],["دڵخۆشم","dil-kho-shim"]]},{"i":"s003","t":"s_me","k":"من برسیمە","s":"min bir-see-meh","e":"I am hungry.","m":"🍽️","w":[["من","min"],["برسیمە","bir-see-meh"]]},{"i":"s004","t":"s_me","k":"من تۆم خۆش دەوێت","s":"min tom khosh de-wayt","e":"I love you.","m":"💖","w":[["من","min"],["تۆم","tom"],["خۆش","khosh"],["دەوێت","de-wayt"]]},{"i":"s005","t":"s_me","k":"باوکم لە ماڵە","s":"baaw-kim leh maa-leh","e":"My dad is at home.","m":"👨","w":[["باوکم","baaw-kim"],["لە","leh"],["ماڵە","maa-leh"]]},{"i":"s006","t":"s_me","k":"براکەم ئادەمە","s":"bi-raa-kem Aa-de-meh","e":"My brother is Adam.","m":"👦","w":[["براکەم","bi-raa-kem"],["ئادەمە","Aa-de-meh"]]},{"i":"s007","t":"s_doll","k":"کراسەکەم پەمەییە","s":"ki-raa-se-kem pe-me-yee-yeh","e":"My dress is pink.","m":"👗","w":[["کراسەکەم","ki-raa-se-kem"],["پەمەییە","pe-me-yee-yeh"]]},{"i":"s008","t":"s_doll","k":"پێڵاوەکانم سوورن","s":"pay-laa-we-kaa-nim soo-rin","e":"My shoes are red.","m":"👠","w":[["پێڵاوەکانم","pay-laa-we-kaa-nim"],["سوورن","soo-rin"]]},{"i":"s009","t":"s_doll","k":"بووکەڵەکەم جوانە","s":"boo-ke-le-kem ji-waa-neh","e":"My doll is pretty.","m":"🪆","w":[["بووکەڵەکەم","boo-ke-le-kem"],["جوانە","ji-waa-neh"]]},{"i":"s010","t":"s_doll","k":"قژم درێژە","s":"ki-zhim dray-zheh","e":"My hair is long.","m":"💇‍♀️","w":[["قژم","ki-zhim"],["درێژە","dray-zheh"]]},{"i":"s011","t":"s_doll","k":"تاجەکە زێڕینە","s":"taa-je-keh zay-ree-neh","e":"The crown is gold.","m":"👑","w":[["تاجەکە","taa-je-keh"],["زێڕینە","zay-ree-neh"]]},{"i":"s012","t":"s_doll","k":"من حەزم لە کراسی سوورە","s":"min he-zim leh ki-raa-see soo-reh","e":"I like the red dress.","m":"❤️","w":[["من","min"],["حەزم","he-zim"],["لە","leh"],["کراسی","ki-raa-see"],["سوورە","soo-reh"]]},{"i":"s013","t":"s_baby","k":"کۆرپەکە نووستووە","s":"kor-pe-keh noos-too-weh","e":"The baby is asleep.","m":"😴","w":[["کۆرپەکە","kor-pe-keh"],["نووستووە","noos-too-weh"]]},{"i":"s014","t":"s_baby","k":"شیر بخۆرەوە","s":"sheer bi-kho-re-weh","e":"Drink your milk.","m":"🍼","w":[["شیر","sheer"],["بخۆرەوە","bi-kho-re-weh"]]},{"i":"s015","t":"s_baby","k":"کۆرپەکە ماچ دەکەم","s":"kor-pe-keh maach de-kem","e":"I kiss the baby.","m":"😘","w":[["کۆرپەکە","kor-pe-keh"],["ماچ","maach"],["دەکەم","de-kem"]]},{"i":"s016","t":"s_baby","k":"با بچین بۆ پیاسە","s":"baa bi-cheen boh pee-yaa-seh","e":"Let's go for a walk.","m":"🚼","w":[["با","baa"],["بچین","bi-cheen"],["بۆ","boh"],["پیاسە","pee-yaa-seh"]]},{"i":"s017","t":"s_baby","k":"کاتی خەوە","s":"kaa-tee khe-weh","e":"It's sleep time.","m":"🌙","w":[["کاتی","kaa-tee"],["خەوە","khe-weh"]]},{"i":"s018","t":"s_baby","k":"کاتی حەمامە","s":"kaa-tee he-maa-meh","e":"It's bath time.","m":"🛁","w":[["کاتی","kaa-tee"],["حەمامە","he-maa-meh"]]},{"i":"s019","t":"s_house","k":"ئەمە ماڵی منە","s":"e-meh maa-lee mi-neh","e":"This is my house.","m":"🏠","w":[["ئەمە","e-meh"],["ماڵی","maa-lee"],["منە","mi-neh"]]},{"i":"s020","t":"s_house","k":"جێگاکەم گەورەیە","s":"jay-gaa-kem gew-re-yeh","e":"My bed is big.","m":"🛏️","w":[["جێگاکەم","jay-gaa-kem"],["گەورەیە","gew-re-yeh"]]},{"i":"s021","t":"s_house","k":"قەنەفەکە پەمەییە","s":"ke-ne-fe-keh pe-me-yee-yeh","e":"The sofa is pink.","m":"🛋️","w":[["قەنەفەکە","ke-ne-fe-keh"],["پەمەییە","pe-me-yee-yeh"]]},{"i":"s022","t":"s_house","k":"پشیلەکە لە باخچەیە","s":"pi-shee-le-keh leh baakh-che-yeh","e":"The cat is in the garden.","m":"🐈","w":[["پشیلەکە","pi-shee-le-keh"],["لە","leh"],["باخچەیە","baakh-che-yeh"]]},{"i":"s023","t":"s_house","k":"دەرگاکە بکەرەوە","s":"der-gaa-keh bi-ke-re-weh","e":"Open the door.","m":"🚪","w":[["دەرگاکە","der-gaa-keh"],["بکەرەوە","bi-ke-re-weh"]]},{"i":"s024","t":"s_house","k":"ئەمە چییە؟","s":"e-meh chee-yeh?","e":"What is this?","m":"❓","w":[["ئەمە","e-meh"],["چییە؟","chee-yeh?"]]}];
+const THEMES = {"hello":"Hello Garden","family":"Family Home","colors":"Rainbow Room","face":"Pretty Face","body":"Body Dance","clothes":"Dress Closet","jewels":"Jewel Box","beauty":"Beauty Salon","baby":"Baby Nursery","care":"Baby Feelings","park":"Park Walk","house":"My House","numbers":"Cupcake Count","chat":"Tea Party Talk","s_me":"Me & My Family","s_doll":"Doll Talk","s_baby":"Baby Talk","s_house":"House Talk"};
 const BAKED = {};
 const IDB = {
   db:null, name:"eva-dolls",
@@ -306,7 +350,7 @@ function adamVoices() {
 }
 const MIC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:cap(r.s.replace(/-/g, "")), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬" }));
+const W = RAW.map(r => ({ id:r.i, t:r.t, ku:r.k, say:cap(r.s.replace(/-/g, "")), tts:r.s.replace(/-/g, " "), en:cap(r.e), pic:r.m || "💬", tk:r.w ? r.w.map(([k, s]) => ({ku:k, say:s.replace(/-/g, "")})) : null }));
 const WBY = {}; W.forEach(w => WBY[w.id] = w);
 
 const ROOMS = [
@@ -323,7 +367,11 @@ const ROOMS = [
   {id:"park", icon:"🌳", c1:"#eaffe0", c2:"#9be38a", game:"walk"},
   {id:"house", icon:"🏠", c1:"#fff0e0", c2:"#ffb98a", game:"talk"},
   {id:"numbers", icon:"🧁", c1:"#fff0f6", c2:"#ffadd2", game:"count"},
-  {id:"chat", icon:"☕", c1:"#efe9ff", c2:"#b9a6ff", game:"talk"}
+  {id:"chat", icon:"☕", c1:"#efe9ff", c2:"#b9a6ff", game:"talk"},
+  {id:"s_me", icon:"🙋‍♀️", c1:"#ffe9f3", c2:"#ffa8cf", game:"build", sent:true},
+  {id:"s_doll", icon:"👗", c1:"#f3eaff", c2:"#c9adff", game:"build", sent:true},
+  {id:"s_baby", icon:"🍼", c1:"#e6f6ff", c2:"#9fd6ff", game:"build", sent:true},
+  {id:"s_house", icon:"🏠", c1:"#fff1de", c2:"#ffc58f", game:"build", sent:true}
 ];
 const MODES = {
   learn:{i:"📖", n:"Learn", d:"Meet the new words. Listen, then say each one out loud."},
@@ -338,11 +386,17 @@ const MODES = {
   feed:{i:"🍼", n:"Baby Wants…", d:"The baby asks for something in Kurdish. Give it to her!"},
   mood:{i:"🧸", n:"How Does Baby Feel?", d:"Look at the baby and pick the right Kurdish word."},
   walk:{i:"👣", n:"Stroller Walk", d:"Push the stroller through the park. Find what the baby sees!"},
-  count:{i:"🧁", n:"Cupcake Count", d:"Listen to the number and find the plate with that many cupcakes."}
+  count:{i:"🧁", n:"Cupcake Count", d:"Listen to the number and find the plate with that many cupcakes."},
+  build:{i:"🧩", n:"Build It", d:"Tap the Kurdish words in the right order to make the sentence."},
+  fill:{i:"✏️", n:"Fill the Gap", d:"One word is missing. Pick the word that finishes the sentence."},
+  balloon:{i:"🎈", n:"Balloon Pop", d:"Pop the balloon with the thing you hear before it flies away!"},
+  bunny:{i:"🐰", n:"Peek-a-Boo Bunnies", d:"Bunnies pop up with pictures. Tap the bunny holding the word you hear!"},
+  match:{i:"🃏", n:"Speedy Pairs", d:"Match each picture with its Kurdish word before time runs out."}
 };
 function packsOf(ws) { const k = Math.max(1, Math.ceil(ws.length / 6)), out = []; let i = 0; for (let p = 0; p < k; p++) { const n = Math.round((ws.length - i) / (k - p)); out.push(ws.slice(i, i + n)); i += n; } return out; }
 ROOMS.forEach((r, ri) => {
   r.name = THEMES[r.id] || r.id; r.words = W.filter(w => w.t === r.id); r.levels = [];
+  if (r.sent) { r.levels.push({mode:"learn", words:r.words, n:"Learn"}, {mode:"build", words:r.words, n:"Build It"}, {mode:"fill", words:r.words, n:"Fill the Gap"}, {mode:"show", words:r.words, n:"Show Time"}); r.levels.forEach((l, li) => { l.key = r.id + ":" + li; l.room = r; l.ri = ri; l.li = li; }); return; }
   packsOf(r.words).forEach((p, pi, all) => { const tag = all.length > 1 ? " " + (pi + 1) : ""; r.levels.push({mode:"learn", words:p, n:"Learn" + tag}); r.levels.push({mode:"quiz", words:p, n:"Quiz" + tag}); });
   r.levels.push({mode:r.game, words:r.words, n:MODES[r.game].n});
   r.levels.push({mode:"memory", words:r.words, n:"Memory Match"});
@@ -420,13 +474,15 @@ function renderTop() {
 }
 function closeSheet() { $("#sheet").innerHTML = ""; }
 function sheet(html) { $("#sheet").innerHTML = `<div class="sheet-bg" data-act="close"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; }
-function roomUnlocked(ri) { if (S.unlockAll || ri === 0) return true; const p = ROOMS[ri - 1]; return (S.best[p.levels[p.levels.length - 1].key] || 0) >= 1; }
+function prevRoom(ri) { const r = ROOMS[ri]; for (let k = ri - 1; k >= 0; k--) if (!!ROOMS[k].sent === !!r.sent) return ROOMS[k]; return null; }
+function nextRoom(ri) { const r = ROOMS[ri]; for (let k = ri + 1; k < ROOMS.length; k++) if (!!ROOMS[k].sent === !!r.sent) return ROOMS[k]; return null; }
+function roomUnlocked(ri) { if (S.unlockAll) return true; const p = prevRoom(ri); return !p || (S.best[p.levels[p.levels.length - 1].key] || 0) >= 1; }
 function levelUnlocked(r, li) { const ri = ROOMS.indexOf(r); if (!roomUnlocked(ri)) return false; return S.unlockAll || li === 0 || (S.best[r.levels[li - 1].key] || 0) >= 1; }
 function roomStars(r) { return r.levels.reduce((n, l) => n + (S.best[l.key] || 0), 0); }
-function nextLevel() {
-  for (let ri = 0; ri < ROOMS.length; ri++) { if (!roomUnlocked(ri)) break; const r = ROOMS[ri]; for (let li = 0; li < r.levels.length; li++) if (!S.best[r.levels[li].key] && levelUnlocked(r, li)) return r.levels[li]; }
-  let worst = null; ROOMS.forEach(r => r.levels.forEach(l => { if ((S.best[l.key] || 0) < 3 && (!worst || (S.best[l.key] || 0) < (S.best[worst.key] || 0))) worst = l; }));
-  return worst || ROOMS[0].levels[0];
+function nextLevel(sent = false) {
+  for (let ri = 0; ri < ROOMS.length; ri++) { if (!!ROOMS[ri].sent !== !!sent) continue; if (!roomUnlocked(ri)) break; const r = ROOMS[ri]; for (let li = 0; li < r.levels.length; li++) if (!S.best[r.levels[li].key] && levelUnlocked(r, li)) return r.levels[li]; }
+  let worst = null; ROOMS.filter(r => !!r.sent === !!sent).forEach(r => r.levels.forEach(l => { if ((S.best[l.key] || 0) < 3 && (!worst || (S.best[l.key] || 0) < (S.best[worst.key] || 0))) worst = l; }));
+  return worst || ROOMS.find(r => !!r.sent === !!sent).levels[0];
 }
 
 /* ===== Sound ===== */
@@ -615,25 +671,27 @@ function renderHome() {
   ${gift ? `<button class="panel mini" data-act="gift" style="text-align:left;border-color:var(--pink)"><span class="ic">🎁</span><span class="tx"><b>Daily gift</b><small>Tap to get 25 ✨ today</small></span><span class="btn b-gold sm">OPEN</span></button>` : ""}
   ${S.boxes ? `<button class="panel mini" data-act="openbox" style="text-align:left;border-color:var(--gold)"><span class="ic">🎀</span><span class="tx"><b>${S.boxes} gift box${S.boxes > 1 ? "es" : ""} to open!</b><small>Something new for your doll</small></span><span class="btn b-pink sm">OPEN</span></button>` : ""}
   ${prizesLeft() ? `<button class="panel mini" data-act="prizes" style="text-align:left;border-color:var(--mint)"><span class="ic">🏡</span><span class="tx"><b>${prizesLeft()} house prize${prizesLeft() > 1 ? "s" : ""}!</b><small>You learned 5 more words. Pick furniture or clothes</small></span><span class="btn b-mint sm">CHOOSE</span></button>` : ""}
-  <div class="quick"><button class="qbtn b-white" data-tab="studio"><span>👗</span>Studio<small>Dress up your doll</small></button><button class="qbtn b-white" data-tab="nursery"><span>👶</span>Baby ${S.babyName}<small>Look after the baby</small></button></div>
+  <div class="quick"><button class="qbtn b-white" data-tab="studio"><span>👗</span>Studio<small>Dress up your doll</small></button><button class="qbtn b-white" data-tab="nursery"><span>👶</span>Baby ${S.babyName}<small>Look after the baby</small></button><button class="qbtn b-white" data-act="rooms" data-v="sent"><span>💬</span>Sentences<small>Talk like a big girl</small></button><button class="qbtn b-white" data-act="fair"><span>🎪</span>Fun Fair${S.spinDay !== today() ? `<small class="new">🎡 Free spin today!</small>` : `<small>Balloons and bunnies</small>`}</button></div>
   <section class="panel mini"><span class="ic">🔥</span><span class="tx"><b>${st} day streak</b><small>Play every day to keep it going</small></span><span class="say" style="font-size:22px">⭐ ${totalStars()}/${ALL_LEVELS * 3}</span></section>`);
 }
 
 /* ----- Lessons ----- */
 function renderRooms(ri = null) {
   if (ri === null) {
-    show(`<h1 class="title">Lessons</h1><p class="sub">Win the Show Time to open the next room</p>
-    ${ROOMS.map((r, i) => { const ok = roomUnlocked(i); return `<button class="room-card ${ok ? "" : "locked"}" style="--c1:${r.c1};--c2:${r.c2}" data-act="room" data-r="${i}"><span class="ri">${ok ? r.icon : "🔒"}</span><span><span class="rn">${r.name}</span><br><span class="rk">${r.words.length} words · ${r.levels.length} levels</span></span><span class="rs">⭐ ${roomStars(r)}/${r.levels.length * 3}</span></button>`; }).join("")}`);
+    const V = LESSON_VIEW;
+    if (V === "fair") return renderFair();
+    show(`<h1 class="title">Lessons</h1>${lessonTabs()}<p class="sub">${V === "sent" ? "Make real Kurdish sentences! Win Show Time to open the next one" : "Win the Show Time to open the next room"}</p>
+    ${ROOMS.map((r, i) => { if (!!r.sent !== (V === "sent")) return ""; const ok = roomUnlocked(i); return `<button class="room-card ${ok ? "" : "locked"}" style="--c1:${r.c1};--c2:${r.c2}" data-act="room" data-r="${i}"><span class="ri">${ok ? r.icon : "🔒"}</span><span><span class="rn">${r.name}</span><br><span class="rk">${r.words.length} ${r.sent ? "sentences" : "words"} · ${r.levels.length} levels</span></span><span class="rs">⭐ ${roomStars(r)}/${r.levels.length * 3}</span></button>`; }).join("")}`);
     return;
   }
-  const r = ROOMS[ri], cur = nextLevel();
-  show(`<button class="btn b-white sm back" data-act="rooms">◀ All rooms</button>
+  const r = ROOMS[ri], cur = nextLevel(r.sent);
+  show(`<button class="btn b-white sm back" data-act="rooms" data-v="${r.sent ? "sent" : "words"}">◀ All rooms</button>
   <h1 class="title">${r.icon} ${r.name}</h1>
   <div class="path">${r.levels.map((l, li) => { const ok = levelUnlocked(r, li); return `<button class="lvl ${ok ? "" : "locked"} ${l === cur ? "cur" : ""} ${l.mode === "show" ? "show" : ""}" data-act="level" data-r="${ri}" data-l="${li}"><span class="li">${ok ? MODES[l.mode].i : "🔒"}</span><span><span class="ln">${l.n}</span><br><span class="lw">${l.words.slice(0, 4).map(w => w.say).join(" · ")}${l.words.length > 4 ? " …" : ""}</span></span><span class="ls">${stars(S.best[l.key] || 0)}</span></button>`; }).join("")}</div>`);
 }
 function openLevel(ri, li) {
   const r = ROOMS[ri], l = r.levels[li];
-  if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${ROOMS[ri - 1].name} first!`); return; }
+  if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${prevRoom(ri).name} first!`); return; }
   if (!levelUnlocked(r, li)) { sfx.bad(); toast("Finish the level before this one first."); return; }
   sfx.tap();
   sheet(`<h2 class="title">${MODES[l.mode].i} ${l.n}</h2><p class="sub">${MODES[l.mode].d}</p>
@@ -645,7 +703,7 @@ function startLevel(ri, li) {
   const l = ROOMS[ri].levels[li]; closeSheet(); stopAudio();
   G = {l, mode:l.mode, i:0, miss:0, done:false, look:JSON.parse(JSON.stringify(S.look))};
   G.look.fx = "";
-  ({learn:startLearn, quiz:startQuiz, show:startQuiz, memory:startMemory, talk:startTalk, paint:startPaint, face:startFace, bath:startBath, dress:startDress, feed:startFeed, mood:startMood, count:startCount, walk:startWalk})[l.mode]();
+  ({learn:startLearn, quiz:startQuiz, show:startQuiz, memory:startMemory, talk:startTalk, paint:startPaint, face:startFace, bath:startBath, dress:startDress, feed:startFeed, mood:startMood, count:startCount, walk:startWalk, build:startBuild, fill:startFill})[l.mode]();
 }
 const ghead = (extra = "") => `<div class="ghead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="gtag">${MODES[G.mode].i} ${G.l.n}</span>${extra}</div><div class="prog"><i style="width:${Math.round(G.i / G.n * 100)}%"></i></div>`;
 const poolOf = (l, n = 4) => l.words.length >= n ? l.words : l.room.words.length >= n ? l.room.words : W;
@@ -655,7 +713,7 @@ function others(w, pool, n, key = "id") { const seen = new Set([w[key]]); const 
 function startLearn() { G.n = G.l.words.length; renderLearn(); }
 function renderLearn() {
   const w = G.l.words[G.i];
-  show(ghead() + `<article class="card"><div class="picbig">${w.pic}</div><div class="big-say">${w.say}</div><div class="big-ku" lang="ckb">${w.ku}</div><div class="en">${w.en}</div>
+  show(ghead() + `<article class="card"><div class="picbig">${w.pic}</div><div class="big-say${w.tk ? " long" : ""}">${w.say}</div><div class="big-ku" lang="ckb">${w.ku}</div><div class="en">${w.en}</div>${w.tk ? tkRow(w) : ""}
     <button class="speak" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></article>
   <button class="btn ${S.said[w.id] ? "b-mint" : "b-gold"}" data-act="said" data-w="${w.id}">${S.said[w.id] ? "✓ You said it!" : "🗣️ I SAID IT OUT LOUD (+1 ✨)"}</button>
   <div class="row"><button class="btn b-white" data-act="lprev" ${G.i ? "" : "disabled"}>◀</button><button class="btn b-pink" data-act="lnext">${G.i < G.n - 1 ? "NEXT ▶" : "DONE ✓"}</button></div>`, true);
@@ -859,15 +917,15 @@ function endGame(st) {
   let gain = 0, box = false;
   if (st > 0) { gain = st * 5 + (prev ? 0 : 10); if (st > prev) S.best[l.key] = st; if (l.mode === "show" && !prev) { gain += 30; S.boxes = (S.boxes || 0) + 1; box = true; } S.sp += gain; }
   save();
-  const nl = st > 0 ? nextLevel() : null, look = G.look; look.fx = st > 0 ? "sparkle" : "";
+  const nl = st > 0 ? nextLevel(l.room.sent) : null, look = G.look; look.fx = st > 0 ? "sparkle" : "";
   if (st > 0) { sfx.win(); confetti(); } else sfx.bad();
-  const roomDone = l.mode === "show" && st > 0 && !prev && ROOMS[l.ri + 1];
+  const roomDone = l.mode === "show" && st > 0 && !prev && nextRoom(l.ri);
   G = null;
   show(`<section class="result">
     <h1 class="title">${st > 0 ? pick(["Amazing, Eva!", "You did it!", "Superstar!", wsay("p017") + "!"]) : "Almost! Try again 💪"}</h1>
     <div style="width:150px">${dollSVG(look)}</div>
     ${st > 0 ? `<div class="stars">${stars(st)}</div><div class="gain">+${gain} ✨</div>` : `<p class="sub">You can do it. Every try makes you better!</p>`}
-    ${roomDone ? `<p class="sub"><b>${ROOMS[l.ri + 1].icon} ${ROOMS[l.ri + 1].name}</b> is open now!</p>` : ""}
+    ${roomDone ? `<p class="sub"><b>${roomDone.icon} ${roomDone.name}</b> is open now!</p>` : ""}
     ${box ? `<button class="btn b-gold play" data-act="openbox" style="width:100%">🎁 OPEN YOUR GIFT</button>` : ""}
     <div class="row" style="width:100%">${st > 0 ? "" : `<button class="btn b-pink" data-act="start" data-r="${l.ri}" data-l="${l.li}">↻ AGAIN</button>`}<button class="btn b-white" data-act="room" data-r="${l.ri}">Room</button>${nl ? `<button class="btn b-pink" data-act="level" data-r="${nl.ri}" data-l="${nl.li}">NEXT ▶</button>` : ""}</div>
   </section>`);
@@ -1150,11 +1208,11 @@ document.addEventListener("click", e => {
   if (act !== "acc" && act !== "style" && act !== "color" && act !== "hair" && act !== "extra" && act !== "babyhat") buyArmed = "";
   switch (act) {
     case "close": if (e.target === b) closeSheet(); break;
-    case "rooms": sfx.tap(); renderRooms(); break;
-    case "room": sfx.tap(); if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${ROOMS[ri - 1].name} to open this room.`); break; } TAB = "rooms"; renderRooms(ri); break;
+    case "rooms": sfx.tap(); TAB = "rooms"; LESSON_VIEW = b.dataset.v || LESSON_VIEW; renderRooms(); break;
+    case "room": sfx.tap(); if (!roomUnlocked(ri)) { sfx.bad(); toast(`Win Show Time in ${prevRoom(ri).name} to open this room.`); break; } TAB = "rooms"; renderRooms(ri); break;
     case "level": openLevel(ri, li); break;
     case "start": sfx.tap(); startLevel(ri, li); break;
-    case "quit": stopAudio(); if (G && G.l) { const r = G.l.ri; G = null; TAB = "rooms"; renderRooms(r); } else go("home"); break;
+    case "quit": stopAudio(); if (G && G.fair) { G = null; renderFair(); } else if (G && G.l) { const r = G.l.ri; G = null; TAB = "rooms"; renderRooms(r); } else go("home"); break;
     case "speakw": speak(b.dataset.w, b); break;
     case "said": { const id = b.dataset.w; if (!S.said[id]) { S.said[id] = 1; S.sp += 1; save(); sfx.coin(); b.className = "btn b-mint"; b.textContent = "✓ You said it! +1 ✨"; renderTop(); } else speak(id); break; }
     case "lprev": sfx.tap(); G.i--; renderLearn(); break;
@@ -1354,7 +1412,7 @@ function endFreeWalk() {
 
 /* ===== My House: every 5 Kurdish words = 1 prize (furniture or clothes). First-person 3D walk. ===== */
 const learnedIds = () => { const s = new Set(); Object.keys(S.won).concat(Object.keys(S.said)).forEach(id => { if (WBY[id]) s.add(id); }); return s; };
-const prizesLeft = () => Math.max(0, Math.floor(learnedIds().size / 5) - (S.spent || 0));
+const prizesLeft = () => Math.max(0, Math.floor(learnedIds().size / 5) + (S.bonus || 0) - (S.spent || 0));
 const FURN = [
   {id:"sofa", w:"e071", room:"living", x:.75, z:2.5, r:Math.PI / 2},
   {id:"table", w:"w092", room:"living", x:2.7, z:2.5, r:0},
@@ -1557,12 +1615,234 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("click", e => { if (e.target.closest("[data-tab]")) exitHouse(); }, true);
 
+
+/* ===== Sentences (Build It, Fill the Gap) and the Fun Fair (Balloon Pop, Peek-a-Boo Bunnies, Spin the Wheel) ===== */
+let LESSON_VIEW = "words";
+const tkSay = (t, k) => k ? t.say : cap(t.say);
+const tkRow = w => `<div class="tkrow">${w.tk.map((t, k) => `<span class="tk1"><b>${tkSay(t, k)}</b>${kuSpan(t.ku)}</span>`).join("")}</div>`;
+const lessonTabs = () => `<div class="ltabs">${[["words", "📚 Words"], ["sent", "💬 Sentences"], ["fair", "🎪 Fun Fair"]].map(([v, n]) => `<button class="ltab ${LESSON_VIEW === v ? "on" : ""}" data-act="lview" data-v="${v}">${n}</button>`).join("")}</div>`;
+const SENT_TOKENS = ROOMS.filter(r => r.sent).flatMap(r => r.words.flatMap(w => w.tk || []));
+
+/* ----- Build It: tap the words in order ----- */
+function startBuild() { G.list = shuffle(G.l.words); G.n = G.list.length; renderBuild(); }
+function renderBuild() {
+  const w = G.list[G.i];
+  if (G.bFor !== G.i) {
+    G.bFor = G.i; G.got = 0; G.busy = false;
+    let tiles = w.tk.map((t, k) => ({ku:t.ku, say:t.say, k}));
+    if (tiles.length < 4) { const have = new Set(tiles.map(t => t.say.toLowerCase())); shuffle(SENT_TOKENS).filter(t => !have.has(t.say.toLowerCase()) && (have.add(t.say.toLowerCase()), true)).slice(0, 4 - tiles.length > 1 ? 2 : 1).forEach(t => tiles.push({ku:t.ku, say:t.say, k:-1})); }
+    let sh = shuffle(tiles), guard = 0; while (sh.every((t, i) => t === tiles[i]) && guard++ < 9) sh = shuffle(tiles);
+    G.tiles = sh;
+  }
+  show(ghead() + `<article class="card sent"><div class="picbig">${w.pic}</div><div class="en big-en">${w.en}</div><button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></article>
+  <p class="sub" style="margin:0">Tap the Kurdish words in order</p>
+  <div class="slots">${w.tk.map((t, k) => `<span class="slot ${k < G.got ? "on" : ""}">${k < G.got ? `<b>${tkSay(t, k)}</b>${kuSpan(t.ku)}` : "?"}</span>`).join("")}</div>
+  <div class="tiles">${G.tiles.map((t, j) => `<button class="tile ${t.used ? "used" : ""}" data-act="tile" data-j="${j}" ${t.used ? "disabled" : ""}><b>${t.say}</b>${kuSpan(t.ku)}</button>`).join("")}</div>
+  <div class="feedback" id="fb">${G.got === w.tk.length ? pick(["Perfect sentence! 💖", "You said a whole sentence! ✨", "Wow, Eva! 🌸"]) : ""}</div>`, true);
+  if (!G.got) setTimeout(() => speak(w), 250);
+}
+function tapTile(j, el) {
+  if (!G || G.busy) return; const w = G.list[G.i], t = G.tiles[j]; if (t.used) return;
+  if (t.k >= 0 && t.say.toLowerCase() === w.tk[G.got].say.toLowerCase()) {
+    t.used = 1; G.got++; sfx.tap();
+    if (G.got === w.tk.length) { G.busy = true; sfx.good(); S.won[w.id] = 1; save(); renderBuild(); speak(w); setTimeout(() => { G.i++; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderBuild(); }, 2000); }
+    else renderBuild();
+  } else { el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 400); sfx.bad(); G.miss++; $("#fb").textContent = "Not that one yet. Listen again 👂"; setTimeout(() => speak(w), 500); }
+}
+
+/* ----- Fill the Gap ----- */
+function startFill() { G.list = shuffle(G.l.words).concat(shuffle(G.l.words)).slice(0, 8); G.n = G.list.length; renderFill(); }
+function renderFill(done = false) {
+  const w = G.list[G.i];
+  if (G.fFor !== G.i) {
+    G.fFor = G.i; G.busy = false;
+    const cand = w.tk.map((t, k) => k).filter(k => w.tk[k].say.length > 3);
+    G.gap = pick(cand.length ? cand : [w.tk.length - 1]);
+    const right = w.tk[G.gap], seen = new Set([right.say.toLowerCase()]), wrong = [];
+    shuffle(SENT_TOKENS).forEach(t => { const s = t.say.toLowerCase(); if (wrong.length < 3 && !seen.has(s)) { seen.add(s); wrong.push(t); } });
+    G.fopts = shuffle([right].concat(wrong));
+  }
+  const line = w.tk.map((t, k) => k === G.gap && !done ? `<span class="tk1 gap">❔</span>` : `<span class="tk1 ${k === G.gap ? "fill" : ""}"><b>${tkSay(t, k)}</b>${kuSpan(t.ku)}</span>`).join("");
+  show(ghead() + `<article class="card sent"><div class="picbig">${w.pic}</div><div class="en big-en">${w.en}</div><div class="tkrow">${line}</div><button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></article>
+  <div class="opts">${G.fopts.map((o, j) => `<button class="opt" data-act="fillans" data-j="${j}"><span class="o-say">${o.say}</span>${kuSpan(o.ku, "o-ku")}</button>`).join("")}</div>
+  <div class="feedback" id="fb">${done ? pick(["Yes! 💖", "Super! ✨", "Pretty perfect! 🌸"]) : ""}</div>`, true);
+  if (!done) setTimeout(() => speak(w), 250);
+}
+function answerFill(j, el) {
+  if (!G || G.busy) return; const w = G.list[G.i], o = G.fopts[j];
+  if (o.say.toLowerCase() === w.tk[G.gap].say.toLowerCase()) {
+    G.busy = true; sfx.good(); S.won[w.id] = 1; save(); renderFill(true); speak(w);
+    setTimeout(() => { G.i++; if (G.i >= G.n) endGame(starsFor(G.miss)); else renderFill(); }, 1900);
+  } else { el.classList.add("bad"); el.disabled = true; sfx.bad(); G.miss++; $("#fb").textContent = "Try another word 💪"; setTimeout(() => speak(w), 500); }
+}
+
+/* ===== Fun Fair ===== */
+function fairPool() {
+  let ws = ROOMS.filter((r, i) => !r.sent && r.id !== "chat" && roomUnlocked(i)).flatMap(r => r.words);
+  if (ws.length < 16) ws = ws.concat(ROOMS.filter(r => !r.sent && r.id !== "chat").slice(0, 4).flatMap(r => r.words));
+  const seen = new Set(); return ws.filter(w => { if (seen.has(w.pic) || seen.has(w.id)) return false; seen.add(w.pic); seen.add(w.id); return true; });
+}
+function renderFair() {
+  TAB = "rooms"; LESSON_VIEW = "fair"; const spin = S.spinDay !== today(), B = S.fairBest || {};
+  show(`<h1 class="title">🎪 Fun Fair</h1>${lessonTabs()}<p class="sub">Fast games with your words. Every right answer helps win house prizes!</p>
+  <button class="room-card fair" style="--c1:#fff3c4;--c2:#ffc23c" data-act="spin"><span class="ri">🎡</span><span><span class="rn">Spin the Wheel</span><br><span class="rk">${spin ? "Your free spin is ready!" : "Come back tomorrow for a new spin"}</span></span><span class="rs">${spin ? "FREE" : "✓"}</span></button>
+  <button class="room-card fair" style="--c1:#e3f3ff;--c2:#ffa8cf" data-act="fairgo" data-v="balloon"><span class="ri">🎈</span><span><span class="rn">Balloon Pop</span><br><span class="rk">Pop the right balloon before it flies away</span></span><span class="rs">🏆 ${B.balloon || 0}</span></button>
+  <button class="room-card fair" style="--c1:#eaffe0;--c2:#9be38a" data-act="fairgo" data-v="bunny"><span class="ri">🐰</span><span><span class="rn">Peek-a-Boo Bunnies</span><br><span class="rk">Tap the bunny with the word you hear</span></span><span class="rs">🏆 ${B.bunny || 0}</span></button>
+  <button class="room-card fair" style="--c1:#f3eaff;--c2:#c9adff" data-act="fairgo" data-v="match"><span class="ri">🃏</span><span><span class="rn">Speedy Pairs</span><br><span class="rk">Match pictures and words, fast!</span></span><span class="rs">🏆 ${B.match || 0}</span></button>`);
+}
+const fairHead = () => `<div class="ghead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="gtag">${MODES[G.mode].i} ${G.l.n}</span><span class="pill score" id="fscore">💖 ${G.score}</span></div><div class="prog"><i id="tbar" style="width:100%"></i></div>`;
+const fairPrompt = w => `<span class="q">Find</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button>`;
+function fairBase(mode, dur) { G = {fair:mode, mode, l:{n:MODES[mode].n}, pool:fairPool(), score:0, miss:0, t0:Date.now(), dur, tok:Math.random(), target:null}; }
+function fairTime() { const left = 1 - (Date.now() - G.t0) / G.dur, b = $("#tbar"); if (b) b.style.width = Math.max(0, left * 100) + "%"; return left > 0; }
+function fairTarget() { const prev = G.target; let w = pick(G.pool), g = 0; while (prev && w.id === prev.id && g++ < 9) w = pick(G.pool); G.target = w; const p = $("#fp"); if (p) p.innerHTML = fairPrompt(w); setTimeout(() => { if (G && G.target === w) speak(w); }, 200); }
+function fairHit(w) { G.score++; S.won[w.id] = 1; sfx.good(); const s = $("#fscore"); if (s) { s.textContent = "💖 " + G.score; s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump"); } }
+function fairWrong(w) { G.miss++; sfx.bad(); const f = $("#fb"); if (f) f.innerHTML = `That's <b>${w.say}</b> ${kuSpan(w.ku)}`; }
+function endFair() {
+  const mode = G.fair, sc = G.score; G = null; stopAudio(); markPlayed();
+  S.fairBest = S.fairBest || {}; const rec = sc > (S.fairBest[mode] || 0); if (rec) S.fairBest[mode] = sc;
+  const gain = Math.min(40, sc * 2); S.sp += gain; save();
+  if (sc > 0) { sfx.win(); confetti(); }
+  show(`<section class="result"><h1 class="title">${sc ? (rec ? "New record! 🏆" : pick(["Amazing, Eva!", "So fun!", "Superstar!"])) : "Let's try again! 💪"}</h1>
+    <div style="width:150px">${dollSVG(Object.assign({}, S.look, {fx:sc ? "sparkle" : ""}))}</div>
+    <div class="gain">💖 ${sc} right</div>${gain ? `<div class="gain">+${gain} ✨</div>` : ""}
+    ${prizesLeft() ? `<button class="btn b-mint" data-act="prizes" style="width:100%">🏡 Choose your house prize</button>` : ""}
+    <div class="row" style="width:100%"><button class="btn b-white" data-act="fair">🎪 Fun Fair</button><button class="btn b-pink" data-act="fairgo" data-v="${mode}">↻ AGAIN</button></div></section>`);
+}
+
+/* ----- Balloon Pop ----- */
+const BCOL = ["#ff5fa2", "#a98bff", "#3fcfa8", "#ffc23c", "#7cc8ff", "#ff8a5c"];
+function startBalloon() {
+  fairBase("balloon", 50000); G.bal = []; G.nid = 0;
+  show(fairHead() + `<section class="prompt" id="fp"></section><div class="sky" id="sky"></div><div class="feedback" id="fb">Pop the right balloon!</div>`, true);
+  fairTarget(); const tok = G.tok; let last = performance.now(), spawnT = 0;
+  const loop = now => {
+    if (!G || G.tok !== tok) return; const dt = Math.min(60, now - last) / 1000; last = now;
+    if (!fairTime()) return endFair();
+    const sky = $("#sky"); if (!sky) return; const H = sky.clientHeight;
+    spawnT -= dt; if (G.bal.length < 5 && spawnT <= 0) { spawnBalloon(sky); spawnT = .55; }
+    G.bal = G.bal.filter(b => { if (b.pop) return true; b.y += b.v * dt; b.el.style.transform = `translate(-50%,${-b.y}px) rotate(${Math.sin(now / 400 + b.ph) * 6}deg)`; if (b.y > H + 90) { b.el.remove(); return false; } return true; });
+    G.raf = requestAnimationFrame(loop);
+  };
+  G.raf = requestAnimationFrame(loop);
+}
+function spawnBalloon(sky) {
+  const onSky = G.bal.filter(b => !b.pop), hasT = onSky.some(b => b.w.id === G.target.id);
+  let w; if (!hasT && Math.random() < .55) w = G.target; else { let g = 0; do w = pick(G.pool); while ((w.id === G.target.id || onSky.some(b => b.w.id === w.id)) && g++ < 20); }
+  const used = onSky.map(b => b.x); let x, g = 0; do x = 12 + Math.random() * 76; while (used.some(u => Math.abs(u - x) < 17) && g++ < 12);
+  const el = document.createElement("button"); el.className = "balloon"; el.dataset.pop = ++G.nid; el.setAttribute("aria-label", "Balloon");
+  el.style.left = x + "%"; el.style.setProperty("--bc", pick(BCOL)); el.innerHTML = `<span class="bp">${w.pic}</span><i></i>`;
+  sky.appendChild(el); G.bal.push({id:G.nid, w, x, y:-10, v:55 + Math.random() * 35 + Math.min(30, G.score * 2), ph:Math.random() * 6, el});
+}
+function popBalloon(id) {
+  const b = G.bal.find(x => x.id === +id); if (!b || b.pop) return;
+  if (b.w.id === G.target.id) { b.pop = 1; b.el.classList.add("popped"); fairHit(b.w); speak(b.w); const f = $("#fb"); if (f) f.textContent = pick(["POP! 🎉", "Yes! 💖", "Super! ✨"]); setTimeout(() => { b.el.remove(); if (G && G.bal) G.bal = G.bal.filter(x => x !== b); }, 350); setTimeout(() => { if (G && G.fair === "balloon") fairTarget(); }, 700); }
+  else { b.el.classList.remove("wob"); void b.el.offsetWidth; b.el.classList.add("wob"); fairWrong(b.w); }
+}
+
+/* ----- Peek-a-Boo Bunnies ----- */
+function startBunny() {
+  fairBase("bunny", 45000); G.holes = Array(9).fill(null);
+  show(fairHead() + `<section class="prompt" id="fp"></section><div class="meadow">${G.holes.map((_, k) => `<button class="hole" data-bun="${k}" aria-label="Hole ${k + 1}"><span class="bun"><span class="sign"></span><svg class="bface" viewBox="0 0 60 56" width="58" height="54"><ellipse cx="19" cy="14" rx="7" ry="14" fill="#fff" stroke="#4a1d4f" stroke-width="2.5"/><ellipse cx="41" cy="14" rx="7" ry="14" fill="#fff" stroke="#4a1d4f" stroke-width="2.5"/><ellipse cx="19" cy="15" rx="3" ry="9" fill="#ffb3d1"/><ellipse cx="41" cy="15" rx="3" ry="9" fill="#ffb3d1"/><ellipse cx="30" cy="38" rx="20" ry="17" fill="#fff" stroke="#4a1d4f" stroke-width="2.5"/><circle cx="23" cy="35" r="2.6" fill="#4a1d4f"/><circle cx="37" cy="35" r="2.6" fill="#4a1d4f"/><ellipse cx="30" cy="41" rx="3" ry="2" fill="#ff5fa2"/><circle cx="18" cy="43" r="3" fill="#ffc4dc"/><circle cx="42" cy="43" r="3" fill="#ffc4dc"/></svg></span></button>`).join("")}</div><div class="feedback" id="fb">Tap the bunny with the right picture!</div>`, true);
+  fairTarget(); const tok = G.tok; let next = Date.now() + 500;
+  const iv = setInterval(() => {
+    if (!G || G.tok !== tok) return clearInterval(iv);
+    if (!fairTime()) { clearInterval(iv); return endFair(); }
+    const now = Date.now();
+    G.holes.forEach((h, k) => { if (h && now > h.until) { hideBunny(k); } });
+    if (now >= next) {
+      next = now + Math.max(520, 950 - G.score * 25);
+      const free = G.holes.map((h, k) => h ? -1 : k).filter(k => k >= 0); if (!free.length) return;
+      const shown = G.holes.filter(Boolean), hasT = shown.some(h => h.w.id === G.target.id);
+      let w; if (!hasT && Math.random() < .5) w = G.target; else { let g = 0; do w = pick(G.pool); while ((w.id === G.target.id || shown.some(h => h.w.id === w.id)) && g++ < 20); }
+      const k = pick(free); G.holes[k] = {w, until:now + Math.max(1300, 2100 - G.score * 40)};
+      const el = document.querySelector(`[data-bun="${k}"]`); if (el) { el.querySelector(".sign").textContent = w.pic; el.classList.remove("hit", "miss"); el.classList.add("up"); }
+    }
+  }, 90);
+}
+function hideBunny(k) { G.holes[k] = null; const el = document.querySelector(`[data-bun="${k}"]`); if (el) el.classList.remove("up"); }
+function tapBunny(k) {
+  const h = G.holes[k], el = document.querySelector(`[data-bun="${k}"]`); if (!h || !el) return;
+  if (h.w.id === G.target.id) { el.classList.add("hit"); fairHit(h.w); speak(h.w); const f = $("#fb"); if (f) f.textContent = pick(["Got it! 🐰", "Yes! 💖", "Hop hop! ✨"]); h.until = Date.now() + 300; setTimeout(() => { if (G && G.fair === "bunny") fairTarget(); }, 650); }
+  else { el.classList.add("miss"); fairWrong(h.w); h.until = Date.now() + 250; }
+}
+
+/* ----- Speedy Pairs: 4 pictures, 4 words, beat the clock ----- */
+function startMatch() {
+  fairBase("match", 60000); dealPairs();
+  const tok = G.tok; const loop = () => { if (!G || G.tok !== tok) return; if (!fairTime()) return endFair(); G.raf = requestAnimationFrame(loop); }; G.raf = requestAnimationFrame(loop);
+}
+function dealPairs() {
+  const set = shuffle(G.pool).slice(0, 4); G.set = set; G.left = shuffle(set); G.right = shuffle(set); G.selP = null; G.done = {};
+  renderPairs();
+}
+function renderPairs() {
+  show(fairHead() + `<p class="sub" style="margin:0">Tap a picture, then its Kurdish word</p><div class="pairs"><div>${G.left.map(w => `<button class="opt pp ${G.done[w.id] ? "ok" : ""} ${G.selP === w.id ? "sel" : ""}" data-act="pp" data-w="${w.id}" ${G.done[w.id] ? "disabled" : ""}><span class="o-pic">${w.pic}</span></button>`).join("")}</div><div>${G.right.map(w => `<button class="opt pw ${G.done[w.id] ? "ok" : ""}" data-act="pw" data-w="${w.id}" ${G.done[w.id] ? "disabled" : ""}><span class="o-say">${w.say}</span>${kuSpan(w.ku, "o-ku")}</button>`).join("")}</div></div><div class="feedback" id="fb"></div>`, true);
+  fairTime(); const s = $("#fscore"); if (s) s.textContent = "💖 " + G.score;
+}
+function pairTap(kind, id, el) {
+  if (kind === "pp") { G.selP = id; sfx.tap(); document.querySelectorAll(".pp").forEach(b => b.classList.toggle("sel", b.dataset.w === id)); return; }
+  const w = WBY[id]; if (!G.selP) { speak(w); const f = $("#fb"); if (f) f.textContent = "Tap a picture first 🖼️"; return; }
+  if (G.selP === id) { G.done[id] = 1; G.selP = null; fairHit(w); speak(w); renderPairs(); if (Object.keys(G.done).length === 4) setTimeout(() => { if (G && G.fair === "match") dealPairs(); }, 600); }
+  else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); fairWrong(w); }
+}
+
+/* ----- Spin the Wheel (one free spin a day) ----- */
+const WHEEL = [{e:"✨", n:"10", sp:10, c:"#ffd0e6"}, {e:"🎁", n:"Gift", box:1, c:"#d9ccff"}, {e:"✨", n:"20", sp:20, c:"#b6f2df"}, {e:"🏡", n:"Prize", house:1, c:"#ffe08a"},
+  {e:"✨", n:"15", sp:15, c:"#ffd0e6"}, {e:"✨", n:"50", sp:50, c:"#d9ccff"}, {e:"✨", n:"25", sp:25, c:"#b6f2df"}, {e:"🎁", n:"Gift", box:1, c:"#ffe08a"}];
+function wheelSVG() {
+  const P = a => [150 + 140 * Math.sin(a * Math.PI / 180), 150 - 140 * Math.cos(a * Math.PI / 180)].map(v => v.toFixed(1)).join(",");
+  return `<svg viewBox="0 0 300 300" class="wheel" id="wheel">${WHEEL.map((s, k) => `<path d="M150,150 L${P(k * 45)} A140,140 0 0 1 ${P(k * 45 + 45)} Z" fill="${s.c}" stroke="#4a1d4f" stroke-width="3"/>`).join("")}
+  ${WHEEL.map((s, k) => `<g transform="rotate(${k * 45 + 22.5} 150 150)"><text x="150" y="52" text-anchor="middle" font-size="30">${s.e}</text><text x="150" y="80" text-anchor="middle" font-size="17" font-weight="700" fill="#4a1d4f" font-family="Fredoka,system-ui,sans-serif">${s.n}</text></g>`).join("")}
+  <circle cx="150" cy="150" r="22" fill="#ff5fa2" stroke="#4a1d4f" stroke-width="4"/></svg>`;
+}
+function renderSpin() {
+  TAB = "rooms"; const can = S.spinDay !== today();
+  show(`<button class="btn b-white sm back" data-act="fair">◀ Fun Fair</button><h1 class="title">🎡 Spin the Wheel</h1><p class="sub">${can ? "One free spin every day!" : "You spun today. Come back tomorrow!"}</p>
+  <div class="wheelbox"><div class="pointer">▼</div>${wheelSVG()}</div>
+  <div id="spinout"></div>${can ? `<button class="btn b-pink play" data-act="dospin" style="width:100%">🎡 SPIN!</button>` : ""}`);
+}
+function doSpin(btn) {
+  if (S.spinDay === today()) return; S.spinDay = today(); save(); btn.remove();
+  const k = Math.floor(Math.random() * WHEEL.length), s = WHEEL[k], wh = $("#wheel");
+  const rot = 360 * 6 - (k * 45 + 22.5) + (Math.random() * 24 - 12);
+  wh.style.transition = "transform 4s cubic-bezier(.17,.67,.2,1)"; wh.style.transform = `rotate(${rot}deg)`;
+  let n = 0; const tick = setInterval(() => { tone(900 + (n % 2) * 200, .03, "square", .03); if (++n > 26) clearInterval(tick); }, 140);
+  setTimeout(() => {
+    let msg;
+    if (s.sp) { S.sp += s.sp; msg = `+${s.sp} sparkles ✨`; }
+    else if (s.box) { S.boxes = (S.boxes || 0) + 1; msg = "A gift box for your doll! 🎁"; }
+    else { S.bonus = (S.bonus || 0) + 1; msg = "A free house prize! 🏡"; }
+    save(); sfx.win(); confetti(); renderTop();
+    $("#spinout").innerHTML = `<div class="card"><div class="big-say">${wsay("p017")}!</div>${kuSpan(wku("p017"), "big-ku")}<div class="en" style="font-size:20px;color:var(--ink)">${msg}</div></div>
+      <div class="row" style="margin-top:10px">${s.box ? `<button class="btn b-gold" data-act="openbox">🎁 OPEN</button>` : s.house ? `<button class="btn b-mint" data-act="prizes">🏡 CHOOSE</button>` : ""}<button class="btn b-white" data-act="fair">🎪 Fun Fair</button></div>`;
+    speak("p017");
+  }, 4200);
+}
+
+/* ----- Events ----- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return; const act = b.dataset.act;
+  if (act === "lview") { sfx.tap(); LESSON_VIEW = b.dataset.v; TAB = "rooms"; renderRooms(); }
+  else if (act === "fair") { sfx.tap(); stopAudio(); G = null; renderFair(); }
+  else if (act === "fairgo") { sfx.tap(); stopAudio(); ({balloon:startBalloon, bunny:startBunny, match:startMatch})[b.dataset.v](); }
+  else if (act === "spin") { sfx.tap(); renderSpin(); }
+  else if (act === "dospin") doSpin(b);
+  else if (act === "tile") tapTile(+b.dataset.j, b);
+  else if (act === "fillans") answerFill(+b.dataset.j, b);
+  else if ((act === "pp" || act === "pw") && G && G.fair === "match") pairTap(act, b.dataset.w, b);
+});
+document.addEventListener("pointerdown", e => {
+  if (!G || !G.fair) return;
+  const bl = e.target.closest("[data-pop]"); if (bl && G.fair === "balloon") { e.preventDefault(); popBalloon(bl.dataset.pop); return; }
+  const h = e.target.closest("[data-bun]"); if (h && G.fair === "bunny") { e.preventDefault(); tapBunny(+h.dataset.bun); }
+});
+
 go("home");
 
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "febc772ccb"; let busy = false;
+(function(){ const V = "a62900b821"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("eva.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("eva.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
