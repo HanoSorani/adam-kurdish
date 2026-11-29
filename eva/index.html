@@ -305,6 +305,30 @@ summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:point
 .wheelbox{position:relative;width:min(84vw,330px);margin:6px auto}
 .wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 var(--ink))}
 .pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:34px;color:var(--pink);z-index:2;text-shadow:0 2px 0 var(--ink)}
+/* more fun fair */
+.shop{display:flex;align-items:flex-end;gap:8px;background:linear-gradient(180deg,#fff0f6,#ffe0ee);border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink);padding:10px;min-height:200px}
+.cust{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cust .face{font-size:64px;line-height:1}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.ord{display:inline-flex;flex-direction:column;align-items:center}.ord b{font-family:var(--f-display);color:var(--pink);font-size:20px}.ord .ku{font-size:16px}
+.ord.done b{color:#16866a}.ord.done{text-decoration:line-through}.plus{font-weight:700}
+.conebox{flex:none}
+.tubs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tub{height:78px;border-radius:18px 18px 26px 26px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:#e9f4ff;display:grid;place-items:center;padding:8px}
+.tub span{width:100%;height:100%;border-radius:40px 40px 12px 12px;border:2px solid var(--ink)}
+.tub.bad{animation:shake .35s}
+.catchsky{background:linear-gradient(180deg,#fff2d6,#ffe3f1)}
+.fall{position:absolute;top:0;font-size:46px;line-height:1;transform:translate(-50%,-50px);pointer-events:none}
+.basket{position:absolute;bottom:6px;font-size:70px;line-height:1;transform:translateX(-50%);pointer-events:none}
+.basket.yum{animation:pop .3s}.basket.oops{animation:shake .35s}
+.hidebox{position:relative;height:150px;background:linear-gradient(180deg,#e6f6ff,#cfeaff);border:var(--line);border-radius:26px;box-shadow:0 5px 0 var(--ink)}
+.blank{position:absolute;top:24px;width:92px;height:100px;transform:translateX(-50%);border:0;background:none;padding:0}
+.blank .toy{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;background:#fff;border:3px solid var(--ink);border-radius:22px}
+.blank .cover{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;opacity:0;transition:opacity .25s}
+.blank.hid .toy{opacity:0}.blank.hid .cover{opacity:1}
+.blank.ok .toy{background:var(--mint-2)}.blank.bad .toy{background:#ffd5db}
+.hbaby{display:flex;justify-content:center}.hbaby svg{width:120px;height:auto}
+.ynq .big-say{font-size:36px}.row.yn .btn{font-size:24px;padding:18px 0}
 </style>
 <header class="topbar"><div class="topbar-in">
   <button class="gear" id="gear" aria-label="Parent HQ: press and hold"><i></i><span>⚙️</span></button>
@@ -1686,9 +1710,7 @@ function renderFair() {
   TAB = "rooms"; LESSON_VIEW = "fair"; const spin = S.spinDay !== today(), B = S.fairBest || {};
   show(`<h1 class="title">🎪 Fun Fair</h1>${lessonTabs()}<p class="sub">Fast games with your words. Every right answer helps win house prizes!</p>
   <button class="room-card fair" style="--c1:#fff3c4;--c2:#ffc23c" data-act="spin"><span class="ri">🎡</span><span><span class="rn">Spin the Wheel</span><br><span class="rk">${spin ? "Your free spin is ready!" : "Come back tomorrow for a new spin"}</span></span><span class="rs">${spin ? "FREE" : "✓"}</span></button>
-  <button class="room-card fair" style="--c1:#e3f3ff;--c2:#ffa8cf" data-act="fairgo" data-v="balloon"><span class="ri">🎈</span><span><span class="rn">Balloon Pop</span><br><span class="rk">Pop the right balloon before it flies away</span></span><span class="rs">🏆 ${B.balloon || 0}</span></button>
-  <button class="room-card fair" style="--c1:#eaffe0;--c2:#9be38a" data-act="fairgo" data-v="bunny"><span class="ri">🐰</span><span><span class="rn">Peek-a-Boo Bunnies</span><br><span class="rk">Tap the bunny with the word you hear</span></span><span class="rs">🏆 ${B.bunny || 0}</span></button>
-  <button class="room-card fair" style="--c1:#f3eaff;--c2:#c9adff" data-act="fairgo" data-v="match"><span class="ri">🃏</span><span><span class="rn">Speedy Pairs</span><br><span class="rk">Match pictures and words, fast!</span></span><span class="rs">🏆 ${B.match || 0}</span></button>`);
+  ${FAIRGAMES.map(g => `<button class="room-card fair" style="--c1:${g.c1};--c2:${g.c2}" data-act="fairgo" data-v="${g.id}"><span class="ri">${MODES[g.id].i}</span><span><span class="rn">${MODES[g.id].n}</span><br><span class="rk">${g.d}</span></span><span class="rs">🏆 ${B[g.id] || 0}</span></button>`).join("")}`);
 }
 const fairHead = () => `<div class="ghead"><button class="x" data-act="quit" aria-label="Leave">✕</button><span class="gtag">${MODES[G.mode].i} ${G.l.n}</span><span class="pill score" id="fscore">💖 ${G.score}</span></div><div class="prog"><i id="tbar" style="width:100%"></i></div>`;
 const fairPrompt = w => `<span class="q">Find</span><span class="say">${w.say}</span>${kuSpan(w.ku)}<button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button>`;
@@ -1824,7 +1846,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const act = b.dataset.act;
   if (act === "lview") { sfx.tap(); LESSON_VIEW = b.dataset.v; TAB = "rooms"; renderRooms(); }
   else if (act === "fair") { sfx.tap(); stopAudio(); G = null; renderFair(); }
-  else if (act === "fairgo") { sfx.tap(); stopAudio(); ({balloon:startBalloon, bunny:startBunny, match:startMatch})[b.dataset.v](); }
+  else if (act === "fairgo") { sfx.tap(); stopAudio(); FAIRGAMES.find(g => g.id === b.dataset.v).start(); }
   else if (act === "spin") { sfx.tap(); renderSpin(); }
   else if (act === "dospin") doSpin(b);
   else if (act === "tile") tapTile(+b.dataset.j, b);
@@ -1837,12 +1859,148 @@ document.addEventListener("pointerdown", e => {
   const h = e.target.closest("[data-bun]"); if (h && G.fair === "bunny") { e.preventDefault(); tapBunny(+h.dataset.bun); }
 });
 
+
+/* ===== More Fun Fair games: Ice Cream Shop, Cupcake Catch, Baby Hide & Seek, Yes or No ===== */
+Object.assign(MODES, {
+  icecream:{i:"🍦", n:"Ice Cream Shop", d:"Customers order in Kurdish. Scoop the right colors!"},
+  catch:{i:"🧺", n:"Cupcake Catch", d:"Move the basket and catch the thing you hear."},
+  hide:{i:"🙈", n:"Baby Hide & Seek", d:"Watch the blankets move. Where is the toy hiding?"},
+  yesno:{i:"✅", n:"Yes or No?", d:"Does the word match the picture? Be quick!"}
+});
+const FAIRGAMES = [
+  {id:"balloon", c1:"#e3f3ff", c2:"#ffa8cf", d:"Pop the right balloon before it flies away", start:() => startBalloon()},
+  {id:"icecream", c1:"#fff0f6", c2:"#ffb3d1", d:"Serve ice cream in the colors they ask for", start:() => startIce()},
+  {id:"bunny", c1:"#eaffe0", c2:"#9be38a", d:"Tap the bunny with the word you hear", start:() => startBunny()},
+  {id:"catch", c1:"#fff6dc", c2:"#ffc98a", d:"Catch the right thing in your basket", start:() => startCatch()},
+  {id:"hide", c1:"#e6f6ff", c2:"#9fd6ff", d:"Follow the blanket and find the toy", start:() => startHide()},
+  {id:"match", c1:"#f3eaff", c2:"#c9adff", d:"Match pictures and words, fast!", start:() => startMatch()},
+  {id:"yesno", c1:"#e9fff6", c2:"#8be6cc", d:"Does the word match the picture?", start:() => startYesNo()}
+];
+function fairLoop(fn) { const tok = G.tok; let last = performance.now(); const loop = now => { if (!G || G.tok !== tok) return; const dt = Math.min(60, now - last) / 1000; last = now; if (!fairTime()) return endFair(); fn(dt, now); if (G && G.tok === tok) G.raf = requestAnimationFrame(loop); }; G.raf = requestAnimationFrame(loop); }
+const later = (ms, fn) => { const tok = G && G.tok; setTimeout(() => { if (G && G.tok === tok) fn(); }, ms); };
+
+/* ----- Ice Cream Shop ----- */
+const FLAVORS = ["w074", "w075", "w071", "w069", "w068", "w073", "w072", "w066", "w067"];
+const CUSTOMERS = ["👧", "👦", "👩", "👨", "👵", "👴", "🧒", "👱‍♀️"];
+function startIce() {
+  fairBase("icecream", 75000); G.tubs = shuffle(FLAVORS).slice(0, 6); newOrder();
+  fairLoop(() => {});
+}
+function newOrder() {
+  const n = G.score < 3 ? 1 : G.score < 7 ? 2 : 3;
+  G.order = shuffle(G.tubs).slice(0, n); G.cone = []; G.cust = pick(CUSTOMERS); G.busy = false; renderIce();
+  later(300, () => sayOrder());
+}
+function sayOrder() { G.order.forEach((id, k) => later(k * 1300, () => speak(id))); }
+const scoop = (id, k) => `<ellipse cx="50" cy="${78 - k * 22}" rx="26" ry="20" fill="${COLORS[id]}" stroke="#4a1d4f" stroke-width="3"/><circle cx="${40 + (k % 2) * 16}" cy="${72 - k * 22}" r="3" fill="#fff8"/>`;
+function coneSVG(list) { return `<svg viewBox="0 0 100 160" width="110" height="170"><path d="M28,92 L50,156 L72,92 Z" fill="#f2b870" stroke="#4a1d4f" stroke-width="3"/><path d="M36,104 L64,104 M40,118 L60,118 M44,132 L56,132" stroke="#c98a45" stroke-width="2"/>${list.map((id, k) => scoop(id, k)).reverse().join("")}</svg>`; }
+function renderIce() {
+  show(fairHead() + `<section class="shop"><div class="cust"><span class="face">${G.cust}</span><div class="bubble">${G.order.map((id, k) => `<span class="ord ${k < G.cone.length ? "done" : ""}"><b>${wsay(id)}</b>${kuSpan(wku(id))}</span>`).join(`<span class="plus">+</span>`)}<button class="speak mini" data-act="iceagain" aria-label="Hear the order">🔊</button></div></div>
+  <div class="conebox">${coneSVG(G.cone)}</div></section>
+  <div class="tubs">${G.tubs.map(id => `<button class="tub" data-act="scoop" data-w="${id}" aria-label="Ice cream tub"><span style="background:${COLORS[id]}"></span></button>`).join("")}</div>
+  <div class="feedback" id="fb">${G.cone.length ? "" : "Scoop what the customer asks for!"}</div>`, true);
+  fairTime();
+}
+function tapScoop(id, el) {
+  if (G.busy) return; const want = G.order[G.cone.length];
+  if (id === want) {
+    G.cone.push(id); S.won[id] = 1; sfx.tap(); speak(id);
+    if (G.cone.length === G.order.length) { G.busy = true; G.score++; sfx.good(); renderIce(); const f = $("#fb"); if (f) f.textContent = pick(["Yummy! Thank you! 🍦", "The customer loves it! 💖", "Perfect ice cream! ✨"]); confetti(40); later(1300, newOrder); }
+    else renderIce();
+  } else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); G.miss++; sfx.bad(); const f = $("#fb"); if (f) f.innerHTML = `That's <b>${wsay(id)}</b> ${kuSpan(wku(id))}. Listen again 👂`; later(600, () => speak(want)); }
+}
+
+/* ----- Cupcake Catch ----- */
+function startCatch() {
+  fairBase("catch", 50000); G.items = []; G.bx = 50; G.nid = 0; let spawn = 0;
+  show(fairHead() + `<section class="prompt" id="fp"></section><div class="sky catchsky" id="sky"><div class="basket" id="basket">🧺</div></div><div class="feedback" id="fb">Slide your finger to move the basket</div>`, true);
+  fairTarget();
+  fairLoop(dt => {
+    const sky = $("#sky"), bk = $("#basket"); if (!sky || !bk) return; const H = sky.clientHeight, Wd = sky.clientWidth;
+    spawn -= dt; if (spawn <= 0 && G.items.length < 4) { spawnFall(sky); spawn = .65; }
+    bk.style.left = G.bx + "%";
+    G.items = G.items.filter(it => {
+      if (it.done) return true; it.y += it.v * dt; it.el.style.transform = `translate(-50%,${it.y}px)`;
+      if (it.y > H - 92 && it.y < H - 40 && Math.abs((it.x - G.bx) / 100 * Wd) < 54) { caught(it); return false; }
+      if (it.y > H) { it.el.remove(); return false; } return true;
+    });
+  });
+  const sky = $("#sky"); const mv = e => { if (!G || G.fair !== "catch") return; const r = sky.getBoundingClientRect(); G.bx = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)); };
+  sky.addEventListener("pointerdown", e => { sky.setPointerCapture(e.pointerId); mv(e); }); sky.addEventListener("pointermove", mv);
+}
+function spawnFall(sky) {
+  const has = G.items.some(it => it.w.id === G.target.id); let w;
+  if (!has && Math.random() < .7) w = G.target; else { let g = 0; do w = pick(G.pool); while ((w.id === G.target.id || G.items.some(it => it.w.id === w.id)) && g++ < 20); }
+  const used = G.items.map(it => it.x); let x, g = 0; do x = 10 + Math.random() * 80; while (used.some(u => Math.abs(u - x) < 20) && g++ < 12);
+  const el = document.createElement("div"); el.className = "fall"; el.textContent = w.pic; el.style.left = x + "%"; sky.appendChild(el);
+  G.items.push({w, x, y:-50, v:140 + Math.random() * 40 + Math.min(80, G.score * 5), el});
+}
+function caught(it) {
+  it.el.remove(); const bk = $("#basket");
+  if (it.w.id === G.target.id) { fairHit(it.w); speak(it.w); if (bk) { bk.classList.remove("yum"); void bk.offsetWidth; bk.classList.add("yum"); } const f = $("#fb"); if (f) f.textContent = pick(["Caught it! 🧺", "Yes! 💖", "Super catch! ✨"]); later(500, fairTarget); }
+  else { fairWrong(it.w); if (bk) { bk.classList.remove("oops"); void bk.offsetWidth; bk.classList.add("oops"); } }
+}
+
+/* ----- Baby Hide & Seek (watch the blankets) ----- */
+function hidePool() { const seen = new Set(); return TOYS.map(id => WBY[id]).concat(W.filter(w => w.t === "clothes" || w.t === "jewels")).filter(w => w && !seen.has(w.pic) && seen.add(w.pic)); }
+function startHide() { fairBase("hide", 90000); G.pool = hidePool(); G.round = 0; hideRound(); fairLoop(() => {}); }
+function hideRound() {
+  const n = G.round < 3 ? 3 : 4; G.set = shuffle(G.pool).slice(0, n); G.pos = G.set.map((_, k) => k); G.ask = pick(G.set); G.phase = "look"; G.busy = true;
+  show(fairHead() + `<section class="prompt" id="fp"><span class="q">Look where each toy is…</span></section><div class="hidebox n${n}" id="hb">${G.set.map((w, k) => `<button class="blank" data-act="blank" data-k="${k}" style="left:${(k + .5) / n * 100}%"><span class="toy">${w.pic}</span><span class="cover">🧺</span></button>`).join("")}</div>
+  <div class="hbaby">${babySVG({mood:"laugh"})}</div><div class="feedback" id="fb"></div>`, true);
+  fairTime(); const f = $("#fb"); if (f) f.innerHTML = G.set.map(w => `<span class="chip">${w.pic} <b>${w.say}</b></span>`).join(" ");
+  later(2200, () => { document.querySelectorAll(".blank").forEach(b => b.classList.add("hid")); later(600, () => shuffleBlankets(G.round < 2 ? 3 : G.round < 5 ? 5 : 7)); });
+}
+function shuffleBlankets(times) {
+  const n = G.set.length; let t = 0, speed = Math.max(320, 600 - G.round * 40);
+  const step = () => {
+    if (t++ >= times) { G.phase = "ask"; G.busy = false; const p = $("#fp"); if (p) p.innerHTML = `<span class="q">Baby ${S.babyName} wants…</span><span class="say">${G.ask.say}</span>${kuSpan(G.ask.ku)}<button class="speak mini" data-act="speakw" data-w="${G.ask.id}" aria-label="Hear it">🔊</button>`; const f = $("#fb"); if (f) f.textContent = "Tap the basket with it inside!"; speak(G.ask); return; }
+    const a = Math.floor(Math.random() * n); let b = Math.floor(Math.random() * (n - 1)); if (b >= a) b++;
+    const ia = G.pos.indexOf(a), ib = G.pos.indexOf(b); G.pos[ia] = b; G.pos[ib] = a; sfx.tap();
+    document.querySelectorAll(".blank").forEach((el, k) => { el.style.transition = `left ${speed}ms ease-in-out`; el.style.left = (G.pos[k] + .5) / n * 100 + "%"; });
+    later(speed + 80, step);
+  };
+  step();
+}
+function tapBlanket(k, el) {
+  if (G.busy || G.phase !== "ask") return; G.busy = true; const w = G.set[k];
+  document.querySelectorAll(".blank").forEach(b => b.classList.remove("hid"));
+  if (w.id === G.ask.id) { fairHit(w); el.classList.add("ok"); const f = $("#fb"); if (f) f.textContent = pick(["You found it! 👶💖", "Peek-a-boo! ✨", "Baby is so happy! 🍼"]); speak(w); }
+  else { fairWrong(G.ask); el.classList.add("bad"); const f = $("#fb"); if (f) f.innerHTML = `That's <b>${w.say}</b>. The ${G.ask.pic} was over here!`; document.querySelectorAll(".blank")[G.set.indexOf(G.ask)].classList.add("ok"); }
+  G.round++; later(2000, hideRound);
+}
+
+/* ----- Yes or No? ----- */
+function startYesNo() { fairBase("yesno", 40000); yesNoCard(); fairLoop(() => {}); }
+function yesNoCard() {
+  const w = pick(G.pool), yes = Math.random() < .5; let shown = w;
+  if (!yes) { let g = 0; do shown = pick(G.pool); while (shown.id === w.id && g++ < 20); }
+  G.yn = {pic:w, word:shown, yes:shown.id === w.id}; G.busy = false;
+  show(fairHead() + `<article class="card ynq"><div class="picbig">${w.pic}</div><div class="big-say">${shown.say}</div>${kuSpan(shown.ku, "big-ku")}<button class="speak mini" data-act="speakw" data-w="${shown.id}" aria-label="Hear it">🔊</button></article>
+  <div class="row yn"><button class="btn b-mint" data-act="yn" data-v="1">✅ YES</button><button class="btn b-pink" data-act="yn" data-v="0">❌ NO</button></div><div class="feedback" id="fb">Does the word match the picture?</div>`, true);
+  fairTime(); later(150, () => speak(shown));
+}
+function answerYN(v) {
+  if (G.busy) return; G.busy = true; const ok = (v === "1") === G.yn.yes, f = $("#fb");
+  if (ok) { fairHit(G.yn.pic); if (f) f.textContent = pick(["Right! 💖", "Yes! ✨", "Super! 🌸"]); }
+  else { fairWrong(G.yn.word); if (f) f.innerHTML = G.yn.yes ? `It matched! <b>${G.yn.word.say}</b> is ${G.yn.pic.pic}` : `No: this ${G.yn.pic.pic} is <b>${G.yn.pic.say}</b> ${kuSpan(G.yn.pic.ku)}`; }
+  later(ok ? 650 : 1700, yesNoCard);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || !G || !G.fair) return; const act = b.dataset.act;
+  if (act === "scoop" && G.fair === "icecream") tapScoop(b.dataset.w, b);
+  else if (act === "iceagain" && G.fair === "icecream") sayOrder();
+  else if (act === "blank" && G.fair === "hide") tapBlanket(+b.dataset.k, b);
+  else if (act === "yn" && G.fair === "yesno") answerYN(b.dataset.v);
+});
+
 go("home");
 
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "a62900b821"; let busy = false;
+(function(){ const V = "e6753b307e"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("eva.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("eva.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
