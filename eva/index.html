@@ -329,6 +329,22 @@ summary{font-family:var(--f-display);font-weight:700;font-size:17px;cursor:point
 .blank.ok .toy{background:var(--mint-2)}.blank.bad .toy{background:#ffd5db}
 .hbaby{display:flex;justify-content:center}.hbaby svg{width:120px;height:auto}
 .ynq .big-say{font-size:36px}.row.yn .btn{font-size:24px;padding:18px 0}
+/* wobbly tower */
+.towerbox{display:flex;justify-content:center;padding:6px 0}
+.tower{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+.trow{display:flex;gap:2px;margin-top:2px}
+.blk{width:112px;height:46px;border:2px solid var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0 2px;box-shadow:inset 0 -4px 0 #0001;transition:transform .45s ease-in,opacity .45s}
+.trow.odd .blk{filter:brightness(.96)}
+.blk b{font-family:var(--f-display);font-size:15px;color:var(--ink)}.blk .ku{font-size:14px}
+.blk.gone{visibility:hidden}
+.blk.pullL{transform:translateX(-140%);opacity:0}.blk.pullR{transform:translateX(140%);opacity:0}.blk.pullM{transform:translateY(-40px) scale(1.1);opacity:0}
+.blk.bad{background:#ffd5db!important;animation:shake .35s}
+.tbase{width:350px;height:14px;background:#9c6b45;border:2px solid var(--ink);border-radius:6px;margin-top:2px}
+.tower.wiggle{animation:twig 1.6s ease-in-out infinite}.tower.shaky{animation:twig .5s ease-in-out infinite}
+@keyframes twig{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
+.tower.fall{animation:tfall 1.2s ease-in forwards}
+@keyframes tfall{to{transform:rotate(28deg) translateY(120px);opacity:.2}}
+.tower.win{animation:pop .5s 2}
 </style>
 <header class="topbar"><div class="topbar-in">
   <button class="gear" id="gear" aria-label="Parent HQ: press and hold"><i></i><span>⚙️</span></button>
@@ -1865,9 +1881,11 @@ Object.assign(MODES, {
   icecream:{i:"🍦", n:"Ice Cream Shop", d:"Customers order in Kurdish. Scoop the right colors!"},
   catch:{i:"🧺", n:"Cupcake Catch", d:"Move the basket and catch the thing you hear."},
   hide:{i:"🙈", n:"Baby Hide & Seek", d:"Watch the blankets move. Where is the toy hiding?"},
-  yesno:{i:"✅", n:"Yes or No?", d:"Does the word match the picture? Be quick!"}
+  yesno:{i:"✅", n:"Yes or No?", d:"Does the word match the picture? Be quick!"},
+  tower:{i:"🧱", n:"Wobbly Tower", d:"Pull out the block with the Kurdish word for the picture. Don't let the tower fall!"}
 });
 const FAIRGAMES = [
+  {id:"tower", c1:"#fff1de", c2:"#e8b07a", d:"Pull the right word block. Don't let it fall!", start:() => startTower()},
   {id:"balloon", c1:"#e3f3ff", c2:"#ffa8cf", d:"Pop the right balloon before it flies away", start:() => startBalloon()},
   {id:"icecream", c1:"#fff0f6", c2:"#ffb3d1", d:"Serve ice cream in the colors they ask for", start:() => startIce()},
   {id:"bunny", c1:"#eaffe0", c2:"#9be38a", d:"Tap the bunny with the word you hear", start:() => startBunny()},
@@ -1987,12 +2005,52 @@ function answerYN(v) {
   later(ok ? 650 : 1700, yesNoCard);
 }
 
+/* ----- Wobbly Tower: every block has a Kurdish word; pull the one that matches the picture ----- */
+const BLOCKC = ["#ffd9a8", "#ffc6dd", "#d4c6ff", "#bff0dc", "#ffe7a3", "#c6e6ff"];
+function startTower() {
+  fairBase("tower", 36e5); const ws = shuffle(G.pool); let k = 0;
+  G.rows = []; for (let r = 0; r < 6; r++) { const row = []; for (let c = 0; c < 3; c++) row.push({id:++k, w:ws[(k - 1) % ws.length], c:pick(BLOCKC)}); G.rows.push(row); }
+  G.nid = k; G.wob = 0; towerTarget(); renderTower();
+}
+function towerTarget() {
+  const ok = []; G.rows.forEach((row, r) => { if (r === G.rows.length - 1) return; const n = row.filter(Boolean).length; row.forEach((b, c) => { if (b && n >= 2 && !(n === 2 && c !== 1 && !row[1])) ok.push(b); }); });
+  if (!ok.length) return towerFall(true);
+  let b = pick(ok), g = 0; while (G.target && b.w.id === G.target.id && ok.length > 1 && g++ < 9) b = pick(ok);
+  G.target = b.w; G.busy = false;
+}
+function renderTower(msg = "") {
+  const w = G.target;
+  show(fairHead() + `<section class="prompt" id="fp"><span style="font-size:46px;line-height:1">${w.pic}</span><span class="q">Pull out the block that says <b>${w.en}</b></span><button class="speak mini" data-act="speakw" data-w="${w.id}" aria-label="Hear it">🔊</button></section>
+  <div class="towerbox"><div class="tower ${G.wob > 60 ? "shaky" : G.wob > 30 ? "wiggle" : ""}" id="tower">${G.rows.map((row, r) => `<div class="trow ${r % 2 ? "odd" : ""}">${row.map((b, c) => b ? `<button class="blk" data-act="blk" data-r="${r}" data-c="${c}" style="background:${b.c}"><b>${b.w.say}</b>${kuSpan(b.w.ku)}</button>` : `<span class="blk gone"></span>`).join("")}</div>`).reverse().join("")}<div class="tbase"></div></div></div>
+  <div class="feedback" id="fb">${msg}</div>`, true);
+  const bar = $("#tbar"); if (bar) { bar.style.width = Math.min(100, G.wob) + "%"; bar.style.background = G.wob > 60 ? "#ff5a6e" : G.wob > 30 ? "#ffc23c" : "#3fcfa8"; }
+  const p = $(".prog"); if (p && !p.dataset.l) { p.dataset.l = 1; }
+}
+function tapBlock(r, c, el) {
+  if (G.busy) return; const b = G.rows[r][c]; if (!b) return;
+  if (b.w.id === G.target.id) {
+    G.busy = true; fairHit(b.w); speak(b.w); el.classList.add("pull" + (c === 0 ? "L" : c === 2 ? "R" : "M"));
+    later(450, () => {
+      G.rows[r][c] = null; let top = G.rows[G.rows.length - 1]; if (top.filter(Boolean).length === 3) { top = [null, null, null]; G.rows.push(top); }
+      top[top.findIndex(x => !x)] = b; G.wob += 3 + Math.random() * 4 + G.score * .35;
+      if (G.wob >= 100) return towerFall(false);
+      towerTarget(); if (G && G.fair === "tower") { renderTower(pick(["Careful… it's on top now! 🧱", "Yes! 💖", "Steady hands! ✨"])); later(150, () => speak(G.target)); }
+    });
+  } else { G.wob += 15; fairWrong(b.w); el.classList.add("bad"); sfx.bad(); if (G.wob >= 100) return towerFall(false); const t = $("#tower"); if (t) { t.classList.remove("wiggle", "shaky"); void t.offsetWidth; t.classList.add("shaky"); } const bar = $("#tbar"); if (bar) bar.style.width = Math.min(100, G.wob) + "%"; later(400, () => el.classList.remove("bad")); }
+}
+function towerFall(clear) {
+  G.busy = true; const t = $("#tower"); if (t) t.classList.add(clear ? "win" : "fall"); sfx.bad();
+  const f = $("#fb"); if (f) f.textContent = clear ? "No more safe blocks. What a tower! 🏆" : "CRASH! The tower fell! 🧱💥";
+  later(1600, endFair);
+}
+
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b || !G || !G.fair) return; const act = b.dataset.act;
   if (act === "scoop" && G.fair === "icecream") tapScoop(b.dataset.w, b);
   else if (act === "iceagain" && G.fair === "icecream") sayOrder();
   else if (act === "blank" && G.fair === "hide") tapBlanket(+b.dataset.k, b);
   else if (act === "yn" && G.fair === "yesno") answerYN(b.dataset.v);
+  else if (act === "blk" && G.fair === "tower") tapBlock(+b.dataset.r, +b.dataset.c, b);
 });
 
 go("home");
@@ -2000,7 +2058,7 @@ go("home");
 </script>
 
 <script>if ("serviceWorker" in navigator) { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
-(function(){ const V = "e6753b307e"; let busy = false;
+(function(){ const V = "cef2cc8883"; let busy = false;
   const check = () => { if (busy || !navigator.onLine) return; busy = true;
     fetch("version.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
       busy = false; if (j && j.v && j.v !== V) { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(g => g && g.update()); } catch (e) {} let done = ""; try { done = sessionStorage.getItem("eva.reloaded") || ""; } catch (e) {} if (done !== j.v) { try { sessionStorage.setItem("eva.reloaded", j.v); } catch (e) {} location.reload(); } } }).catch(() => { busy = false; }); };
